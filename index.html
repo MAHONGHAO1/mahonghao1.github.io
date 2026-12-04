@@ -335,9 +335,9 @@
         <h1>麻洪豪 <em>Mahonghao</em></h1>
         <p class="sub">数据处理 / 数据 Pipeline / 数据平台开发 · 2027 届</p>
         <p class="desc">
-          上海应用技术大学 机器人工程专业。从真机数采平台、上传链路对账到训练数据集交付,
-          做机器人数据链路上"质量可信"的那一段。
-          <strong>两个公开项目都能用一条命令自验，坏数据会给出具体帧号。</strong>
+          上海应用技术大学 机器人工程专业。从真机数采平台、上传链路对账到训练数据集交付，
+          做机器人数据链路上「质量可信」的那一段。
+          <strong>主力开源项目 RoboData 已通过 306 条真实 HuggingFace LeRobot 数据集端到端实测，坏样本直接给出具体帧号。</strong>
         </p>
         <div class="hero-actions">
           <a class="btn primary" href="resume-mahonghao.pdf" download>下载简历 PDF</a>
@@ -369,7 +369,7 @@
     </div>
   </div>
   <div class="wrap">
-    <p style="margin-top:10px;color:var(--text-dim);font-size:12px;">内部指标来自脱敏后的验收记录；原始记录与代码不公开。公开项目数字以各自仓库的 EVIDENCE 为准。</p>
+    <p style="margin-top:10px;color:var(--text-dim);font-size:12px;">内部指标来自脱敏后的验收记录；原始记录与代码不公开。公开项目实测数据见 RoboData 仓库的 <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener">CASE_STUDY</a> 与 <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/RULES.md" target="_blank" rel="noopener">RULES</a>。</p>
   </div>
 </div>
 
@@ -381,65 +381,58 @@
 
       <div class="card reveal">
         <div class="card-visual"></div>
-        <h3>RoboData Workbench</h3>
-        <div class="card-sub">v0.17.0 · 具身数据处理与质量治理工作台</div>
+        <h3>RoboData</h3>
+        <div class="card-sub">v0.18.0 · LeRobot 交付前质检门禁 + 可选本地工作台</div>
         <img class="shot-main" src="assets/rwb/workbench-v0.12.1.png" alt="RoboData v0.12.1 React 工作台：Episode 视频、状态曲线、时间轴与检视面板" loading="lazy" decoding="async" />
         <div class="shot-thumbs" aria-label="RoboData 项目截图">
-          <img class="on" src="assets/rwb/workbench-v0.12.1.png" data-cap="v0.12.1 工作台 · 真实服务界面（v0.15 起主布局未变）" alt="v0.12.1 React 工作台" loading="lazy" />
-          <img src="assets/rwb/workbench-v0.8.0-aloha.png" data-cap="ALOHA 四相机视图 · 使用真实视频帧的布局验证；批次元数据为演示构造" alt="四相机布局验证截图，批次元数据为演示构造" loading="lazy" />
-          <img src="assets/rwb/01_overview.png" data-cap="历史界面 · 数据概览（早期版本，仅作迭代对照）" alt="RoboData 历史版本数据概览" loading="lazy" />
-          <img src="assets/rwb/07_quality.png" data-cap="历史界面 · 质检视角（早期版本，仅作迭代对照）" alt="RoboData 历史版本质检页面" loading="lazy" />
-          <img src="assets/rwb/quality-report-focus.png" data-cap="历史界面 · v0.6.0 质检报告局部：检查通过项、问题明细与 HTML/JSON 报告导出；仅作迭代对照" alt="RoboData 历史版本质检报告细节" loading="lazy" />
-          <img src="assets/rwb/09_deliver.png" data-cap="历史界面 · 交付核验（早期版本，仅作迭代对照）" alt="RoboData 历史版本交付页面" loading="lazy" />
+          <img class="on" src="assets/rwb/workbench-v0.12.1.png" data-cap="React 工作台 · 同源托管真实服务界面，时间轴与关节曲线同步" alt="RoboData React 工作台" loading="lazy" />
+          <img src="assets/rwb/workbench-v0.8.0-aloha.png" data-cap="ALOHA 四相机视图 · 四路 H.264 帧级检查界面" alt="四相机布局截图" loading="lazy" />
+          <img src="assets/rwb/01_overview.png" data-cap="历史界面 · 早期版本数据概览（仅作迭代对照）" alt="RoboData 历史版本数据概览" loading="lazy" />
+          <img src="assets/rwb/07_quality.png" data-cap="历史界面 · 早期版本质检视角（仅作迭代对照）" alt="RoboData 历史版本质检页面" loading="lazy" />
+          <img src="assets/rwb/quality-report-focus.png" data-cap="历史界面 · 质检报告局部：检查通过项与 HTML/JSON 导出" alt="RoboData 历史版本质检报告细节" loading="lazy" />
+          <img src="assets/rwb/09_deliver.png" data-cap="历史界面 · 交付核验（仅作迭代对照）" alt="RoboData 历史版本交付页面" loading="lazy" />
         </div>
-        <div class="shot-caption">v0.12.1 工作台 · 真实服务界面（v0.15 起主布局未变）</div>
+        <div class="shot-caption">React 工作台 · 同源托管真实服务界面，时间轴与关节曲线同步</div>
         <ul>
-          <li>React + TypeScript 工作台与 FastAPI 本地 API；Python 负责具身数据处理、质检、转换与交付核验</li>
-          <li>覆盖批次与 Episode 浏览、质检、审核记录、运行诊断、LeRobot 转换和交付包独立验包</li>
-          <li>6 个已知坏样本一条命令复现：判据 6/6 命中，不合格批次不进转换与交付</li>
-          <li>固定 ALOHA / SO-100 样本完成了限定范围的真实数据验证；页面同时列出测量与数据边界</li>
+          <li><strong>轻量 CLI 内核（Python 3.10–3.12）</strong>：零 Web 框架强制依赖，支持 <code>pip</code> 安装与 GitHub Action 门禁（JUnit / SARIF 退出码）；可选 <code>[web]</code> 启用 React + FastAPI 工作台</li>
+          <li><strong>11 条确定性判据</strong>：帧索引、时间戳单调/间隔、NaN/Inf、多相机解码与 PTS 映射，6 个已知坏样本 6/6 命中</li>
+          <li><strong>真实 HuggingFace 实测</strong>：端到端扫描 <code>pusht</code>、<code>svla_so101_pickplace</code>、<code>aloha_sim_transfer_cube_human</code>（306 条 Episode / 57,589 帧），纯表 11.48 s、全量解码 36.72 s</li>
         </ul>
-        <div class="project-note">工程补充：表格质检规模实验覆盖 1k / 5k / 10k 合成行；ROS2 MCAP 解析目前是隔离的 Float64 合成示例，不代表通用实机接入。</div>
         <div class="tags">
-          <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span>
-          <span class="tag">Python</span><span class="tag">LeRobot</span><span class="tag">PyArrow</span>
+          <span class="tag">Python 3.10–3.12</span><span class="tag">LeRobot v2/v3</span><span class="tag">PyArrow</span>
+          <span class="tag">PyAV</span><span class="tag">React 19</span><span class="tag">FastAPI</span>
         </div>
         <div class="project-links">
           <a class="card-link" href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">查看源码仓库 ↗</a>
+          <a class="card-link" href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener">公开集实测报告 ↗</a>
           <a class="card-link" href="robodata/">项目深度页 →</a>
         </div>
       </div>
 
       <div class="card reveal">
         <div class="card-visual alt"></div>
-        <h3>基金观察 · Fund Lens</h3>
-        <div class="card-sub">v0.6.1 · 数据来源透明的基金组合工作台</div>
-        <img class="shot-main" src="assets/fund/app_v0.6.0.png" alt="基金观察 v0.6.0 组合总览：冻结公开净值来源、数据日期、持仓表与右侧检视" loading="lazy" decoding="async" />
-        <div class="shot-thumbs" aria-label="基金观察项目截图">
-          <img class="on" src="assets/fund/app_v0.6.0.png" data-cap="v0.6.0 组合总览 · 冻结公开净值样本与数据日期" alt="基金组合总览工作台" loading="lazy" />
-          <img src="assets/fund/app_v0.6.0-analysis.png" data-cap="绩效与风险 · 净值按起点归一化到 100，图上取点与表格一致" alt="基金绩效与风险页面" loading="lazy" />
-          <img src="assets/fund/08-fund-dashboard.png" data-cap="历史视角 · 早期评分看板" alt="旧版评分看板，作为迭代对照" loading="lazy" />
-          <img src="assets/fund/10-fund-ai.png" data-cap="历史视角 · AI 辅助分析界面" alt="旧版 AI 辅助分析界面，作为迭代对照" loading="lazy" />
-        </div>
-        <div class="shot-caption">v0.6.0 组合总览 · 冻结公开净值样本与数据日期</div>
+        <h3>Agent Shared Workspace</h3>
+        <div class="card-sub">v0.1.0 · 已发 PyPI · 多 Coding Agent 共享记忆层</div>
         <ul>
-          <li>React + TypeScript 前端、FastAPI 本地 API 与 Python 分析逻辑</li>
-          <li>呈现组合、持仓、净值来源与收益风险指标；样本不足时明确标记“不可用”，不以零值代替</li>
-          <li>断网也能验完：4 秒输出 passed、10 只基金、HTTP 请求 0 次</li>
-          <li>本地离线演示使用虚构持仓与冻结公开净值快照；不连接真实账户、不下单，也不提供投资或交易建议；AI 只解释已算好的指标，不参与选基与评分</li>
-          <li>线上只读演示可切换视图、点选持仓行核对来源与口径，无需安装</li>
+          <li><strong>纯文本单一真相源（SSOT）</strong>：用本地 Markdown 登记表、经验条目与交接文档替代黑盒向量库，人类可直接阅读、审阅与 Git diff</li>
+          <li><strong>零外部依赖 CLI</strong>：仅用 Python 3.9+ 标准库实现，内置 <code>fcntl</code> / <code>msvcrt</code> 跨进程排他文件锁与脏工作树守卫，防止多 Agent 并发写坏</li>
+          <li><strong>多端开箱接入</strong>：一条 <code>uvx</code> / <code>pip install agent-shared-workspace</code> 同时提供 CLI 与 MCP stdio Server，附带 Claude Code / Codex / Antigravity Skill 与 DeepSeek Harness 插件</li>
         </ul>
-        <div class="project-note">证据链：组合总览 → 持仓表 → 净值走势 → 来源与口径；演示版只展示本地冻结样本，不连接真实账户。<br>线上演示为 2026-11-13 的固定只读快照，使用虚构合成组合，非实时行情；AI 生成文本只做解释，不提供投资或交易建议。</div>
+        <div class="project-note">明确边界：为单机多 Agent 协作设计，不替代服务端权限系统或语义向量检索；当只需要单个静态 AGENTS.md 时无需引入。</div>
         <div class="tags">
-          <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span>
-          <span class="tag">Python</span><span class="tag">ECharts</span><span class="tag">AkShare</span>
+          <span class="tag">PyPI</span><span class="tag">Python stdlib</span><span class="tag">MCP Server</span>
+          <span class="tag">CLI</span><span class="tag">Multi-Agent</span><span class="tag">Git</span>
         </div>
         <div class="project-links">
-          <a class="card-link" href="demo/">打开可交互演示 ↗</a>
-          <a class="card-link" href="https://github.com/MAHONGHAO1/AI-Fund-Management-Platform" target="_blank" rel="noopener">查看源码仓库 ↗</a>
+          <a class="card-link" href="https://github.com/MAHONGHAO1/agent-shared-workspace" target="_blank" rel="noopener">查看源码仓库 ↗</a>
+          <a class="card-link" href="https://pypi.org/project/agent-shared-workspace/" target="_blank" rel="noopener">PyPI 主页 ↗</a>
         </div>
       </div>
 
+    </div>
+
+    <div class="honor-line reveal" style="margin-top:22px;">
+      <strong>早期副项目 · Fund Lens（v0.6.1）</strong>：本地基金净值来源追踪与口径透明化实验（FastAPI + React，虚构合成持仓与冻结公开快照，非实时行情、不构成投资建议）— <a href="demo/">打开离线只读演示 ↗</a> · <a href="https://github.com/MAHONGHAO1/AI-Fund-Management-Platform" target="_blank" rel="noopener">GitHub 源码 ↗</a>
     </div>
   </div>
 </section>
@@ -599,7 +592,7 @@
       </div>
       <div class="skill-box reveal">
         <h4>工程开发</h4>
-        <p>Python、C/C++、ROS1/2、Linux、SQL、Streamlit、Plotly;自动化脚本开发、Docker 镜像构建与多传感器时序同步。</p>
+        <p>Python、C/C++、ROS1/2、Linux、SQL、React、TypeScript、FastAPI、`uv`、Docker 与多传感器时序同步。</p>
       </div>
       <div class="skill-box reveal">
         <h4>AI 协作研发</h4>
