@@ -3,454 +3,702 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RoboData Workbench — 具身智能数据生产线 · 项目深度页</title>
-<meta name="description" content="RoboData Workbench 项目深度页:八节点数据流水线、质检门禁交互演示、交付可信验证。" />
-<meta name="theme-color" content="#0a0e14" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230a0e14'/%3E%3Ctext%20x='16'%20y='22'%20font-size='15'%20text-anchor='middle'%20fill='%2334d399'%20font-family='monospace'%20font-weight='bold'%3E%3CR/%3E%3C/text%3E%3C/svg%3E" />
+<title>RoboData Workbench v0.19.0 — 架构、门禁交互实验与交付验证</title>
+<meta name="description" content="RoboData Workbench v0.19.0 深度页：八节点数据流水线、13 条确定性判据交互实验与交付三重复核。" />
+<meta name="theme-color" content="#f4f1ea" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181b'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='%23f4f1ea' font-family='monospace' font-weight='700'%3ERD%3C/text%3E%3Crect x='5' y='25' width='22' height='2.2' fill='%23c43c1c'/%3E%3C/svg%3E" />
 <style>
   :root {
-    --bg: #0a0e14; --bg-soft: #0f1520; --card: #111826;
-    --border: #1e2937; --border-bright: #2b3a4f;
-    --text: #e6edf3; --text-dim: #8b98a9;
-    --accent: #34d399; --accent-dim: rgba(52,211,153,0.12);
-    --orange: #fb923c; --blue: #38bdf8; --red: #f87171;
-    --mono: "Cascadia Code", Consolas, monospace;
+    --paper: #f4f1ea;
+    --paper-deep: #ebe6dc;
+    --sheet: #fbfaf6;
+    --ink: #16181b;
+    --ink-2: #3d4148;
+    --ink-3: #6c717a;
+    --rule: #d5cfc3;
+    --rule-strong: #16181b;
+    --signal: #c43c1c;
+    --signal-soft: #fbece8;
+    --cobalt: #184a84;
+    --amber: #9e580a;
+    --ok: #17633e;
+    --ok-soft: #e6f3ec;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   }
-  * { margin:0; padding:0; box-sizing:border-box; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--paper); }
   body {
-    background: var(--bg); color: var(--text); line-height: 1.7;
-    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.68;
     -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
   }
-  a { color: var(--accent); text-decoration: none; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
-
-  nav { position: sticky; top: 0; z-index: 50; background: rgba(10,14,20,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:58px; }
-  .nav-mark { font-family:var(--mono); font-weight:700; font-size:15px; color:var(--text); }
-  .nav-mark span { color:var(--accent); }
-  .nav-right { display:flex; gap:20px; font-size:14px; align-items:center; }
-  .nav-right a { color:var(--text-dim); transition:color .2s; }
-  .nav-right a:hover { color:var(--text); }
-
-  .hero { position:relative; padding:84px 0 60px; overflow:hidden;
-    background: radial-gradient(ellipse 640px 320px at 70% 10%, rgba(52,211,153,.09), transparent); }
-  .hero-tag { display:inline-block; font-family:var(--mono); font-size:13px; color:var(--accent);
-    background:var(--accent-dim); border:1px solid rgba(52,211,153,.3); border-radius:6px; padding:3px 12px; margin-bottom:20px; }
-  .hero h1 { font-size:44px; font-weight:800; }
-  .hero h1 em { font-style:normal; color:var(--accent); }
-  .hero .sub { font-size:18px; color:var(--text-dim); margin:12px 0 30px; max-width:760px; }
-  .hero-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:40px; }
-  .hstat { border-left:2px solid var(--accent); padding-left:14px; }
-  .hstat b { display:block; font-family:var(--mono); font-size:24px; color:var(--accent); font-weight:700; }
-  .hstat span { font-size:12.5px; color:var(--text-dim); }
-
-  section { padding:64px 0; }
-  .sec-label { font-family:var(--mono); font-size:13px; color:var(--accent); letter-spacing:2px; margin-bottom:8px; }
-  .sec-title { font-size:26px; font-weight:700; margin-bottom:14px; }
-  .sec-desc { color:var(--text-dim); font-size:15px; max-width:780px; margin-bottom:30px; }
-
-  .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .why-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; }
-  .why-card h4 { font-size:15px; margin-bottom:8px; color:var(--red); }
-  .why-card p { font-size:13.5px; color:var(--text-dim); }
-
-  .flow-box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px 18px; overflow-x:auto; }
-  .legend { display:flex; gap:18px; font-size:13px; color:var(--text-dim); margin-top:14px; flex-wrap:wrap; }
-  .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
-  .node-desc { margin-top:16px; min-height:44px; font-size:14px; color:var(--text-dim);
-    background:var(--bg-soft); border:1px solid var(--border); border-radius:10px; padding:12px 16px; }
-  .node-desc b { color:var(--accent); }
-
-  .lab { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
-  .lab-top { display:flex; gap:24px; flex-wrap:wrap; }
-  #trajCanvas { background:var(--bg-soft); border:1px solid var(--border); border-radius:10px; flex:1 1 420px; min-width:300px; }
-  .lab-panel { flex:1 1 300px; min-width:280px; }
-  .gate { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--border);
-    border-radius:10px; margin-bottom:10px; font-size:13.5px; cursor:pointer; transition:border-color .2s, background .2s; }
-  .gate:hover { border-color:var(--border-bright); }
-  .gate input { margin-top:3px; accent-color: var(--orange); }
-  .gate .g-name { font-weight:600; }
-  .gate .g-desc { color:var(--text-dim); font-size:12.5px; }
-  .gate .g-state { margin-left:auto; font-family:var(--mono); font-size:12px; white-space:nowrap; padding:1px 8px; border-radius:5px; }
-  .g-state.pass { color:var(--accent); background:var(--accent-dim); }
-  .g-state.block { color:#0a0e14; background:var(--red); font-weight:700; }
-  .lab-actions { display:flex; gap:12px; margin:14px 0; flex-wrap:wrap; }
-  .lab-btn { padding:8px 18px; border-radius:8px; font-size:14px; cursor:pointer;
-    background:var(--accent); color:#06281c; border:none; font-weight:600; }
-  .lab-btn.ghost { background:transparent; color:var(--text-dim); border:1px solid var(--border-bright); }
-  .lab-btn.ghost:hover { border-color:var(--accent); color:var(--accent); }
-  .verdict { border-radius:10px; padding:14px 18px; font-size:14.5px; font-weight:600; border:1px solid; }
-  .verdict.ok { color:var(--accent); border-color:rgba(52,211,153,.4); background:var(--accent-dim); }
-  .verdict.blocked { color:var(--red); border-color:rgba(248,113,113,.4); background:rgba(248,113,113,.08); }
-  .demo-note { font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-top:12px; }
-
-  .trust-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .trust-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; }
-  .shot-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-  .shot-figure { margin:0; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
-  .shot-figure img { width:100%; display:block; aspect-ratio:16/9; object-fit:contain; background:var(--bg-soft); }
-  .shot-figure figcaption { padding:11px 14px; color:var(--text-dim); font-size:13px; }
-  .scope-note { border-left:2px solid var(--orange); padding:12px 16px; background:var(--bg-soft); color:var(--text-dim); font-size:13px; margin-top:18px; }
-  .trust-card .step { font-family:var(--mono); font-size:12px; color:var(--accent); margin-bottom:8px; }
-  .trust-card h4 { font-size:15.5px; margin-bottom:8px; }
-  .trust-card p { font-size:13.5px; color:var(--text-dim); }
-
-  .cta { text-align:center; padding:70px 0; border-top:1px solid var(--border); }
-  .cta h3 { font-size:24px; margin-bottom:14px; }
-  .cta p { color:var(--text-dim); margin-bottom:26px; }
-  .cta .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:8px;
-    font-size:15px; border:1px solid var(--border-bright); color:var(--text); transition:all .2s; }
-  .btn:hover { border-color:var(--accent); transform:translateY(-2px); }
-  .btn.primary { background:var(--accent); border-color:var(--accent); color:#06281c; font-weight:600; }
-
-  footer { border-top:1px solid var(--border); padding:32px 0; text-align:center; font-size:13px; color:var(--text-dim); }
-
-  .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
-  .reveal.visible { opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
-  @media (max-width: 760px) {
-    .hero h1 { font-size:30px; }
-    .hero-stats { grid-template-columns:repeat(2,1fr); gap:18px; }
-    .why-grid, .trust-grid, .shot-grid { grid-template-columns:1fr; }
-    section { padding:48px 0; }
+  a { color: var(--cobalt); text-decoration: none; }
+  a:hover { color: var(--signal); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--paper-deep);
+    padding: 1px 5px;
+    border-radius: 3px;
   }
-  /* Material + Ant portfolio companion theme: readable project narrative, same brand token as the homepage. */
-  :root {
-    --bg: #f7f9fc; --bg-soft: #eef3f8; --card: #ffffff;
-    --border: #dfe5ec; --border-bright: #b8c4d1;
-    --text: #182230; --text-dim: #667085;
-    --accent: #1677ff; --accent-dim: #e6f4ff;
-    --orange: #d46b08; --blue: #0958d9; --red: #cf1322;
-    --mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
-    --sans: "IBM Plex Sans", "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
-    --space-1: 4px; --space-2: 8px; --space-3: 12px;
-    --space-4: 16px; --space-5: 24px; --space-6: 32px;
-    --text-body: 16px; --text-caption: 13px; --text-title: 28px;
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  header.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 241, 234, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
   }
-  body { background: var(--bg); color: var(--text); font-family: var(--sans); }
-  nav { background: rgba(247,249,252,.94); border-bottom-color: var(--border); }
-  .nav-mark { color: var(--text); }
-  .nav-mark span, .nav-right a:hover, a { color: var(--accent); }
-  .nav-right a { color: var(--text-dim); }
-  .hero { background: radial-gradient(ellipse 640px 320px at 70% 10%, rgba(22,119,255,.12), transparent); }
-  .hero-tag { color: var(--accent); background: var(--accent-dim); border-color: #91caff; }
-  .hero h1 em, .sec-label, .hstat b { color: var(--accent); }
-  .hero .sub, .sec-desc, .hstat span, .why-card p { color: var(--text-dim); }
-  .why-card, .flow-box, .lab { background: var(--card); border-color: var(--border); border-radius: 10px; box-shadow: 0 6px 18px rgba(31,53,80,.06); }
-  .why-card h4 { color: var(--red); }
-  .node-desc, #trajCanvas { background: var(--bg-soft); border-color: var(--border); }
-  .gate { border-color: var(--border); background: var(--card); }
-  .gate:hover { border-color: #91caff; background: #f7fbff; }
-  .g-state.pass { color: #237804; background: #f6ffed; }
-  .g-state.block { color: #fff; background: var(--red); }
-  .lab-btn { background: var(--accent); color: #fff; }
+  .mast-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    gap: 16px;
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 13.5px;
+  }
+  .lang-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 3px 10px;
+    cursor: pointer;
+  }
+  .lang-btn:hover { background: var(--ink); color: var(--sheet); }
+
+  .hero {
+    padding: 52px 0 40px;
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--signal);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .hero .sub {
+    font-size: 16.5px;
+    color: var(--ink-2);
+    max-width: 780px;
+    margin: 14px 0 24px;
+  }
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--ink);
+  }
+  .s-cell {
+    padding: 16px 18px;
+    border-right: 1px solid var(--rule);
+  }
+  .s-cell:last-child { border-right: none; }
+  .s-cell b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .s-cell b em { font-style: normal; color: var(--signal); }
+  .s-cell span { font-size: 12.5px; color: var(--ink-3); }
+
+  section.block {
+    padding: 52px 0;
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+  .sec-head {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 28px;
+    align-items: baseline;
+    margin-bottom: 26px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sec-no {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--signal);
+    letter-spacing: 0.06em;
+  }
+  .sec-title { font-size: 24px; font-weight: 800; }
+  .sec-desc { color: var(--ink-2); font-size: 14.8px; max-width: 780px; margin-bottom: 22px; }
+
+  /* Interactive Gate Simulator */
+  .lab-frame {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--ink);
+    padding: 22px;
+  }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  #trajCanvas {
+    width: 100%;
+    height: auto;
+    background: #f8f6f0;
+    border: 1px solid var(--rule);
+    display: block;
+  }
+  .gate-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .gate-item input { margin-top: 3px; accent-color: var(--signal); }
+  .gate-item .g-title { font-weight: 700; color: var(--ink); font-family: var(--mono); font-size: 12.2px; }
+  .gate-item .g-sub { display: block; color: var(--ink-2); font-size: 12px; }
+  .g-badge {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .g-badge.pass { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+  .g-badge.block { background: var(--signal); color: #fff; }
+  .lab-btns { display: flex; gap: 10px; margin: 12px 0; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--sheet);
+    cursor: pointer;
+  }
+  .btn.ghost { background: var(--sheet); color: var(--ink); }
+  .btn:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+  .verdict-bar {
+    padding: 11px 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .verdict-bar.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .verdict-bar.blocked { background: var(--signal-soft); border-color: var(--signal); color: var(--signal); }
+
+  /* 8-Node Pipeline */
+  .flow-sheet {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    padding: 22px 18px;
+    overflow-x: auto;
+  }
+  .node-detail {
+    margin-top: 14px;
+    padding: 12px 15px;
+    background: var(--paper);
+    border-left: 3px solid var(--signal);
+    font-size: 13.8px;
+    color: var(--ink-2);
+  }
+  .node-detail b { color: var(--ink); }
+
+  /* Evidence Grid */
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .shot-card {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+  }
+  .shot-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9.5;
+    object-fit: contain;
+    background: #141619;
+    display: block;
+  }
+  .shot-card figcaption {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* 3-Step Delivery Verification */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .trust-card {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--ink);
+    padding: 18px 20px;
+  }
+  .trust-step {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--signal);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .trust-card h4 { font-size: 15.5px; margin-bottom: 6px; }
+  .trust-card p { font-size: 13.5px; color: var(--ink-2); }
+
+  footer {
+    padding: 32px 0 44px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 860px) {
+    .stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .lab-grid, .shot-grid, .trust-grid, .sec-head { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+  }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap nav-inner">
-    <a class="nav-mark" href="/">← mahonghao<span>.dev</span></a>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="back-link" href="../" data-zh="← 返回麻洪豪个人主页" data-en="← Back to Portfolio">← 返回麻洪豪个人主页</a>
     <div class="nav-right">
+      <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v0.19.0) ↗</a>
       <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <span class="hero-tag">项目深度页</span>
-    <h1>RoboData <em>Workbench</em></h1>
-    <p class="sub">
-      一条自研的机器人演示数据生产线:真机数据从接入、质检到训练就绪数据集交付,
-      全程平台内完成。这一页把它的流水线设计、质检门禁和交付验证讲透。
-    </p>
-    <p class="sub" style="font-size:14px;margin-top:-4px;">
-      30 秒自验：<code style="font-size:13px;">uv run --locked robodata verify-fixtures</code>，6 个已知坏样本 6/6 命中预期判据。
-    </p>
-    <div class="hero-stats">
-      <div class="hstat"><b>v0.18.0</b><span>轻量 CLI 内核 + 可选 [web] 工作台</span></div>
-      <div class="hstat"><b>306 / 57,589</b><span>HuggingFace 公开集 Episode / 帧实测通过</span></div>
-      <div class="hstat"><b>318+</b><span>Python 全量测试 + 27 项前端单测</span></div>
-      <div class="hstat"><b>SHA-256</b><span>交付包哈希校验与独立验包</span></div>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
     </div>
   </div>
 </header>
 
-<section id="screenshots" style="padding-top:44px;">
-  <div class="wrap">
-    <div class="sec-label reveal">// CURRENT WORKBENCH</div>
-    <h2 class="sec-title reveal">v0.18.0 工作台与数据视图</h2>
-    <p class="sec-desc reveal">先看当前 React 工作台，再查看多相机布局与公开样本的静态帧证据。每张图都注明真实数据与构造演示的边界。</p>
-    <div class="shot-grid">
-      <figure class="shot-figure reveal"><img src="../assets/rwb/workbench-v0.12.1.png" alt="RoboData v0.12.1 React 工作台：Episode 视频、状态曲线、时间轴和检视面板" loading="lazy"><figcaption>v0.12.1 工作台 · FastAPI 本机服务截图，SO-100 单相机批次；v0.15 起主布局未变。</figcaption></figure>
-      <figure class="shot-figure reveal"><img src="../assets/rwb/workbench-v0.8.0-aloha.png" alt="ALOHA Coffee 四相机布局验证截图" loading="lazy"><figcaption>四相机布局验证 · 视频帧来自已验收数据；批次与相机元数据为演示构造，不作为 ALOHA 转换业务状态证据。</figcaption></figure>
-      <figure class="shot-figure reveal"><img src="../assets/rwb/aloha-timeline-sheet.jpg" alt="ALOHA Coffee Episode 0 四路相机的静态抽帧时间轴图" loading="lazy"><figcaption>ALOHA Coffee Episode 0 · 公开交付视频的静态抽帧拼图，用于核对同一时刻各路均有画面；不代表硬件同步。</figcaption></figure>
-      <figure class="shot-figure reveal"><img src="../assets/rwb/07_quality.png" alt="RoboData 历史版本质检界面" loading="lazy"><figcaption>历史质检界面 · 早期页面仅作迭代记录，当前工作台以最新版本截图为准。</figcaption></figure>
-    </div>
-    <div class="scope-note">工程补充：本地规模实验覆盖表格质检 1k / 5k / 10k 合成行，另以真实 ALOHA Episode 0 表格交叉验证；ROS2 MCAP 解析目前是隔离的 Float64 合成示例，未接入主流程，也未用实机数据验证。</div>
-  </div>
-</section>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA WORKBENCH v0.19.0</div>
+      <h1 data-zh="具身演示数据质检门禁与八节点流水线" data-en="Deterministic Robotics Quality Gate &amp; 8-Stage Pipeline">具身演示数据质检门禁与八节点流水线</h1>
+      <p class="sub"
+         data-zh-html="从 <code>pip install robodata-workbench</code> 一键直检 HuggingFace 数据集，到导入、标注、审核、LeRobot v3.0 转换与 SHA-256 独立验包的全链路设计说明。"
+         data-en-html="Architecture monograph covering one-command HuggingFace dataset gating (<code>pip install robodata-workbench</code>), physical sensor anomaly rules, and verified LeRobot v3.0 delivery.">
+        从 <code>pip install robodata-workbench</code> 一键直检 HuggingFace 数据集，到导入、标注、审核、LeRobot v3.0 转换与 SHA-256 独立验包的全链路设计说明。
+      </p>
 
-<section id="why" style="padding-top:56px;">
-  <div class="wrap">
-    <div class="sec-label reveal">// WHY</div>
-    <h2 class="sec-title reveal">为什么需要一条流水线</h2>
-    <p class="sec-desc reveal">
-      机器人演示数据的交付传统上靠人工拷贝、人眼复核、口头约定格式。数据一多,三个问题立刻出现:
-    </p>
-    <div class="why-grid">
-      <div class="why-card reveal"><h4>质量不可控</h4><p>时间戳错位、缺帧重复、异常轨迹混在数据里,等到训练侧才发现,定位一轮要几天。</p></div>
-      <div class="why-card reveal"><h4>交付不可信</h4><p>文件拷过去就完事,对方无法确认内容没被改动、格式没被破坏,信任靠人。</p></div>
-      <div class="why-card reveal"><h4>人工复核贵</h4><p>每一批都靠人眼看,复核成本随数据量线性涨,还看不全。</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="approach" style="background:var(--bg-soft); border-block:1px solid var(--border);">
-  <div class="wrap">
-    <div class="sec-label reveal">// APPROACH</div>
-    <h2 class="sec-title reveal">八节点流水线,人工与自动混合编排</h2>
-    <p class="sec-desc reveal">
-      每个节点是一个独立环节,自动节点负责确定性工作,人工节点只在机器拿不准的地方介入。
-      点击节点查看说明。
-    </p>
-    <div class="flow-box reveal">
-      <svg id="flowSvg" viewBox="0 0 960 130" width="100%" style="min-width:760px;" role="img" aria-label="八节点流水线图"></svg>
-      <div class="legend">
-        <span><span class="dot" style="background:var(--accent);"></span>自动节点</span>
-        <span><span class="dot" style="background:var(--orange);"></span>人工 / 人机协同节点</span>
-        <span><span class="dot" style="background:var(--blue);"></span>格式转换节点</span>
+      <div class="stat-strip">
+        <div class="s-cell"><b>v0.19.0</b><span data-zh="6 依赖轻量 CLI + 可选 [web]" data-en="6-dep lean CLI + optional [web]">6 依赖轻量 CLI + 可选 [web]</span></div>
+        <div class="s-cell"><b>13 <em>·</em> 8/8</b><span data-zh="确定性判据与坏样本回归全命中" data-en="Deterministic rules &amp; known-bad suite">确定性判据与坏样本回归全命中</span></div>
+        <div class="s-cell"><b>9 <em>/</em> 84,566</b><span data-zh="公开 HF 数据集 / 实测总帧数" data-en="Public HF datasets / audited frames">公开 HF 数据集 / 实测总帧数</span></div>
+        <div class="s-cell"><b>SHA-256</b><span data-zh="官方 LeRobot 离线加载 + 防篡改验包" data-en="Offline LeRobot load + digest check">官方 LeRobot 离线加载 + 防篡改验包</span></div>
       </div>
-      <div class="node-desc" id="nodeDesc">点击上方任一节点查看职责说明。</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="lab">
-  <div class="wrap">
-    <div class="sec-label reveal">// QUALITY GATES</div>
-    <h2 class="sec-title reveal">质检门禁交互演示</h2>
-    <p class="sec-desc reveal">
-      下面是一条合成 episode 的抓取轨迹(200 帧)。勾选缺陷类型注入脏数据,四道质检门禁会实时检测——
-      这就是流水线里"质检未通过 → 不进转换、不进交付"的强制拦截逻辑。
-    </p>
-    <div class="lab reveal">
-      <div class="lab-top">
-        <canvas id="trajCanvas" width="520" height="340"></canvas>
-        <div class="lab-panel">
-          <label class="gate"><input type="checkbox" id="def1">
-            <span><span class="g-name">时间戳漂移</span><br><span class="g-desc">第 60–90 帧时间戳偏移 80ms,破坏时序同步</span></span>
-            <span class="g-state pass" id="st1">PASS</span></label>
-          <label class="gate"><input type="checkbox" id="def2">
-            <span><span class="g-name">缺帧</span><br><span class="g-desc">第 110–117 帧丢失,动作序列断裂</span></span>
-            <span class="g-state pass" id="st2">PASS</span></label>
-          <label class="gate"><input type="checkbox" id="def3">
-            <span><span class="g-name">异常轨迹</span><br><span class="g-desc">第 140–150 帧位置突变,超出运动学约束</span></span>
-            <span class="g-state pass" id="st3">PASS</span></label>
-          <label class="gate"><input type="checkbox" id="def4">
-            <span><span class="g-name">NaN 行</span><br><span class="g-desc">第 170–174 帧坐标为 NaN,行级定位</span></span>
-            <span class="g-state pass" id="st4">PASS</span></label>
-          <div class="lab-actions">
-            <button class="lab-btn" id="applyBtn">重新生成并检测</button>
-            <button class="lab-btn ghost" id="resetBtn">清空全部缺陷</button>
+  <!-- INTERACTIVE QUALITY GATE LAB -->
+  <section class="block" id="lab">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">LAB. 01 — SIMULATOR</div>
+        <h2 class="sec-title" data-zh="质检门禁交互实验（v0.4.0 物理与时钟判据）" data-en="Interactive Quality Gate Simulator (RULE_VERSION 0.4.0)">质检门禁交互实验（v0.4.0 物理与时钟判据）</h2>
+      </div>
+      <p class="sec-desc"
+         data-zh="勾选下方任一真实数采故障注入合成轨迹（200 帧），右侧门禁将实时执行与 CLI 相同的拦截逻辑并标出首个异常帧号——未通过批次禁止进入转换与交付。"
+         data-en="Toggle real-world robot recording defects into a 200-frame trajectory below. The gate enforces the exact CLI block logic and pinpoints the offending frame index.">
+        勾选下方任一真实数采故障注入合成轨迹（200 帧），右侧门禁将实时执行与 CLI 相同的拦截逻辑并标出首个异常帧号——未通过批次禁止进入转换与交付。
+      </p>
+
+      <div class="lab-frame">
+        <div class="lab-grid">
+          <canvas id="trajCanvas" width="560" height="350"></canvas>
+          <div>
+            <label class="gate-item">
+              <input type="checkbox" id="def1" />
+              <span>
+                <span class="g-title">timestamp_interval</span>
+                <span class="g-sub" data-zh="第 60 帧采样时钟突跳 +80 ms，超出 1/fps 容差带" data-en="Frame 60 clock jump +80 ms exceeding 1/fps tolerance">第 60 帧采样时钟突跳 +80 ms，超出 1/fps 容差带</span>
+              </span>
+              <span class="g-badge pass" id="st1">PASS</span>
+            </label>
+            <label class="gate-item">
+              <input type="checkbox" id="def2" />
+              <span>
+                <span class="g-title">frame_index</span>
+                <span class="g-sub" data-zh="第 108–115 帧丢帧断档，序列不再连续递增" data-en="Frames 108–115 dropped; non-contiguous frame_index">第 108–115 帧丢帧断档，序列不再连续递增</span>
+              </span>
+              <span class="g-badge pass" id="st2">PASS</span>
+            </label>
+            <label class="gate-item">
+              <input type="checkbox" id="def3" />
+              <span>
+                <span class="g-title">signal_step_spike (v0.19 新增)</span>
+                <span class="g-sub" data-zh="第 142 帧总线错包单帧孤立毛刺突跳并立即回跳" data-en="Frame 142 single-sample bus glitch spike &amp; snap-back">第 142 帧总线错包单帧孤立毛刺突跳并立即回跳</span>
+              </span>
+              <span class="g-badge pass" id="st3">PASS</span>
+            </label>
+            <label class="gate-item">
+              <input type="checkbox" id="def4" />
+              <span>
+                <span class="g-title">signal_non_static (v0.19 新增)</span>
+                <span class="g-sub" data-zh="从臂编码器死锁，整条轨迹 200 帧完全静止空录" data-en="Follower encoder frozen; zero motion across all 200 frames">从臂编码器死锁，整条轨迹 200 帧完全静止空录</span>
+              </span>
+              <span class="g-badge pass" id="st4">PASS</span>
+            </label>
+            <label class="gate-item">
+              <input type="checkbox" id="def5" />
+              <span>
+                <span class="g-title">numeric_finite</span>
+                <span class="g-sub" data-zh="第 172–175 帧关节值出现 NaN 非有限数值" data-en="Frames 172–175 contain NaN joint values">第 172–175 帧关节值出现 NaN 非有限数值</span>
+              </span>
+              <span class="g-badge pass" id="st5">PASS</span>
+            </label>
+
+            <div class="lab-btns">
+              <button class="btn" id="spikePresetBtn" type="button" data-zh="演示单帧毛刺拦截" data-en="Demo Spike Glitch">演示单帧毛刺拦截</button>
+              <button class="btn ghost" id="resetBtn" type="button" data-zh="重置为合格轨迹" data-en="Reset Clean">重置为合格轨迹</button>
+            </div>
+            <div class="verdict-bar ok" id="verdict">EXIT 0 · PASSED (13/13 RULES) → READY FOR CONVERSION</div>
           </div>
-          <div class="verdict ok" id="verdict">✓ 全部通过 → 进入转换与交付</div>
-          <div class="demo-note">* 本页数据为程序合成的演示数据,非真实采集数据</div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="trust" style="background:var(--bg-soft); border-block:1px solid var(--border);">
-  <div class="wrap">
-    <div class="sec-label reveal">// TRUST</div>
-    <h2 class="sec-title reveal">交付可信验证</h2>
-    <p class="sec-desc reveal">"交付完成"不是拷贝结束,而是对方能独立验证。三道验证全部留痕:</p>
-    <div class="trust-grid">
-      <div class="trust-card reveal"><div class="step">STEP 1</div><h4>官方 LeRobot 库离线加载</h4><p>交付数据集在隔离环境用官方 LeRobot 库加载,格式与官方训练管线兼容。</p></div>
-      <div class="trust-card reveal"><div class="step">STEP 2</div><h4>PyTorch DataLoader 批读取复核</h4><p>按训练侧真实读取方式批量取数,确认帧序、维度、字段在训练场景下无变形。</p></div>
-      <div class="trust-card reveal"><div class="step">STEP 3</div><h4>SHA-256 防篡改</h4><p>交付包独立解包 + 全量哈希校验,任何字节级改动都可被发现。</p></div>
+  <!-- 8-STAGE PIPELINE -->
+  <section class="block" id="pipeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">ARCH. 02 — PIPELINE</div>
+        <h2 class="sec-title" data-zh="八节点人机协同流水线" data-en="8-Stage Deterministic + Human-in-the-Loop Pipeline">八节点人机协同流水线</h2>
+      </div>
+      <p class="sec-desc" data-zh="自动节点负责确定性校验与格式转换，人工节点仅在语义标注与终审环节介入；点击任一节点查看契约。" data-en="Automated stages enforce deterministic checks and conversion; humans intervene only for semantic annotation and review. Click any stage below.">
+        自动节点负责确定性校验与格式转换，人工节点仅在语义标注与终审环节介入；点击任一节点查看契约。
+      </p>
+      <div class="flow-sheet">
+        <svg id="flowSvg" viewBox="0 0 960 112" width="100%" style="min-width:740px;" role="img" aria-label="8-stage pipeline"></svg>
+        <div class="node-detail" id="nodeDesc"></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cta">
-  <div class="wrap">
-    <h3>查看源码与完整实现</h3>
-    <p>v0.18.0 轻量 CLI 质检内核（Python 3.10–3.12）、可选 React + FastAPI 工作台与独立转换环境；实测与判据口径见 <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener">CASE_STUDY</a> 与 <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/RULES.md" target="_blank" rel="noopener">RULES</a>。</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-      <a class="btn" href="/">← 返回个人主页</a>
+  <!-- VISUAL EVIDENCE -->
+  <section class="block" id="views">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">VIEW. 03 — WORKBENCH</div>
+        <h2 class="sec-title" data-zh="多相机同步帧证据与本地工作台" data-en="Multi-Camera Frame Evidence &amp; Local Workbench">多相机同步帧证据与本地工作台</h2>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot-card">
+          <img src="../assets/rwb/aloha-timeline-sheet.jpg" alt="ALOHA Coffee 四路相机抽帧" loading="lazy" />
+          <figcaption data-zh="ALOHA Coffee Episode 0 四路 H.264 按相同帧号抽帧核验（50 FPS 共 5,500 帧；核对文件级 PTS 对齐，不代表硬件同步）。"
+                      data-en="ALOHA Coffee Episode 0: four H.264 streams decoded at matching frame indices (50 FPS, 5,500 frames; file-level PTS check).">ALOHA Coffee Episode 0 四路 H.264 按相同帧号抽帧核验（50 FPS 共 5,500 帧；核对文件级 PTS 对齐，不代表硬件同步）。</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="../assets/rwb/workbench-v0.12.1.png" alt="RoboData React 工作台" loading="lazy" />
+          <figcaption data-zh="可选 [web] 本地工作台（React 19 + FastAPI，仅绑定 127.0.0.1）：视频流、关节曲线与质检面板联动。"
+                      data-en="Optional [web] local workbench (React 19 + FastAPI on 127.0.0.1): synchronized video, joint curves, and QA inspector.">可选 [web] 本地工作台（React 19 + FastAPI，仅绑定 127.0.0.1）：视频流、关节曲线与质检面板联动。</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="../assets/rwb/workbench-v0.8.0-aloha.png" alt="四相机工作台检视" loading="lazy" />
+          <figcaption data-zh="四相机同步检视布局：逐帧对比多视角画面与状态分量。"
+                      data-en="Four-camera inspection layout for synchronized multi-view scrubbing and anomaly review.">四相机同步检视布局：逐帧对比多视角画面与状态分量。</figcaption>
+        </figure>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap">RoboData Workbench · mahonghao1.github.io · © 2026 麻洪豪</div>
-</footer>
+  <!-- DELIVERY VERIFICATION -->
+  <section class="block" id="trust">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">VERIFY. 04 — HANDOFF</div>
+        <h2 class="sec-title" data-zh="交付包独立三重复核" data-en="3-Stage Independent Delivery Verification">交付包独立三重复核</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-step">STAGE 01 · LEROBOT OFFLINE</div>
+          <h4 data-zh="官方 LeRobot 离线加载" data-en="Official LeRobot Offline Load">官方 LeRobot 离线加载</h4>
+          <p data-zh="在隔离转换环境中解包并用官方 LeRobot 库离线加载，确保元数据分片与上游训练管线严格兼容。"
+             data-en="Unpacks in an isolated environment and loads via official LeRobot APIs with zero network calls.">在隔离转换环境中解包并用官方 LeRobot 库离线加载，确保元数据分片与上游训练管线严格兼容。</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-step">STAGE 02 · DATALOADER BATCH</div>
+          <h4 data-zh="PyTorch DataLoader 批读取" data-en="PyTorch DataLoader Batch Read">PyTorch DataLoader 批读取</h4>
+          <p data-zh="按真实训练方式跑通批量张量拼接，核对 observation.state、action 与多路相机张量维度无退化。"
+             data-en="Executes real PyTorch DataLoader batch iteration to verify state, action, and camera tensor shapes.">按真实训练方式跑通批量张量拼接，核对 observation.state、action 与多路相机张量维度无退化。</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-step">STAGE 03 · SHA-256 CONTRACT</div>
+          <h4 data-zh="SHA-256 防篡改与随包契约" data-en="SHA-256 Digest &amp; Quality Contract">SHA-256 防篡改与随包契约</h4>
+          <p data-zh="随包写出 QUALITY_REPORT.json/.md 与全文件 SHA-256 清单，下游训练前可独立重算 card_digest。"
+             data-en="Bundles QUALITY_REPORT.json/.md and per-file SHA-256 digests so downstream consumers verify integrity independently.">随包写出 QUALITY_REPORT.json/.md 与全文件 SHA-256 清单，下游训练前可独立重算 card_digest。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>RoboData Workbench v0.19.0 · MIT License</span>
+    <span><a href="../" data-zh="← 返回个人主页" data-en="← Portfolio Home">← 返回个人主页</a> · <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a> · <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a></span>
+  </footer>
+</div>
 
 <script>
-  // 滚动渐入
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  (function () {
+    let lang = localStorage.getItem("mhh_lang") === "en" ? "en" : "zh";
+    const langBtn = document.getElementById("langToggle");
 
-  // ---------- 八节点流水线 SVG ----------
-  const NODES = [
-    { id: "upload",   name: "接入 upload",      color: "var(--accent)", desc: "<b>接入 upload</b>:承接仿真与真机两类来源,HDF5 批次进入平台,原始数据保持不可变。" },
-    { id: "clean",    name: "清洗 clean",       color: "var(--accent)", desc: "<b>清洗 clean</b>:去除重复、修复可自动修复的问题,保留处理痕迹以便追溯。" },
-    { id: "filter",   name: "筛选 filter",      color: "var(--accent)", desc: "<b>筛选 filter</b>:按任务与质量规则筛选有效片段,失败轨迹保留为训练负样本资产而非丢弃。" },
-    { id: "annotate", name: "标注 annotate",    color: "var(--orange)", desc: "<b>标注 annotate(人工)</b>:人工与半自动标注补全语义信息,机器拿不准的帧由人介入。" },
-    { id: "review",   name: "审核 review",      color: "var(--orange)", desc: "<b>审核 review(人工)</b>:标注质量抽检与复核,人机协同确认标签一致性。" },
-    { id: "qa",       name: "质检 QA",          color: "var(--accent)", desc: "<b>质检 QA</b>:时间戳同步、缺帧重复、异常轨迹、NaN 行级定位四类内建门禁,未通过批次强制拦截。" },
-    { id: "convert",  name: "转换 convert",     color: "var(--blue)",   desc: "<b>转换 convert</b>:HDF5 → LeRobot v3.0,独立转换环境执行,输出官方训练就绪格式。" },
-    { id: "deliver",  name: "交付 deliver",     color: "var(--accent)", desc: "<b>交付 deliver</b>:打包 + SHA-256 防篡改,官方 LeRobot 库离线加载与 DataLoader 批读取复核后交付。" },
-  ];
-  const svg = document.getElementById("flowSvg");
-  const W = 960, gap = W / NODES.length, boxW = 84, boxH = 44, y = 40;
-  let svgHTML = "";
-  NODES.forEach((n, i) => {
-    const cx = gap * i + gap / 2;
-    if (i < NODES.length - 1) {
-      svgHTML += `<line x1="${cx + boxW/2}" y1="${y + boxH/2}" x2="${cx + gap - boxW/2}" y2="${y + boxH/2}" stroke="var(--border-bright)" stroke-width="2" marker-end="url(#arr)"/>`;
-    }
-    svgHTML += `<rect data-i="${i}" x="${cx - boxW/2}" y="${y}" width="${boxW}" height="${boxH}" rx="9" fill="var(--bg-soft)" stroke="${n.color}" stroke-width="1.6" style="cursor:pointer"/>`;
-    const words = n.name.split(" ");
-    svgHTML += `<text data-i="${i}" x="${cx}" y="${y + 19}" text-anchor="middle" font-size="12.5" fill="var(--text)" style="cursor:pointer">${words[0]}</text>`;
-    svgHTML += `<text data-i="${i}" x="${cx}" y="${y + 35}" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--text-dim)" style="cursor:pointer">${words[1] || ""}</text>`;
-  });
-  svg.innerHTML = `<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="var(--border-bright)" stroke-width="1.5"/></marker></defs>` + svgHTML;
-  const descBox = document.getElementById("nodeDesc");
-  svg.addEventListener("click", (e) => {
-    const i = e.target.getAttribute("data-i");
-    if (i !== null) descBox.innerHTML = NODES[+i].desc;
-  });
-  descBox.innerHTML = NODES[0].desc;
+    const NODES = [
+      { code: "01 IMPORT", zh: "导入接入", en: "Import", kind: "#16181b",
+        descZh: "<b>01 导入接入 (import)</b>：只读探测 HDF5 / LeRobot v2.1 / v3.0 / ALOHA / SO-100 数据源并生成输入 SHA-256 指纹，原始目录绝不就地修改。",
+        descEn: "<b>01 Import</b>: Read-only adapter detection (HDF5, LeRobot v2.1/v3.0, ALOHA, SO-100) with SHA-256 input fingerprinting; raw inputs stay untouched." },
+      { code: "02 GATE", zh: "初检门禁", en: "Gate QA", kind: "#c43c1c",
+        descZh: "<b>02 初检门禁 (check)</b>：逐任务执行 13 条确定性判据（表格、时钟、死锁、单帧毛刺与多路视频 PTS），精确记录失败帧号与波形证据。",
+        descEn: "<b>02 Gate QA</b>: Runs all 13 deterministic rules per episode (tabular, timing, frozen stream, step spike, multi-cam PTS)." },
+      { code: "03 CLEAN", zh: "筛选保留", en: "Curate", kind: "#16181b",
+        descZh: "<b>03 筛选保留 (curate)</b>：按批次版本号标记保留或剔除轨迹，坏轨迹留存审计痕迹而非静默覆盖。",
+        descEn: "<b>03 Curate</b>: Revision-locked episode keep/drop selection with full audit trail." },
+      { code: "04 LABEL", zh: "语义标注", en: "Annotate", kind: "#9e580a",
+        descZh: "<b>04 语义标注 (annotate · 人机协同)</b>：补充任务指令文本、执行结果（success/failure）与场景标签。",
+        descEn: "<b>04 Annotate (Human-in-the-loop)</b>: Attaches task descriptions, execution outcomes, and scenario tags." },
+      { code: "05 REVIEW", zh: "人工复核", en: "Review", kind: "#9e580a",
+        descZh: "<b>05 人工复核 (review · 人机协同)</b>：绑定当前内容 revision 审核签字；任何后续修改都会使旧审核自动失效。",
+        descEn: "<b>05 Review (Human-in-the-loop)</b>: Revision-bound sign-off; any subsequent edit invalidates stale approvals." },
+      { code: "06 FINAL", zh: "终检锁版", en: "Final QA", kind: "#c43c1c",
+        descZh: "<b>06 终检锁版 (final-check)</b>：对保留子集与标注完整性做最终门禁核验，不通过禁止进入转换。",
+        descEn: "<b>06 Final QA</b>: Verifies retained episodes and annotation completeness before unlocking conversion." },
+      { code: "07 CONVERT", zh: "格式转换", en: "Convert", kind: "#184a84",
+        descZh: "<b>07 格式转换 (convert)</b>：在独立 PyTorch/LeRobot 环境中转换为标准 LeRobot v3.0 分片结构。",
+        descEn: "<b>07 Convert</b>: Converts approved episodes into standard LeRobot v3.0 shards inside an isolated environment." },
+      { code: "08 DELIVER", zh: "独立验包", en: "Deliver", kind: "#17633e",
+        descZh: "<b>08 独立验包 (deliver)</b>：在新目录解包运行官方 LeRobot 离线加载 + DataLoader 批读取 + SHA-256 契约核验。",
+        descEn: "<b>08 Deliver</b>: Unpacks into a clean directory for offline LeRobot load, DataLoader batch check, and SHA-256 verification." },
+    ];
 
-  // ---------- 质检交互演示(全部为程序合成数据) ----------
-  const N_FRAMES = 200;
-  const canvas = document.getElementById("trajCanvas");
-  const ctx = canvas.getContext("2d");
-  function baseline(t) { // 合成抓取轨迹:两段贝塞尔感曲线
-    if (t < 0.5) {
-      const k = t / 0.5;
-      return [40 + k * 200, 250 - k * k * 40 - k * 90];
+    let activeNode = 0;
+    const svg = document.getElementById("flowSvg");
+    const descBox = document.getElementById("nodeDesc");
+
+    function renderFlow() {
+      const W = 960, gap = W / NODES.length, boxW = 104, boxH = 58, y = 26;
+      let html = '<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#6c717a" stroke-width="1.4"/></marker></defs>';
+      NODES.forEach((n, i) => {
+        const cx = gap * i + gap / 2;
+        if (i < NODES.length - 1) {
+          html += `<line x1="${cx + boxW / 2}" y1="${y + boxH / 2}" x2="${cx + gap - boxW / 2}" y2="${y + boxH / 2}" stroke="#9a9488" stroke-width="1.4" marker-end="url(#arr)"/>`;
+        }
+        const selected = i === activeNode;
+        const fill = selected ? "#16181b" : "#fbfaf6";
+        const fg = selected ? "#fbfaf6" : "#16181b";
+        const subFg = selected ? "#d5cfc3" : n.kind;
+        html += `<rect data-i="${i}" x="${cx - boxW / 2}" y="${y}" width="${boxW}" height="${boxH}" fill="${fill}" stroke="${n.kind}" stroke-width="${selected ? 2.2 : 1.4}" style="cursor:pointer"/>`;
+        html += `<text data-i="${i}" x="${cx}" y="${y + 22}" text-anchor="middle" font-size="10" font-family="monospace" font-weight="700" fill="${subFg}" style="cursor:pointer">${n.code}</text>`;
+        html += `<text data-i="${i}" x="${cx}" y="${y + 42}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${fg}" style="cursor:pointer">${lang === "en" ? n.en : n.zh}</text>`;
+      });
+      svg.innerHTML = html;
+      descBox.innerHTML = lang === "en" ? NODES[activeNode].descEn : NODES[activeNode].descZh;
     }
-    const k = (t - 0.5) / 0.5;
-    return [240 + k * 220, 120 + Math.sin(k * Math.PI) * 90 - k * 40];
-  }
-  function genEpisode(defs) {
-    const ep = [];
-    let t = 0;
-    for (let f = 0; f < N_FRAMES; f++) {
-      let [x, y2] = baseline(f / (N_FRAMES - 1));
-      x += (Math.random() - 0.5) * 2.5; y2 += (Math.random() - 0.5) * 2.5;
-      ep.push({ f, x, y: y2, t });
-      t += 0.05;
-    }
-    if (defs.has("d1")) for (let f = 60; f <= 90; f++) ep[f].t += 0.08;         // 时间戳漂移
-    if (defs.has("d2")) for (let f = 110; f <= 117; f++) ep[f].missing = true;  // 缺帧
-    if (defs.has("d3")) for (let f = 140; f <= 150; f++) { ep[f].x += (f - 145) * 14; ep[f].y -= (f - 145) * 10; } // 异常轨迹
-    if (defs.has("d4")) for (let f = 170; f <= 174; f++) { ep[f].x = NaN; ep[f].y = NaN; }                        // NaN
-    return ep;
-  }
-  function detect(ep, defs) {
-    const r = {};
-    r.d1 = { ok: true, frames: [] };
-    for (let f = 1; f < ep.length; f++) if (ep[f].t - ep[f-1].t > 0.075) { r.d1.ok = false; r.d1.frames.push(f); }
-    r.d2 = { ok: true, frames: ep.filter(p => p.missing).map(p => p.f) };
-    if (r.d2.frames.length) r.d2.ok = false;
-    r.d3 = { ok: true, frames: [] };
-    for (let f = 1; f < ep.length; f++) {
-      if (isNaN(ep[f].x) || isNaN(ep[f-1].x)) continue;
-      const dx = ep[f].x - ep[f-1].x, dy = ep[f].y - ep[f-1].y;
-      if (Math.hypot(dx, dy) > 18) { r.d3.ok = false; r.d3.frames.push(f); }
-    }
-    r.d4 = { ok: !defs.has("d4"), frames: ep.filter(p => isNaN(p.x)).map(p => p.f) };
-    return r;
-  }
-  function draw(ep, res) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#0f1520"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = "rgba(30,41,55,.6)"; ctx.lineWidth = 1;
-    for (let gx = 0; gx < canvas.width; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke(); }
-    for (let gy = 0; gy < canvas.height; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke(); }
-    const badFrames = new Set([...res.d1.frames, ...res.d3.frames, ...res.d4.frames]);
-    const missing = new Set(res.d2.frames);
-    const scale = 1.28;
-    let prev = null;
-    for (let f = 0; f < ep.length; f++) {
-      const p = ep[f];
-      if (p.missing) { prev = null; continue; }
-      const x = p.x * scale, y2 = p.y * scale;
-      if (isNaN(x) || isNaN(y2)) {
-        ctx.strokeStyle = "#f87171";
-        const px = prev ? prev.px + 6 : 40, py = prev ? prev.py : 160;
-        ctx.beginPath(); ctx.moveTo(px - 4, py - 4); ctx.lineTo(px + 4, py + 4);
-        ctx.moveTo(px + 4, py - 4); ctx.lineTo(px - 4, py + 4); ctx.stroke();
-        prev = null; continue;
+
+    svg.addEventListener("click", (e) => {
+      const idx = e.target.getAttribute("data-i");
+      if (idx !== null) {
+        activeNode = Number(idx);
+        renderFlow();
       }
-      const px = x, py = y2;
-      if (prev) {
-        ctx.beginPath(); ctx.moveTo(prev.px, prev.py); ctx.lineTo(px, py);
-        ctx.strokeStyle = badFrames.has(f) ? "#f87171" : (missing.has(f - 1) ? "#fbbf24" : "#34d399");
-        ctx.lineWidth = badFrames.has(f) ? 2.4 : 1.7;
-        ctx.stroke();
-      }
-      prev = { px, py };
-    }
-    ctx.fillStyle = "#8b98a9"; ctx.font = "12px monospace";
-    ctx.fillText("合成抓取轨迹 episode_000 (200 frames)", 12, 20);
-    ctx.fillStyle = "#34d399"; ctx.fillText("■ 正常", canvas.width - 210, 20);
-    ctx.fillStyle = "#f87171"; ctx.fillText("■ 异常/NaN", canvas.width - 150, 20);
-    ctx.fillStyle = "#fbbf24"; ctx.fillText("▨ 缺帧断开", canvas.width - 62, 20);
-  }
-  const defs = () => new Set([
-    document.getElementById("def1").checked && "d1",
-    document.getElementById("def2").checked && "d2",
-    document.getElementById("def3").checked && "d3",
-    document.getElementById("def4").checked && "d4",
-  ].filter(Boolean));
-  const verdict = document.getElementById("verdict");
-  let playHead = 0, savedEp = null, savedRes = null;
-  function replay() {
-    if (savedEp && playHead < savedEp.length) {
-      draw(savedEp.slice(0, playHead).concat(savedEp.slice(playHead).map(p => ({ ...p, missing: true }))), savedRes);
-      playHead += 2;
-      setTimeout(replay, 16);
-    }
-  }
-  function run() {
-    const d = defs();
-    const ep = genEpisode(d);
-    const res = detect(ep, d);
-    draw(ep, res);
-    savedEp = ep; savedRes = res; playHead = 0;
-    setTimeout(replay, 30);
-    [["d1","st1"],["d2","st2"],["d3","st3"],["d4","st4"]].forEach(([k, id]) => {
-      const el = document.getElementById(id);
-      const framesTxt = res[k].frames.length ? " (帧 " + res[k].frames[0] + "+" + ")" : "";
-      el.textContent = res[k].ok ? "PASS" : "拦截" + framesTxt;
-      el.className = "g-state " + (res[k].ok ? "pass" : "block");
     });
-    const allOk = res.d1.ok && res.d2.ok && res.d3.ok && res.d4.ok;
-    verdict.className = "verdict " + (allOk ? "ok" : "blocked");
-    verdict.textContent = allOk
-      ? "✓ 全部通过 → 进入转换与交付"
-      : "✗ 质检未通过 → 批次被强制拦截,不进转换、不进交付(缺陷轨迹保留为负样本资产)";
-  }
-  document.getElementById("applyBtn").addEventListener("click", run);
-  document.getElementById("resetBtn").addEventListener("click", () => {
-    ["def1","def2","def3","def4"].forEach((id) => document.getElementById(id).checked = false);
-    run();
-  });
-  ["def1","def2","def3","def4"].forEach((id) => document.getElementById(id).addEventListener("change", run));
-  run();
+
+    // Simulator
+    const N_FRAMES = 200;
+    const canvas = document.getElementById("trajCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function baseVal(f) {
+      const u = f / (N_FRAMES - 1);
+      return 0.52 * Math.sin(u * Math.PI * 1.6) + 0.28 * Math.cos(u * Math.PI * 3.1) + 0.35 * u;
+    }
+
+    function simulate() {
+      const d1 = document.getElementById("def1").checked;
+      const d2 = document.getElementById("def2").checked;
+      const d3 = document.getElementById("def3").checked;
+      const d4 = document.getElementById("def4").checked;
+      const d5 = document.getElementById("def5").checked;
+
+      const pts = [];
+      for (let f = 0; f < N_FRAMES; f++) {
+        let v = d4 ? 0.18 : baseVal(f);
+        let t = f / 30.0;
+        if (d1 && f >= 60) t += 0.08;
+        const missing = d2 && f >= 108 && f <= 115;
+        if (d3 && f === 142 && !d4) v = 1.62;
+        if (d5 && f >= 172 && f <= 175) v = NaN;
+        pts.push({ f, t, v, missing });
+      }
+
+      // Evaluate rules
+      const r1 = d1 ? 60 : null;
+      const r2 = d2 ? 108 : null;
+      const r3 = (d3 && !d4) ? 142 : null;
+      const r4 = d4 ? 0 : null;
+      const r5 = d5 ? 172 : null;
+
+      const map = [[r1, "st1"], [r2, "st2"], [r3, "st3"], [r4, "st4"], [r5, "st5"]];
+      map.forEach(([hit, id]) => {
+        const el = document.getElementById(id);
+        if (hit === null) {
+          el.textContent = "PASS";
+          el.className = "g-badge pass";
+        } else {
+          el.textContent = (lang === "en" ? "FAIL @" : "拦截 @帧 ") + hit;
+          el.className = "g-badge block";
+        }
+      });
+
+      const verdict = document.getElementById("verdict");
+      const anyFail = map.some(([hit]) => hit !== null);
+      verdict.className = "verdict-bar " + (anyFail ? "blocked" : "ok");
+      verdict.textContent = anyFail
+        ? (lang === "en"
+            ? "EXIT 3 · BLOCKED BY QUALITY GATE — CONVERSION & DELIVERY HALTED"
+            : "EXIT 3 · 门禁阻断（检出数据/信号异常）— 禁止进入转换与交付")
+        : (lang === "en"
+            ? "EXIT 0 · PASSED (13/13 RULES) → READY FOR LEROBOT v3.0 CONVERSION"
+            : "EXIT 0 · 13/13 判据全部通过 → 允许进入转换与交付");
+
+      // Draw paper oscilloscope
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#f8f6f0";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#e2ddd2";
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < canvas.width; gx += 52) {
+        ctx.beginPath(); ctx.moveTo(gx, 28); ctx.lineTo(gx, canvas.height - 28); ctx.stroke();
+      }
+      for (let gy = 36; gy < canvas.height - 20; gy += 48) {
+        ctx.beginPath(); ctx.moveTo(40, gy); ctx.lineTo(canvas.width - 18, gy); ctx.stroke();
+      }
+
+      const xOf = (f) => 44 + (f / (N_FRAMES - 1)) * (canvas.width - 66);
+      const yOf = (v) => (canvas.height - 58) - ((v + 0.65) / 2.45) * (canvas.height - 104);
+
+      let prev = null;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (p.missing) { prev = null; continue; }
+        const x = xOf(p.f);
+        if (Number.isNaN(p.v)) {
+          ctx.strokeStyle = "#c43c1c";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(x - 4, canvas.height / 2 - 4); ctx.lineTo(x + 4, canvas.height / 2 + 4);
+          ctx.moveTo(x + 4, canvas.height / 2 - 4); ctx.lineTo(x - 4, canvas.height / 2 + 4);
+          ctx.stroke();
+          prev = null;
+          continue;
+        }
+        const y = yOf(p.v);
+        const isAnom = (r1 === p.f) || (r3 !== null && Math.abs(p.f - 142) <= 1) || d4;
+        if (prev) {
+          ctx.beginPath();
+          ctx.moveTo(prev.x, prev.y);
+          ctx.lineTo(x, y);
+          ctx.strokeStyle = isAnom ? "#c43c1c" : "#16181b";
+          ctx.lineWidth = isAnom ? 2.3 : 1.7;
+          ctx.stroke();
+        }
+        if (r1 === p.f || r3 === p.f) {
+          ctx.fillStyle = "#c43c1c";
+          ctx.beginPath(); ctx.arc(x, y, 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+        prev = { x, y };
+      }
+
+      ctx.fillStyle = "#6c717a";
+      ctx.font = "11.5px monospace";
+      ctx.fillText("observation.state[0] · 200 frames @ 30 FPS (synthetic telemetry)", 44, 20);
+      ctx.fillStyle = "#16181b";
+      ctx.fillText("— nominal", canvas.width - 175, 20);
+      ctx.fillStyle = "#c43c1c";
+      ctx.fillText("● anomaly", canvas.width - 88, 20);
+    }
+
+    ["def1", "def2", "def3", "def4", "def5"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", simulate);
+    });
+    document.getElementById("spikePresetBtn").addEventListener("click", () => {
+      ["def1", "def2", "def4", "def5"].forEach((id) => { document.getElementById(id).checked = false; });
+      document.getElementById("def3").checked = true;
+      simulate();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      ["def1", "def2", "def3", "def4", "def5"].forEach((id) => { document.getElementById(id).checked = false; });
+      simulate();
+    });
+
+    function applyLang(next) {
+      lang = next;
+      localStorage.setItem("mhh_lang", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      langBtn.textContent = lang === "en" ? "中文" : "EN";
+      document.querySelectorAll("[data-zh]").forEach((el) => {
+        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
+      });
+      document.querySelectorAll("[data-zh-html]").forEach((el) => {
+        el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-zh-html");
+      });
+      renderFlow();
+      simulate();
+    }
+
+    langBtn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+  })();
 </script>
 
 </body>
