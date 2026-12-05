@@ -158,38 +158,26 @@
   .hero-grid > *, .flagship-grid > *, .plat-grid > *, .sec4-grid > *, .exp-row > *, .ledger-cell {
     min-width: 0;
   }
-  .title-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
+  .sig-heading {
+    margin-bottom: 16px;
   }
-  .hero h1 {
-    font-size: 46px;
-    line-height: 1.08;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+  .sig-hero {
+    display: block;
+    height: 98px;
+    width: auto;
+    max-width: min(100%, 268px);
+    object-fit: contain;
+    user-select: none;
   }
-  .hero h1 span.en {
+  .sig-heading span.en {
     display: block;
     font-family: var(--mono);
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 14.5px;
+    font-weight: 600;
     color: var(--ink-3);
-    letter-spacing: 0.06em;
-    margin-top: 6px;
+    letter-spacing: 0.08em;
+    margin-top: 10px;
     text-transform: uppercase;
-  }
-  .sig-stamp {
-    height: 68px;
-    width: auto;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-    filter: contrast(1.25) brightness(1.04);
-    opacity: 0.92;
-    user-select: none;
   }
   .hero-role {
     font-size: 18.5px;
@@ -818,7 +806,7 @@
     .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
     .ledger-cell { padding: 16px 12px !important; }
     .sec-head, .exp-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .hero h1 { font-size: 34px; }
+    .sig-hero { height: 78px; max-width: 215px; }
     .dossier-table th, .spec-table th { width: 82px; padding: 8px 10px; }
     .dossier-table td, .spec-table td { padding: 8px 10px; }
   }
@@ -856,13 +844,10 @@
 
       <div class="hero-grid">
         <div>
-          <div class="title-row">
-            <h1>
-              <span data-zh="麻洪豪" data-en="Honghao Ma">麻洪豪</span>
-              <span class="en">MAHONGHAO · ROBOTICS DATA INFRASTRUCTURE</span>
-            </h1>
-            <img class="sig-stamp" src="assets/signature.jpg" alt="麻洪豪 毛笔签名" />
-          </div>
+          <h1 class="sig-heading">
+            <img class="sig-hero" src="assets/signature.png" alt="麻洪豪 Honghao Ma" width="1065" height="432" />
+            <span class="en">HONGHAO MA · ROBOTICS DATA INFRASTRUCTURE</span>
+          </h1>
 
           <p class="hero-role"
              data-zh="具身智能数据算法工程师 · 真机数采 / 质检门禁 / LeRobot 工具链"
