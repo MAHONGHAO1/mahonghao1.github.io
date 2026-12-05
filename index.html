@@ -17,7 +17,7 @@
     --sheet: #fbfaf6;
     --ink: #16181b;
     --ink-2: #3d4148;
-    --ink-3: #6c717a;
+    --ink-3: #52565f;
     --rule: #d5cfc3;
     --rule-strong: #16181b;
     --signal: #c43c1c;
@@ -32,7 +32,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; background: var(--paper); }
+  html { scroll-behavior: smooth; background: var(--paper); overflow-x: clip; }
   body {
     background: var(--paper);
     color: var(--ink);
@@ -41,6 +41,7 @@
     line-height: 1.68;
     -webkit-font-smoothing: antialiased;
     font-variant-numeric: tabular-nums;
+    overflow-x: clip;
   }
   a { color: var(--cobalt); text-decoration: none; transition: color .15s ease, border-color .15s ease; }
   a:hover { color: var(--signal); }
@@ -103,6 +104,7 @@
   .nav-bar a {
     color: var(--ink-2);
     font-weight: 500;
+    white-space: nowrap;
   }
   .nav-bar a .idx {
     font-family: var(--mono);
@@ -149,9 +151,12 @@
   .hero-kicker b { color: var(--signal); font-weight: 600; }
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.38fr 1fr;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
     gap: 44px;
     align-items: start;
+  }
+  .hero-grid > *, .flagship-grid > *, .plat-grid > *, .sec4-grid > *, .exp-row > *, .ledger-cell {
+    min-width: 0;
   }
   .title-row {
     display: flex;
@@ -283,7 +288,7 @@
     font-size: 11.5px;
     text-transform: uppercase;
   }
-  .dossier-table td { color: var(--ink); font-weight: 500; }
+  .dossier-table td { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; word-break: break-word; }
 
   /* ---------- Metrics Ledger ---------- */
   .ledger {
@@ -405,7 +410,7 @@
 
   .flagship-grid {
     display: grid;
-    grid-template-columns: 1.05fr 1.15fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
     gap: 32px;
     align-items: start;
   }
@@ -419,6 +424,8 @@
     margin-bottom: 10px;
     font-size: 14.5px;
     color: var(--ink-2);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .prose-list li::before {
     content: "—";
@@ -539,10 +546,15 @@
     border-top: 1px solid var(--rule);
   }
 
+  .table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+  }
   .bench-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 16px;
     background: var(--sheet);
     border: 1px solid var(--rule);
     font-size: 12.5px;
@@ -584,7 +596,7 @@
   /* ---------- SEC 02: Quic Robot Platforms ---------- */
   .plat-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 26px;
   }
   .plat-card {
@@ -704,7 +716,7 @@
   /* ---------- SEC 04: Tooling, Stack & Honors ---------- */
   .sec4-grid {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: 28px;
     align-items: start;
   }
@@ -722,6 +734,8 @@
     border: 1px solid var(--rule);
     font-size: 13px;
     color: var(--ink-2);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .spec-box {
     background: var(--sheet);
@@ -747,6 +761,8 @@
     border-bottom: 1px solid var(--rule);
     text-align: left;
     vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
   .spec-table th {
@@ -792,15 +808,19 @@
   }
 
   @media (max-width: 900px) {
+    .wrap { padding: 0 16px; }
     .brand-meta { display: none; }
+    .nav-bar { gap: 11px; font-size: 12.5px; }
     .nav-bar a.hide-sm { display: none; }
-    .hero-grid, .flagship-grid, .plat-grid, .sec4-grid { grid-template-columns: 1fr; }
-    .ledger-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-grid, .flagship-grid, .plat-grid, .sec4-grid { grid-template-columns: minmax(0, 1fr); }
+    .ledger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ledger-cell:nth-child(2) { border-right: none; }
     .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
-    .ledger-cell { padding: 16px 14px !important; }
-    .sec-head, .exp-row { grid-template-columns: 1fr; gap: 8px; }
-    .hero h1 { font-size: 36px; }
+    .ledger-cell { padding: 16px 12px !important; }
+    .sec-head, .exp-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .hero h1 { font-size: 34px; }
+    .dossier-table th, .spec-table th { width: 82px; padding: 8px 10px; }
+    .dossier-table td, .spec-table td { padding: 8px 10px; }
   }
 </style>
 </head>
@@ -1022,10 +1042,11 @@
             <div class="viewer-cap" id="rwbCap">ALOHA Coffee 四路 H.264 相机按相同帧号（0, 150, …, 1050；50 FPS 共 5,500 帧）解码抽帧核验图</div>
           </div>
 
+          <div class="table-scroll">
           <table class="bench-table">
-            <caption data-zh="公开 HuggingFace LeRobot v3.0 端到端实测摘录（Python 3.12 · 含全量 MP4 解码）"
-                     data-en="Pinned HuggingFace LeRobot v3.0 End-to-End Audit (Python 3.12 · Full MP4 Decode)">
-              公开 HuggingFace LeRobot v3.0 端到端实测摘录（Python 3.12 · 含全量 MP4 解码）
+            <caption data-zh="公开 HuggingFace LeRobot v3.0 端到端实测（含全量 MP4 解码耗时；门禁结论已按 v0.4.0 复核）"
+                     data-en="Pinned HuggingFace LeRobot v3.0 End-to-End Audit (Full MP4 decode timings; verdicts verified under v0.4.0)">
+              公开 HuggingFace LeRobot v3.0 端到端实测（含全量 MP4 解码耗时；门禁结论已按 v0.4.0 复核）
             </caption>
             <thead>
               <tr>
@@ -1049,7 +1070,7 @@
                 <td class="status-ok">50/50 PASS</td>
               </tr>
               <tr>
-                <td><code>lerobot/aloha_sim_transfer_cube</code> (6a43d500)</td>
+                <td><code>lerobot/aloha_sim_transfer_cube_human</code> (6a43d500)</td>
                 <td class="num">50 / 20,000</td>
                 <td class="num">12.55 s</td>
                 <td class="status-ok">50/50 PASS</td>
@@ -1074,6 +1095,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </div>
@@ -1229,8 +1251,8 @@
             <ul class="prose-list" style="margin:0;">
               <li data-zh="基于 Python 搭建自动化多模态数据处理与清洗流水线，累计处理 PB 级超 4 亿帧样本，数据交付合格率稳定在 98% 以上。"
                   data-en="Built automated Python multimodal data cleaning and QA pipelines processing over 400M frames at PB scale with ≥98% delivery qualification rate.">基于 Python 搭建自动化多模态数据处理与清洗流水线，累计处理 PB 级超 4 亿帧样本，数据交付合格率稳定在 98% 以上。</li>
-              <li data-zh="参与 VLA 模型真机推理部署与 RL 策略验证，构建标准化评测数据集，支撑团队开源项目与 arXiv 论文发布。"
-                  data-en="Supported real-robot VLA inference rollouts and RL policy evaluations, curating standardized benchmark datasets for open-source releases and arXiv publications.">参与 VLA 模型真机推理部署与 RL 策略验证，构建标准化评测数据集，支撑团队开源项目与 arXiv 论文发布。</li>
+              <li data-zh-html="参与 VLA 模型真机推理部署与 RL 策略验证，构建标准化评测数据集，支撑团队开源项目（<a href='https://github.com/TeleHuman/PRTS' target='_blank' rel='noopener'>TeleHuman/PRTS ↗</a>）与论文发布（<a href='https://arxiv.org/abs/2604.27472' target='_blank' rel='noopener'>arXiv:2604.27472 ↗</a>）。"
+                  data-en-html="Supported real-robot VLA inference rollouts and RL policy evaluations, curating standardized benchmark datasets for open-source releases (<a href='https://github.com/TeleHuman/PRTS' target='_blank' rel='noopener'>TeleHuman/PRTS ↗</a>) and <a href='https://arxiv.org/abs/2604.27472' target='_blank' rel='noopener'>arXiv:2604.27472 ↗</a>.">参与 VLA 模型真机推理部署与 RL 策略验证，构建标准化评测数据集，支撑团队开源项目（<a href="https://github.com/TeleHuman/PRTS" target="_blank" rel="noopener">TeleHuman/PRTS ↗</a>）与论文发布（<a href="https://arxiv.org/abs/2604.27472" target="_blank" rel="noopener">arXiv:2604.27472 ↗</a>）。</li>
             </ul>
           </div>
         </div>
@@ -1293,9 +1315,9 @@
           </div>
 
           <div class="sub-archive"
-               data-zh-html="<strong>早期归档实验 · Fund Lens（v0.6.1）</strong>：在切入具身数据门禁前用于验证「多源回退留痕、区间不足显式标不可用」的本地数据溯源练手项目（FastAPI + React，合成持仓与离线快照）— <a href='demo/'>静态演示 ↗</a> · <a href='https://github.com/MAHONGHAO1/AI-Fund-Management-Platform' target='_blank' rel='noopener'>源码 ↗</a>"
-               data-en-html="<strong>Archived Early Experiment · Fund Lens (v0.6.1)</strong>: Local data-provenance exercise built prior to RoboData to test explicit fallback tracing and missing-window guards (synthetic holdings, offline snapshot) — <a href='demo/'>Static Demo ↗</a> · <a href='https://github.com/MAHONGHAO1/AI-Fund-Management-Platform' target='_blank' rel='noopener'>Source ↗</a>">
-            <strong>早期归档实验 · Fund Lens（v0.6.1）</strong>：在切入具身数据门禁前用于验证「多源回退留痕、区间不足显式标不可用」的本地数据溯源练手项目（FastAPI + React，合成持仓与离线快照）— <a href="demo/">静态演示 ↗</a> · <a href="https://github.com/MAHONGHAO1/AI-Fund-Management-Platform" target="_blank" rel="noopener">源码 ↗</a>
+               data-zh-html="<strong>早期归档实验 · Fund Lens（仓库 v0.6.1）</strong>：在切入具身数据门禁前用于验证「多源回退留痕、区间不足显式标不可用」的本地数据溯源练手项目（合成持仓与离线快照）— <a href='demo/'>v0.3.0 静态快照演示 ↗</a> · <a href='https://github.com/MAHONGHAO1/AI-Fund-Management-Platform' target='_blank' rel='noopener'>v0.6.1 仓库源码 ↗</a>"
+               data-en-html="<strong>Archived Early Experiment · Fund Lens (Repo v0.6.1)</strong>: Local data-provenance exercise built prior to RoboData to test explicit fallback tracing and missing-window guards (synthetic holdings, offline snapshot) — <a href='demo/'>v0.3.0 Static Snapshot ↗</a> · <a href='https://github.com/MAHONGHAO1/AI-Fund-Management-Platform' target='_blank' rel='noopener'>v0.6.1 Repo Source ↗</a>">
+            <strong>早期归档实验 · Fund Lens（仓库 v0.6.1）</strong>：在切入具身数据门禁前用于验证「多源回退留痕、区间不足显式标不可用」的本地数据溯源练手项目（合成持仓与离线快照）— <a href="demo/">v0.3.0 静态快照演示 ↗</a> · <a href="https://github.com/MAHONGHAO1/AI-Fund-Management-Platform" target="_blank" rel="noopener">v0.6.1 仓库源码 ↗</a>
           </div>
         </div>
 
@@ -1351,7 +1373,7 @@
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Image preview">
-  <img id="lightboxImg" src="" alt="Preview" />
+  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Preview" />
 </div>
 
 <script>
@@ -1417,7 +1439,7 @@
         setTimeout(() => {
           copyBtn.textContent = currentLang === "en" ? "Copy" : "复制命令";
         }, 1600);
-      });
+      }).catch(() => {});
     });
 
     // Lightbox zoom

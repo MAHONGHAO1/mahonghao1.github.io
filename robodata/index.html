@@ -14,7 +14,7 @@
     --sheet: #fbfaf6;
     --ink: #16181b;
     --ink-2: #3d4148;
-    --ink-3: #6c717a;
+    --ink-3: #52565f;
     --rule: #d5cfc3;
     --rule-strong: #16181b;
     --signal: #c43c1c;
@@ -28,7 +28,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; background: var(--paper); }
+  html { scroll-behavior: smooth; background: var(--paper); overflow-x: clip; }
   body {
     background: var(--paper);
     color: var(--ink);
@@ -37,6 +37,7 @@
     line-height: 1.68;
     -webkit-font-smoothing: antialiased;
     font-variant-numeric: tabular-nums;
+    overflow-x: clip;
   }
   a { color: var(--cobalt); text-decoration: none; }
   a:hover { color: var(--signal); }
@@ -166,10 +167,11 @@
   }
   .lab-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 24px;
     align-items: start;
   }
+  .lab-grid > * { min-width: 0; }
   #trajCanvas {
     width: 100%;
     height: auto;
@@ -298,9 +300,11 @@
   }
 
   @media (max-width: 860px) {
-    .stat-strip { grid-template-columns: repeat(2, 1fr); }
-    .lab-grid, .shot-grid, .trust-grid, .sec-head { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px; }
+    .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lab-grid, .shot-grid, .trust-grid, .sec-head { grid-template-columns: minmax(0, 1fr); }
     .hero h1 { font-size: 32px; }
+    #flowSvg { min-width: 680px; }
   }
 </style>
 </head>
@@ -373,7 +377,7 @@
             <label class="gate-item">
               <input type="checkbox" id="def3" />
               <span>
-                <span class="g-title">signal_step_spike (v0.19 新增)</span>
+                <span class="g-title" data-zh="signal_step_spike (v0.19 新增)" data-en="signal_step_spike (New in v0.19)">signal_step_spike (v0.19 新增)</span>
                 <span class="g-sub" data-zh="第 142 帧总线错包单帧孤立毛刺突跳并立即回跳" data-en="Frame 142 single-sample bus glitch spike &amp; snap-back">第 142 帧总线错包单帧孤立毛刺突跳并立即回跳</span>
               </span>
               <span class="g-badge pass" id="st3">PASS</span>
@@ -381,7 +385,7 @@
             <label class="gate-item">
               <input type="checkbox" id="def4" />
               <span>
-                <span class="g-title">signal_non_static (v0.19 新增)</span>
+                <span class="g-title" data-zh="signal_non_static (v0.19 新增)" data-en="signal_non_static (New in v0.19)">signal_non_static (v0.19 新增)</span>
                 <span class="g-sub" data-zh="从臂编码器死锁，整条轨迹 200 帧完全静止空录" data-en="Follower encoder frozen; zero motion across all 200 frames">从臂编码器死锁，整条轨迹 200 帧完全静止空录</span>
               </span>
               <span class="g-badge pass" id="st4">PASS</span>
@@ -417,7 +421,7 @@
         自动节点负责确定性校验与格式转换，人工节点仅在语义标注与终审环节介入；点击任一节点查看契约。
       </p>
       <div class="flow-sheet">
-        <svg id="flowSvg" viewBox="0 0 960 112" width="100%" style="min-width:740px;" role="img" aria-label="8-stage pipeline"></svg>
+        <svg id="flowSvg" viewBox="0 0 960 112" width="100%" role="img" aria-label="8-stage pipeline"></svg>
         <div class="node-detail" id="nodeDesc"></div>
       </div>
     </div>
@@ -473,8 +477,8 @@
         <div class="trust-card">
           <div class="trust-step">STAGE 03 · SHA-256 CONTRACT</div>
           <h4 data-zh="SHA-256 防篡改与随包契约" data-en="SHA-256 Digest &amp; Quality Contract">SHA-256 防篡改与随包契约</h4>
-          <p data-zh="随包写出 QUALITY_REPORT.json/.md 与全文件 SHA-256 清单，下游训练前可独立重算 card_digest。"
-             data-en="Bundles QUALITY_REPORT.json/.md and per-file SHA-256 digests so downstream consumers verify integrity independently.">随包写出 QUALITY_REPORT.json/.md 与全文件 SHA-256 清单，下游训练前可独立重算 card_digest。</p>
+          <p data-zh="随包写出 dataset_card.json（card_digest）与全文件 SHA-256 清单，支持下游训练前独立重算摘要；CLI 直检亦支持 --emit-contract 写出 QUALITY_REPORT.json/.md。"
+             data-en="Bundles dataset_card.json (card_digest) and per-file SHA-256 manifests for independent pre-training verification; CLI check also supports --emit-contract for QUALITY_REPORT.json/.md.">随包写出 dataset_card.json（card_digest）与全文件 SHA-256 清单，支持下游训练前独立重算摘要；CLI 直检亦支持 --emit-contract 写出 QUALITY_REPORT.json/.md。</p>
         </div>
       </div>
     </div>
@@ -495,8 +499,8 @@
 
     const NODES = [
       { code: "01 IMPORT", zh: "导入接入", en: "Import", kind: "#16181b",
-        descZh: "<b>01 导入接入 (import)</b>：只读探测 HDF5 / LeRobot v2.1 / v3.0 / ALOHA / SO-100 数据源并生成输入 SHA-256 指纹，原始目录绝不就地修改。",
-        descEn: "<b>01 Import</b>: Read-only adapter detection (HDF5, LeRobot v2.1/v3.0, ALOHA, SO-100) with SHA-256 input fingerprinting; raw inputs stay untouched." },
+        descZh: "<b>01 导入接入 (import)</b>：只读探测 HDF5 / LeRobot v2.1 / ALOHA / SO-100 / Matching Cable 数据源并生成输入 SHA-256 指纹，原始目录绝不就地修改。",
+        descEn: "<b>01 Import</b>: Read-only adapter detection (HDF5, LeRobot v2.1, ALOHA, SO-100, Matching Cable) with SHA-256 input fingerprinting; raw inputs stay untouched." },
       { code: "02 GATE", zh: "初检门禁", en: "Gate QA", kind: "#c43c1c",
         descZh: "<b>02 初检门禁 (check)</b>：逐任务执行 13 条确定性判据（表格、时钟、死锁、单帧毛刺与多路视频 PTS），精确记录失败帧号与波形证据。",
         descEn: "<b>02 Gate QA</b>: Runs all 13 deterministic rules per episode (tabular, timing, frozen stream, step spike, multi-cam PTS)." },
@@ -552,8 +556,9 @@
       }
     });
 
-    // Simulator
+    // Simulator with HiDPI canvas scaling
     const N_FRAMES = 200;
+    const LOGICAL_W = 560, LOGICAL_H = 350;
     const canvas = document.getElementById("trajCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -563,6 +568,13 @@
     }
 
     function simulate() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      if (canvas.width !== Math.round(LOGICAL_W * dpr)) {
+        canvas.width = Math.round(LOGICAL_W * dpr);
+        canvas.height = Math.round(LOGICAL_H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       const d1 = document.getElementById("def1").checked;
       const d2 = document.getElementById("def2").checked;
       const d3 = document.getElementById("def3").checked;
@@ -575,15 +587,15 @@
         let t = f / 30.0;
         if (d1 && f >= 60) t += 0.08;
         const missing = d2 && f >= 108 && f <= 115;
-        if (d3 && f === 142 && !d4) v = 1.62;
+        if (d3 && f === 142) v = 1.62;
         if (d5 && f >= 172 && f <= 175) v = NaN;
         pts.push({ f, t, v, missing });
       }
 
-      // Evaluate rules
+      // Evaluate rules independently so toggling one never masks another
       const r1 = d1 ? 60 : null;
       const r2 = d2 ? 108 : null;
-      const r3 = (d3 && !d4) ? 142 : null;
+      const r3 = d3 ? 142 : null;
       const r4 = d4 ? 0 : null;
       const r5 = d5 ? 172 : null;
 
@@ -611,38 +623,58 @@
             : "EXIT 0 · 13/13 判据全部通过 → 允许进入转换与交付");
 
       // Draw paper oscilloscope
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
       ctx.fillStyle = "#f8f6f0";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
       ctx.strokeStyle = "#e2ddd2";
       ctx.lineWidth = 1;
-      for (let gx = 40; gx < canvas.width; gx += 52) {
-        ctx.beginPath(); ctx.moveTo(gx, 28); ctx.lineTo(gx, canvas.height - 28); ctx.stroke();
+      for (let gx = 40; gx < LOGICAL_W; gx += 52) {
+        ctx.beginPath(); ctx.moveTo(gx, 30); ctx.lineTo(gx, LOGICAL_H - 28); ctx.stroke();
       }
-      for (let gy = 36; gy < canvas.height - 20; gy += 48) {
-        ctx.beginPath(); ctx.moveTo(40, gy); ctx.lineTo(canvas.width - 18, gy); ctx.stroke();
+      for (let gy = 38; gy < LOGICAL_H - 20; gy += 48) {
+        ctx.beginPath(); ctx.moveTo(40, gy); ctx.lineTo(LOGICAL_W - 18, gy); ctx.stroke();
       }
 
-      const xOf = (f) => 44 + (f / (N_FRAMES - 1)) * (canvas.width - 66);
-      const yOf = (v) => (canvas.height - 58) - ((v + 0.65) / 2.45) * (canvas.height - 104);
+      const xOf = (f) => 44 + (f / (N_FRAMES - 1)) * (LOGICAL_W - 66);
+      const yOf = (v) => (LOGICAL_H - 58) - ((v + 0.65) / 2.45) * (LOGICAL_H - 104);
 
       let prev = null;
+      let lastValidBeforeGap = null;
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
-        if (p.missing) { prev = null; continue; }
+        if (p.missing) {
+          if (prev) lastValidBeforeGap = prev;
+          prev = null;
+          continue;
+        }
         const x = xOf(p.f);
         if (Number.isNaN(p.v)) {
           ctx.strokeStyle = "#c43c1c";
           ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.moveTo(x - 4, canvas.height / 2 - 4); ctx.lineTo(x + 4, canvas.height / 2 + 4);
-          ctx.moveTo(x + 4, canvas.height / 2 - 4); ctx.lineTo(x - 4, canvas.height / 2 + 4);
+          ctx.moveTo(x - 4, LOGICAL_H / 2 - 4); ctx.lineTo(x + 4, LOGICAL_H / 2 + 4);
+          ctx.moveTo(x + 4, LOGICAL_H / 2 - 4); ctx.lineTo(x - 4, LOGICAL_H / 2 + 4);
           ctx.stroke();
           prev = null;
           continue;
         }
         const y = yOf(p.v);
+        if (lastValidBeforeGap) {
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = "#c43c1c";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(lastValidBeforeGap.x, lastValidBeforeGap.y);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = "#c43c1c";
+          ctx.beginPath(); ctx.arc(lastValidBeforeGap.x, lastValidBeforeGap.y, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI * 2); ctx.fill();
+          lastValidBeforeGap = null;
+        }
         const isAnom = (r1 === p.f) || (r3 !== null && Math.abs(p.f - 142) <= 1) || d4;
         if (prev) {
           ctx.beginPath();
@@ -659,13 +691,13 @@
         prev = { x, y };
       }
 
-      ctx.fillStyle = "#6c717a";
-      ctx.font = "11.5px monospace";
-      ctx.fillText("observation.state[0] · 200 frames @ 30 FPS (synthetic telemetry)", 44, 20);
+      ctx.fillStyle = "#52565f";
+      ctx.font = "11px monospace";
+      ctx.fillText("state[0] · 200f @ 30Hz", 44, 21);
       ctx.fillStyle = "#16181b";
-      ctx.fillText("— nominal", canvas.width - 175, 20);
+      ctx.fillText("— nominal", LOGICAL_W - 182, 21);
       ctx.fillStyle = "#c43c1c";
-      ctx.fillText("● anomaly", canvas.width - 88, 20);
+      ctx.fillText("● anomaly", LOGICAL_W - 92, 21);
     }
 
     ["def1", "def2", "def3", "def4", "def5"].forEach((id) => {
@@ -685,6 +717,9 @@
       lang = next;
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      document.title = lang === "en"
+        ? "RoboData Workbench v0.19.0 — Architecture, Gate Simulator & Delivery Verification"
+        : "RoboData Workbench v0.19.0 — 架构、门禁交互实验与交付验证";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
