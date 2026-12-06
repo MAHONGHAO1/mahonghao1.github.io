@@ -839,7 +839,7 @@
       <div class="hero-kicker">
         <span data-zh-html="<b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程"
               data-en-html="<b>ENGINEERING MONOGRAPH</b> &nbsp;/&nbsp; B.Eng. Robotics Engineering · SIT"><b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程</span>
-        <span>PYPI: ROBODATA-WORKBENCH v0.19.1</span>
+        <span>PYPI: ROBODATA-WORKBENCH v1.0.0</span>
       </div>
 
       <div class="hero-grid">
@@ -889,7 +889,7 @@
             </tr>
             <tr>
               <th data-zh="开源代表" data-en="Packages">开源代表</th>
-              <td><code>robodata-workbench</code> (v0.19.1) · <code>agent-shared-workspace</code> (v0.2.1)</td>
+              <td><code>robodata-workbench</code> (v1.0.0) · <code>agent-shared-workspace</code> (v0.2.1)</td>
             </tr>
             <tr>
               <th data-zh="教育背景" data-en="Education">教育背景</th>
@@ -912,8 +912,8 @@
         </div>
         <div class="ledger-cell">
           <div class="ledger-tag" data-zh="确定性门禁 · 坏样本回归" data-en="DETERMINISTIC GATE · FIXTURES">确定性门禁 · 坏样本回归</div>
-          <div class="ledger-val">13 Rules <em>·</em> 8/8</div>
-          <div class="ledger-desc" data-zh="覆盖表格、视频 PTS、关节死锁与单帧毛刺；社区集实抓 3 处硬件毛刺" data-en="Tabular, video PTS, frozen-joint &amp; step-spike rules; 3 wild spikes caught">覆盖表格、视频 PTS、关节死锁与单帧毛刺；社区集实抓 3 处硬件毛刺</div>
+          <div class="ledger-val">17 Checks <em>·</em> 8/8</div>
+          <div class="ledger-desc" data-zh="覆盖表格、视频 PTS、毛刺死锁、首尾死区裁剪、Jerk、夹爪抽搐与黑屏冻帧" data-en="13 deterministic rules + 4 teleop quality detectors (idle auto-trim, jerk, chatter, blackout)">覆盖表格、视频 PTS、毛刺死锁、首尾死区裁剪、Jerk、夹爪抽搐与黑屏冻帧</div>
         </div>
         <div class="ledger-cell">
           <div class="ledger-tag" data-zh="真机长时序与对账 · 擎仓内部" data-en="TELEOP &amp; RECONCILIATION · QUIC">真机长时序与对账 · 擎仓内部</div>
@@ -940,17 +940,17 @@
       <div class="sec-head">
         <div class="sec-no">SEC. 01 — FLAGSHIP</div>
         <div class="sec-title-wrap">
-          <h2 class="sec-title" data-zh="RoboData · 具身数据交付前质检门禁与工作台" data-en="RoboData · Pre-Delivery Quality Gate &amp; LeRobot Workbench">RoboData · 具身数据交付前质检门禁与工作台</h2>
+          <h2 class="sec-title" data-zh="RoboData Studio v1.0 · 全格式具身数据极速体检与洗片工作台" data-en="RoboData Studio v1.0 · Zero-Copy Embodied AI Dataset Doctor &amp; Trimmer">RoboData Studio v1.0 · 全格式具身数据极速体检与洗片工作台</h2>
           <span class="sec-sub">Embodied-AI-Data-Processing-Platform · MIT License</span>
         </div>
       </div>
 
       <div class="flagship-meta">
-        <span class="pill live">PyPI · robodata-workbench v0.19.1</span>
-        <span class="pill accent">RULE_VERSION 0.4.0 · 13 Rules</span>
-        <span class="pill">Python 3.10–3.12 · 6 Core Deps</span>
-        <span class="pill">Optional [web]: React 19 + FastAPI</span>
-        <span class="pill">GitHub Action · JUnit / SARIF</span>
+        <span class="pill live">PyPI · robodata-workbench v1.0.0</span>
+        <span class="pill accent">17 Quality Checks · LeRobot / HDF5 / ROS 2 MCAP</span>
+        <span class="pill">Zero-Copy &lt;800ms Open · &lt;50ms Switch</span>
+        <span class="pill">shadcn/ui + TanStack + uPlot 60fps</span>
+        <span class="pill">Unified LeRobot v3.0 Export</span>
       </div>
 
       <div class="flagship-grid">
@@ -962,17 +962,17 @@
           </p>
 
           <ul class="prose-list">
-            <li data-zh-html="<strong>零 Web 框架强制依赖 + 直连 HuggingFace</strong>：CLI 核心仅保留 <code>numpy</code> / <code>pandas</code> / <code>pyarrow</code> / <code>av</code> / <code>requests</code> / <code>pillow</code>；支持 <code>--hf-repo</code> 自动锁定 commit SHA 并按需拉取指定分片抽检。"
-                data-en-html="<strong>Lean CLI Core + Direct HuggingFace Audits</strong>: Only 6 core dependencies (<code>numpy</code>, <code>pandas</code>, <code>pyarrow</code>, <code>av</code>, <code>requests</code>, <code>pillow</code>); <code>--hf-repo</code> pins upstream commit SHAs and fetches only requested shards.">
-              <strong>零 Web 框架强制依赖 + 直连 HuggingFace</strong>：CLI 核心仅保留 <code>numpy</code> / <code>pandas</code> / <code>pyarrow</code> / <code>av</code> / <code>requests</code> / <code>pillow</code>；支持 <code>--hf-repo</code> 自动锁定 commit SHA 并按需拉取指定分片抽检。
+            <li data-zh-html="<strong>全格式零拷贝秒开（LeRobot / HF / HDF5 / ROS 2 MCAP）</strong>：<code>robodata open</code> 原地只读秒开，标准 ALOHA/Robomimic/ROS 2 免配置直开，陌生字段弹 3 秒下拉映射卡并支持懒加载帧流，百条数据首屏 &lt;800ms、切集 &lt;50ms。"
+                data-en-html="<strong>Zero-Copy Universal Open (LeRobot / HF / HDF5 / ROS 2 MCAP)</strong>: <code>robodata open</code> inspects local folders or HuggingFace datasets read-only in &lt;800ms with &lt;50ms switching, auto-sniffing ALOHA/Robomimic/ROS 2 schemas plus a 3-second dropdown mapper.">
+              <strong>全格式零拷贝秒开（LeRobot / HF / HDF5 / ROS 2 MCAP）</strong>：<code>robodata open</code> 原地只读秒开，标准 ALOHA/Robomimic/ROS 2 免配置直开，陌生字段弹 3 秒下拉映射卡并支持懒加载帧流，百条数据首屏 &lt;800ms、切集 &lt;50ms。
             </li>
-            <li data-zh-html="<strong>13 条确定性判据 + 8/8 坏样本反例集</strong>：覆盖 8 条表格时钟判据、3 条逐相机视频解码/PTS 对齐判据，以及 <code>signal_non_static</code>（整段死锁空录）与 <code>signal_step_spike</code>（五点窗口孤立毛刺）两条真机物理信号判据。"
-                data-en-html="<strong>13 Deterministic Rules + 8/8 Known-Bad Suite</strong>: 8 tabular/clock checks, 3 per-camera video PTS checks, plus 2 physical trajectory checks (<code>signal_non_static</code> &amp; 5-point <code>signal_step_spike</code> impulse detector).">
-              <strong>13 条确定性判据 + 8/8 坏样本反例集</strong>：覆盖 8 条表格时钟判据、3 条逐相机视频解码/PTS 对齐判据，以及 <code>signal_non_static</code>（整段死锁空录）与 <code>signal_step_spike</code>（五点窗口孤立毛刺）两条真机物理信号判据。
+            <li data-zh-html="<strong>17 项体检 + 0–100 烂片置顶</strong>：在 13 条硬判据基础上新增<strong>首尾静止死区自动标裁剪点</strong>、<strong>动作抖动 Jerk</strong>、<strong>夹爪抽搐</strong>与<strong>运动关联相机黑屏/冻帧</strong>，坏片自动排到最前。"
+                data-en-html="<strong>17 Quality Checks &amp; Bad-First Ranking</strong>: 13 deterministic integrity rules plus 4 teleoperation detectors (head/tail idle auto-trim, action jerk, gripper chatter, motion-correlated camera blackout/freeze) ranked 0–100.">
+              <strong>17 项体检 + 0–100 烂片置顶</strong>：在 13 条硬判据基础上新增<strong>首尾静止死区自动标裁剪点</strong>、<strong>动作抖动 Jerk</strong>、<strong>夹爪抽搐</strong>与<strong>运动关联相机黑屏/冻帧</strong>，坏片自动排到最前。
             </li>
-            <li data-zh-html="<strong>可选本地工作台与独立验包</strong>：按需安装 <code>[web]</code> 启用四相机帧级同步检视与状态曲线，转换产物经官方 LeRobot 离线加载、DataLoader 批读取与 SHA-256 清单三重复核。"
-                data-en-html="<strong>Optional Local Workbench &amp; Delivery Verification</strong>: Install <code>[web]</code> for 4-camera frame scrubbing, joint plots, curation, and independent LeRobot + DataLoader + SHA-256 ZIP verification.">
-              <strong>可选本地工作台与独立验包</strong>：按需安装 <code>[web]</code> 启用四相机帧级同步检视与状态曲线，转换产物经官方 LeRobot 离线加载、DataLoader 批读取与 SHA-256 清单三重复核。
+            <li data-zh-html="<strong>剪映式单屏导播台 + 统一导出标准 LeRobot v3.0</strong>：基于 <code>Tailwind + shadcn/ui + TanStack + uPlot</code>，键盘流掐头去尾裁剪与清洗战报卡，支持 0.2s 硬链接逻辑导出或物理转码导出标准 LeRobot v3.0。"
+                data-en-html="<strong>Single-Screen NLE Studio + Unified LeRobot v3.0 Export</strong>: Rebuilt with <code>Tailwind + shadcn/ui + TanStack + uPlot</code> for keyboard-first trimming, Before/After summaries, and instant logical (~0.2s hardlink) or physical LeRobot v3.0 export.">
+              <strong>剪映式单屏导播台 + 统一导出标准 LeRobot v3.0</strong>：基于 <code>Tailwind + shadcn/ui + TanStack + uPlot</code>，键盘流掐头去尾裁剪与清洗战报卡，支持 0.2s 硬链接逻辑导出或物理转码导出标准 LeRobot v3.0。
             </li>
           </ul>
 
@@ -981,11 +981,11 @@
               <span>QUICKSTART · PYTHON 3.10–3.12</span>
               <button class="copy-btn" id="copyCmdBtn" type="button" data-zh="复制命令" data-en="Copy">复制命令</button>
             </div>
-            <div class="term-body" id="cmdText"><span class="prompt">$ </span>pip install robodata-workbench
-<span class="prompt">$ </span>robodata check --hf-repo lerobot/svla_so101_pickplace --max-episodes 5
-<span class="dim">[hf] Resolved lerobot/svla_so101_pickplace@f641879e2217</span>
-<span class="dim">[hf] Syncing 3 shard file(s) for 5/50 episode(s)</span>
-<span class="pass">✓ status: completed · passed: 5/5 · coverage: 65/65 · issues: 0</span></div>
+            <div class="term-body" id="cmdText"><span class="prompt">$ </span>pip install "robodata-workbench[all]"
+<span class="prompt">$ </span>robodata open demo
+<span class="dim">RoboData Studio 已启动：http://127.0.0.1:8765</span>
+<span class="dim">[studio] Zero-copy open: 12 eps in 91ms · Stage-2 SSE deep scan 0.7s</span>
+<span class="pass">✓ Bad episodes ranked #1..#7 · Ready for trim &amp; LeRobot v3.0 export</span></div>
           </div>
 
           <div class="finding-box"
@@ -1006,25 +1006,25 @@
           <div class="viewer">
             <div class="viewer-tabs" role="tablist">
               <button class="v-tab on" type="button"
+                      data-src="assets/rwb/studio-v1.0.0.png"
+                      data-cap-zh="RoboData Studio v1.0 单屏导播台：烂片置顶、双相机同步、60fps uPlot 波形与首尾死区裁剪 [45–104]"
+                      data-cap-en="RoboData Studio v1.0 single-screen NLE workbench: bad-first ranking, synced cameras, 60fps uPlot telemetry &amp; head/tail trim [45–104]"
+                      data-zh="01 · Studio v1.0 导播台" data-en="01 · Studio v1.0 NLE">01 · Studio v1.0 导播台</button>
+              <button class="v-tab" type="button"
                       data-src="assets/rwb/aloha-timeline-sheet.jpg"
                       data-cap-zh="ALOHA Coffee 四路 H.264 相机按相同帧号（0, 150, …, 1050；50 FPS 共 5,500 帧）解码抽帧核验图"
                       data-cap-en="Four H.264 camera streams from an accepted ALOHA Coffee package decoded at matching frame indices (50 FPS, 5,500 frames)"
-                      data-zh="01 · 四路相机帧级对齐" data-en="01 · 4-Cam Frame Strip">01 · 四路相机帧级对齐</button>
-              <button class="v-tab" type="button"
-                      data-src="assets/rwb/workbench-v0.12.1.png"
-                      data-cap-zh="React + FastAPI 本地工作台：Episode 视频流、关节状态/动作曲线与右侧质检检视器同源联动"
-                      data-cap-en="Local React + FastAPI workbench: synchronized Episode video, joint state/action curves, and quality inspector"
-                      data-zh="02 · React 本地工作台" data-en="02 · Local Workbench">02 · React 本地工作台</button>
+                      data-zh="02 · 四路相机帧级对齐" data-en="02 · 4-Cam Frame Strip">02 · 四路相机帧级对齐</button>
               <button class="v-tab" type="button"
                       data-src="assets/rwb/workbench-v0.8.0-aloha.png"
-                      data-cap-zh="四相机工作台检视布局：支持多视角同步逐帧排查与异常帧定位"
+                      data-cap-zh="四相机多视角同步逐帧排查与异常帧定位"
                       data-cap-en="Multi-camera inspection layout for frame-accurate visual scrubbing across synchronized streams"
-                      data-zh="03 · 多视角同步检视" data-en="03 · Multi-Cam View">03 · 多视角同步检视</button>
+                      data-zh="03 · 四路同步检视" data-en="03 · Multi-Cam View">03 · 四路同步检视</button>
             </div>
             <div class="viewer-stage">
-              <img id="rwbMainImg" class="zoomable" src="assets/rwb/aloha-timeline-sheet.jpg" alt="RoboData 视图证据" />
+              <img id="rwbMainImg" class="zoomable" src="assets/rwb/studio-v1.0.0.png" alt="RoboData Studio v1.0 单屏导播台" />
             </div>
-            <div class="viewer-cap" id="rwbCap">ALOHA Coffee 四路 H.264 相机按相同帧号（0, 150, …, 1050；50 FPS 共 5,500 帧）解码抽帧核验图</div>
+            <div class="viewer-cap" id="rwbCap">RoboData Studio v1.0 单屏导播台：烂片置顶、双相机同步、60fps uPlot 波形与首尾死区裁剪 [45–104]</div>
           </div>
 
           <div class="table-scroll">
