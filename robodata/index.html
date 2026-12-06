@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RoboData Workbench v0.19.0 — 架构、门禁交互实验与交付验证</title>
-<meta name="description" content="RoboData Workbench v0.19.0 深度页：八节点数据流水线、13 条确定性判据交互实验与交付三重复核。" />
+<title>RoboData Workbench v0.19.1 — 架构、门禁交互实验与交付验证</title>
+<meta name="description" content="RoboData Workbench v0.19.1 深度页：八节点数据流水线、13 条确定性判据交互实验与交付三重复核。" />
 <meta name="theme-color" content="#f4f1ea" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181b'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='%23f4f1ea' font-family='monospace' font-weight='700'%3ERD%3C/text%3E%3Crect x='5' y='25' width='22' height='2.2' fill='%23c43c1c'/%3E%3C/svg%3E" />
 <style>
@@ -314,7 +314,7 @@
   <div class="wrap mast-inner">
     <a class="back-link" href="../" data-zh="← 返回麻洪豪个人主页" data-en="← Back to Portfolio">← 返回麻洪豪个人主页</a>
     <div class="nav-right">
-      <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v0.19.0) ↗</a>
+      <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v0.19.1) ↗</a>
       <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="lang-btn" id="langToggle" type="button">EN</button>
     </div>
@@ -324,7 +324,7 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA WORKBENCH v0.19.0</div>
+      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA WORKBENCH v0.19.1</div>
       <h1 data-zh="具身演示数据质检门禁与八节点流水线" data-en="Deterministic Robotics Quality Gate &amp; 8-Stage Pipeline">具身演示数据质检门禁与八节点流水线</h1>
       <p class="sub"
          data-zh-html="从 <code>pip install robodata-workbench</code> 一键直检 HuggingFace 数据集，到导入、标注、审核、LeRobot v3.0 转换与 SHA-256 独立验包的全链路设计说明。"
@@ -333,7 +333,7 @@
       </p>
 
       <div class="stat-strip">
-        <div class="s-cell"><b>v0.19.0</b><span data-zh="6 依赖轻量 CLI + 可选 [web]" data-en="6-dep lean CLI + optional [web]">6 依赖轻量 CLI + 可选 [web]</span></div>
+        <div class="s-cell"><b>v0.19.1</b><span data-zh="6 依赖轻量 CLI + 可选 [web]" data-en="6-dep lean CLI + optional [web]">6 依赖轻量 CLI + 可选 [web]</span></div>
         <div class="s-cell"><b>13 <em>·</em> 8/8</b><span data-zh="确定性判据与坏样本回归全命中" data-en="Deterministic rules &amp; known-bad suite">确定性判据与坏样本回归全命中</span></div>
         <div class="s-cell"><b>9 <em>/</em> 84,566</b><span data-zh="公开 HF 数据集 / 实测总帧数" data-en="Public HF datasets / audited frames">公开 HF 数据集 / 实测总帧数</span></div>
         <div class="s-cell"><b>SHA-256</b><span data-zh="官方 LeRobot 离线加载 + 防篡改验包" data-en="Offline LeRobot load + digest check">官方 LeRobot 离线加载 + 防篡改验包</span></div>
@@ -487,7 +487,7 @@
 
 <div class="wrap">
   <footer>
-    <span>RoboData Workbench v0.19.0 · MIT License</span>
+    <span>RoboData Workbench v0.19.1 · MIT License</span>
     <span><a href="../" data-zh="← 返回个人主页" data-en="← Portfolio Home">← 返回个人主页</a> · <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a> · <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a></span>
   </footer>
 </div>
@@ -718,8 +718,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData Workbench v0.19.0 — Architecture, Gate Simulator & Delivery Verification"
-        : "RoboData Workbench v0.19.0 — 架构、门禁交互实验与交付验证";
+        ? "RoboData Workbench v0.19.1 — Architecture, Gate Simulator & Delivery Verification"
+        : "RoboData Workbench v0.19.1 — 架构、门禁交互实验与交付验证";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
