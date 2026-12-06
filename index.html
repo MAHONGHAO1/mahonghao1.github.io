@@ -839,7 +839,7 @@
       <div class="hero-kicker">
         <span data-zh-html="<b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程"
               data-en-html="<b>ENGINEERING MONOGRAPH</b> &nbsp;/&nbsp; B.Eng. Robotics Engineering · SIT"><b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程</span>
-        <span>PYPI: ROBODATA-WORKBENCH v1.0.0</span>
+        <span>PYPI: ROBODATA-WORKBENCH v1.0.1</span>
       </div>
 
       <div class="hero-grid">
@@ -889,7 +889,7 @@
             </tr>
             <tr>
               <th data-zh="开源代表" data-en="Packages">开源代表</th>
-              <td><code>robodata-workbench</code> (v1.0.0) · <code>agent-shared-workspace</code> (v0.2.1)</td>
+              <td><code>robodata-workbench</code> (v1.0.1) · <code>agent-shared-workspace</code> (v0.2.1)</td>
             </tr>
             <tr>
               <th data-zh="教育背景" data-en="Education">教育背景</th>
@@ -940,16 +940,16 @@
       <div class="sec-head">
         <div class="sec-no">SEC. 01 — FLAGSHIP</div>
         <div class="sec-title-wrap">
-          <h2 class="sec-title" data-zh="RoboData Studio v1.0 · 全格式具身数据极速体检与洗片工作台" data-en="RoboData Studio v1.0 · Zero-Copy Embodied AI Dataset Doctor &amp; Trimmer">RoboData Studio v1.0 · 全格式具身数据极速体检与洗片工作台</h2>
+          <h2 class="sec-title" data-zh="RoboData Studio v1.0.1 · 全格式具身数据极速体检与洗片工作台" data-en="RoboData Studio v1.0.1 · Zero-Copy Embodied AI Dataset Doctor &amp; Trimmer">RoboData Studio v1.0.1 · 全格式具身数据极速体检与洗片工作台</h2>
           <span class="sec-sub">Embodied-AI-Data-Processing-Platform · MIT License</span>
         </div>
       </div>
 
       <div class="flagship-meta">
-        <span class="pill live">PyPI · robodata-workbench v1.0.0</span>
-        <span class="pill accent">17 Quality Checks · LeRobot / HDF5 / ROS 2 MCAP</span>
-        <span class="pill">Zero-Copy &lt;800ms Open · &lt;50ms Switch</span>
-        <span class="pill">shadcn/ui + TanStack + uPlot 60fps</span>
+        <span class="pill live">PyPI · robodata-workbench v1.0.1</span>
+        <span class="pill accent">PushT Ablation · 12.5% → 58.8% (4.7×)</span>
+        <span class="pill">Zero-Copy &lt;500ms Open · &lt;50ms Switch</span>
+        <span class="pill">17 Quality Checks · LeRobot / HDF5 / ROS 2 MCAP</span>
         <span class="pill">Unified LeRobot v3.0 Export</span>
       </div>
 
@@ -989,16 +989,16 @@
           </div>
 
           <div class="finding-box"
-               data-zh-html="<b>社区真实数据集扫雷发现（v0.19.0）</b>：在全部 329 条官方与社区机械臂轨迹（含弧度、角度、像素与吸盘开关量）保持 <b>0 误报</b> 的同时，<code>signal_step_spike</code> 在公开灵巧手触觉数据集（TAPTIC / NOHAPTIC）中真实捕获了 <b>3 处单帧传感器瞬态跳变毛刺</b>（如闲置指尖通道单帧 <code>0 → -15 → 0</code>）。"
-               data-en-html="<b>Real-World Wild Discovery (v0.19.0)</b>: While maintaining <b>0 false positives</b> across all 329 official and community robot-arm episodes (radians, degrees, pixels, binary suction), <code>signal_step_spike</code> caught <b>3 genuine single-frame hardware tactile glitches</b> (e.g. idle finger channel spiking <code>0 → -15 → 0</code> for 100 ms) in public xHand datasets.">
-            <b>社区真实数据集扫雷发现（v0.19.0）</b>：在全部 329 条官方与社区机械臂轨迹（含弧度、角度、像素与吸盘开关量）保持 <b>0 误报</b> 的同时，<code>signal_step_spike</code> 在公开灵巧手触觉数据集（TAPTIC / NOHAPTIC）中真实捕获了 <b>3 处单帧传感器瞬态跳变毛刺</b>（如闲置指尖通道单帧 <code>0 → -15 → 0</code>）。
+               data-zh-html="<b>闭环扩散策略清洗消融实证（RTX 3060 · 50-Seed PushT）</b>：在注入真实遥操故障的 <code>lerobot/pusht</code> 上，RoboData 两键自动洗片耗时 <b>6.81 秒</b>（零真值坏片捕获 <b>F1 95.4%</b>，裁掉 2,800 发呆帧），相同 5,000 步预算下将闭环平均峰值覆盖率从 <b>12.5% → 58.8%（4.7×）</b>、成功率从 <b>0.0% → 14.0%</b>、动作抖动 Jerk 下降 <b>56%</b>。"
+               data-en-html="<b>Closed-Loop Diffusion Policy Proof (RTX 3060 · 50 PushT Seeds)</b>: On fault-injected <code>lerobot/pusht</code>, two clicks in RoboData Studio (<b>6.81s</b>, zero ground truth, <b>95.4% F1</b>, 2,800 idle frames trimmed) raised closed-loop peak coverage from <b>12.5% → 58.8% (4.7×)</b>, success rate from <b>0.0% → 14.0%</b>, and cut eval action jerk by <b>56%</b>.">
+            <b>闭环扩散策略清洗消融实证（RTX 3060 · 50-Seed PushT）</b>：在注入真实遥操故障的 <code>lerobot/pusht</code> 上，RoboData 两键自动洗片耗时 <b>6.81 秒</b>（零真值坏片捕获 <b>F1 95.4%</b>，裁掉 2,800 发呆帧），相同 5,000 步预算下将闭环平均峰值覆盖率从 <b>12.5% → 58.8%（4.7×）</b>、成功率从 <b>0.0% → 14.0%</b>、动作抖动 Jerk 下降 <b>56%</b>。
           </div>
 
           <div class="link-strip">
-            <a href="robodata/" data-zh="打开项目深度页与门禁交互实验 →" data-en="Interactive Architecture &amp; Gate Lab →">打开项目深度页与门禁交互实验 →</a>
+            <a href="robodata/" data-zh="打开项目深度页、消融实验与 17 项交互门禁 →" data-en="Deep Dive, PushT Ablation &amp; 17-Check Lab →">打开项目深度页、消融实验与 17 项交互门禁 →</a>
             <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI ↗</a>
             <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener" data-zh="GitHub 源码 ↗" data-en="GitHub Repo ↗">GitHub 源码 ↗</a>
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener">CASE_STUDY.md ↗</a>
+            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/ABLATION_PUSHT.md" target="_blank" rel="noopener">ABLATION_PUSHT.md ↗</a>
           </div>
         </div>
 
@@ -1006,25 +1006,25 @@
           <div class="viewer">
             <div class="viewer-tabs" role="tablist">
               <button class="v-tab on" type="button"
-                      data-src="assets/rwb/studio-v1.0.0.png"
-                      data-cap-zh="RoboData Studio v1.0 单屏导播台：烂片置顶、双相机同步、60fps uPlot 波形与首尾死区裁剪 [45–104]"
-                      data-cap-en="RoboData Studio v1.0 single-screen NLE workbench: bad-first ranking, synced cameras, 60fps uPlot telemetry &amp; head/tail trim [45–104]"
-                      data-zh="01 · Studio v1.0 导播台" data-en="01 · Studio v1.0 NLE">01 · Studio v1.0 导播台</button>
+                      data-src="assets/rwb/studio-demo-v1.gif"
+                      data-cap-zh="RoboData Studio v1.0.1 16 秒端到端实录：烂片置顶、@42f 跳转毛刺、快捷键掐头去尾与 0.2s 无损导出"
+                      data-cap-en="RoboData Studio v1.0.1 16s live workflow: bad-first ranking, @42f spike jump, keyboard trimming &amp; 0.2s export"
+                      data-zh="01 · Studio 动图实录" data-en="01 · Live Studio GIF">01 · Studio 动图实录</button>
               <button class="v-tab" type="button"
-                      data-src="assets/rwb/aloha-timeline-sheet.jpg"
-                      data-cap-zh="ALOHA Coffee 四路 H.264 相机按相同帧号（0, 150, …, 1050；50 FPS 共 5,500 帧）解码抽帧核验图"
-                      data-cap-en="Four H.264 camera streams from an accepted ALOHA Coffee package decoded at matching frame indices (50 FPS, 5,500 frames)"
-                      data-zh="02 · 四路相机帧级对齐" data-en="02 · 4-Cam Frame Strip">02 · 四路相机帧级对齐</button>
+                      data-src="assets/rwb/ablation-pusht-chart.png"
+                      data-cap-zh="RTX 3060 50-Seed PushT 闭环消融实验：RoboData 两键清洗将平均峰值覆盖率从 12.5% → 58.8%（4.7×）"
+                      data-cap-en="RTX 3060 50-Seed PushT closed-loop ablation: RoboData cleaning lifts peak coverage from 12.5% → 58.8% (4.7×)"
+                      data-zh="02 · PushT 消融曲线" data-en="02 · PushT Ablation">02 · PushT 消融曲线</button>
               <button class="v-tab" type="button"
-                      data-src="assets/rwb/workbench-v0.8.0-aloha.png"
-                      data-cap-zh="四相机多视角同步逐帧排查与异常帧定位"
-                      data-cap-en="Multi-camera inspection layout for frame-accurate visual scrubbing across synchronized streams"
-                      data-zh="03 · 四路同步检视" data-en="03 · Multi-Cam View">03 · 四路同步检视</button>
+                      data-src="assets/rwb/ablation-pusht-rollout.gif"
+                      data-cap-zh="同种子闭环仿真对比（Seed #1039）：左侧 Arm A 未清洗 vs 右侧 Arm B RoboData 自动清洗平滑通关"
+                      data-cap-en="Same-seed rollout comparison (Seed #1039): Arm A Dirty vs Arm B RoboData Auto-Cleaned solving PushT"
+                      data-zh="03 · 仿真同种子对比" data-en="03 · Rollout GIF">03 · 仿真同种子对比</button>
             </div>
             <div class="viewer-stage">
-              <img id="rwbMainImg" class="zoomable" src="assets/rwb/studio-v1.0.0.png" alt="RoboData Studio v1.0 单屏导播台" />
+              <img id="rwbMainImg" class="zoomable" src="assets/rwb/studio-demo-v1.gif" alt="RoboData Studio v1.0.1 端到端实录动图" />
             </div>
-            <div class="viewer-cap" id="rwbCap">RoboData Studio v1.0 单屏导播台：烂片置顶、双相机同步、60fps uPlot 波形与首尾死区裁剪 [45–104]</div>
+            <div class="viewer-cap" id="rwbCap">RoboData Studio v1.0.1 16 秒端到端实录：烂片置顶、@42f 跳转毛刺、快捷键掐头去尾与 0.2s 无损导出</div>
           </div>
 
           <div class="table-scroll">
@@ -1418,7 +1418,7 @@
     // Copy quickstart command
     const copyBtn = document.getElementById("copyCmdBtn");
     copyBtn.addEventListener("click", () => {
-      const raw = "pip install robodata-workbench\nrobodata check --hf-repo lerobot/svla_so101_pickplace --max-episodes 5";
+      const raw = 'pip install "robodata-workbench[all]"\nrobodata open demo';
       navigator.clipboard.writeText(raw).then(() => {
         copyBtn.textContent = currentLang === "en" ? "Copied ✓" : "已复制 ✓";
         setTimeout(() => {
