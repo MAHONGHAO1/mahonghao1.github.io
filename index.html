@@ -862,7 +862,7 @@
           </p>
 
           <div class="cta-row">
-            <a class="btn primary" href="resume-mahonghao.pdf" download
+            <a class="btn primary" href="resume-mahonghao.pdf?v=20261206" download="麻洪豪-具身智能数据工程-简历.pdf"
                data-zh="下载简历 PDF ↓" data-en="Download Resume PDF ↓">下载简历 PDF ↓</a>
             <a class="btn mono" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">pip install robodata-workbench ↗</a>
             <a class="btn" href="https://github.com/MAHONGHAO1" target="_blank" rel="noopener">GitHub ↗</a>
@@ -892,8 +892,8 @@
               <td><code>robodata-workbench</code> (v0.19.0) · <code>agent-shared-workspace</code> (v0.2.0)</td>
             </tr>
             <tr>
-              <th data-zh="毕业届别" data-en="Grad">毕业届别</th>
-              <td data-zh="2027 届本科 · 机器人工程（上海应用技术大学）" data-en="2027 B.Eng. in Robotics Engineering (Shanghai)">2027 届本科 · 机器人工程（上海应用技术大学）</td>
+              <th data-zh="教育背景" data-en="Education">教育背景</th>
+              <td data-zh="2027 届 · 上海应用技术大学 机器人工程 · GPA 3.8/4.0（前 5%）" data-en="2027 B.Eng. Robotics Engineering · GPA 3.8/4.0 (Top 5%)">2027 届 · 上海应用技术大学 机器人工程 · GPA 3.8/4.0（前 5%）</td>
             </tr>
           </table>
         </aside>
@@ -1196,14 +1196,14 @@
             <div class="exp-role" data-zh="具身数据算法工程师（算法研究员方向）" data-en="Embodied Data Algorithm Engineer">具身数据算法工程师（算法研究员方向）</div>
           </div>
           <div>
-            <div class="exp-focus" data-zh="真机数采工作站 · 上传链路对账 · 平台算子开发" data-en="Real-Robot Teleop Platform · Upload Reconciliation · Pipeline Operators">真机数采工作站 · 上传链路对账 · 平台算子开发</div>
+            <div class="exp-focus" data-zh="RK 边缘实时数采 · 四段对账状态机 · 长时序内存治理 · 自动化值守" data-en="Edge 30Hz Teleop · 4-Stage Upload Reconciliation · Bounded RAM · Proactive Alerting">RK 边缘实时数采 · 四段对账状态机 · 长时序内存治理 · 自动化值守</div>
             <ul class="prose-list" style="margin:0;">
-              <li data-zh="负责 QRDF / LeRobot 双格式同步双写与三相机适配，设计深度流分段有界缓冲（峰值内存 25.9 GiB → 63 MiB），支撑 1,510 秒长时序连续采集。"
-                  data-en="Engineered synchronous QRDF / LeRobot dual-format recording and 3-camera adaptation; reduced depth-stream peak RAM from 25.9 GiB to 63 MiB across 1,510 s continuous runs.">负责 QRDF / LeRobot 双格式同步双写与三相机适配，设计深度流分段有界缓冲（峰值内存 25.9 GiB → 63 MiB），支撑 1,510 秒长时序连续采集。</li>
-              <li data-zh="主导 2,300+ 上传作业分阶段对账与异常根因分类；研发暂存区自动回收算子，生产规模仿真 20/20 通过，678 项回归测试零新增失败。"
-                  data-en="Reconciled 2,300+ upload jobs with staged root-cause taxonomy; built automated staging GC operator passing 20/20 scale simulations and 678 regression tests.">主导 2,300+ 上传作业分阶段对账与异常根因分类；研发暂存区自动回收算子，生产规模仿真 20/20 通过，678 项回归测试零新增失败。</li>
-              <li data-zh="参与华润 WMS–WCS 四接口联调与 SM2 国密验签，跑通真机任务下发闭环并定位全失败根因。"
-                  data-en="Debugged China Resources WMS–WCS 4-endpoint integration and SM2 cryptographic signature verification to close the real-robot task dispatch loop.">参与华润 WMS–WCS 四接口联调与 SM2 国密验签，跑通真机任务下发闭环并定位全失败根因。</li>
+              <li data-zh="实时链路优化：剥离 RK 边缘端上传 IO 为独立子进程并优化图像编解码链路，硬件零升级实现三路相机 30Hz 长录制零丢帧，CPU 占用下降 31%。"
+                  data-en="Real-time edge optimization: isolated upload I/O into a dedicated subprocess and streamlined codec pipelines on RK edge hardware—achieving zero-drop 30Hz 3-camera recording and -31% CPU load.">实时链路优化：剥离 RK 边缘端上传 IO 为独立子进程并优化图像编解码链路，硬件零升级实现三路相机 30Hz 长录制零丢帧，CPU 占用下降 31%。</li>
+              <li data-zh="长时序内存治理与对账闭环：设计分段有界缓冲与异步原子落盘，峰值内存由 25.92 GiB 降至 63.28 MiB（支撑 1,510 秒双格式并行采集）；构建四段对账状态机与过期数据回收算子，完成 2,300+ 作业对账并识别归档 53 条异常样本。"
+                  data-en="Bounded memory &amp; upload reconciliation: cut depth-stream peak RAM from 25.92 GiB to 63.28 MiB across 1,510 s dual-format runs; built a 4-stage reconciliation state machine and GC operator auditing 2,300+ jobs and isolating 53 defective batches.">长时序内存治理与对账闭环：设计分段有界缓冲与异步原子落盘，峰值内存由 25.92 GiB 降至 63.28 MiB（支撑 1,510 秒双格式并行采集）；构建四段对账状态机与过期数据回收算子，完成 2,300+ 作业对账并识别归档 53 条异常样本。</li>
+              <li data-zh="生产值守建设：定位客户 WMS 联调批量报错根因，搭建自动化巡检与钉钉分级告警，提前捕获 23.6 小时机器人心跳停滞故障。"
+                  data-en="Production observability: diagnosed client WMS integration root causes and deployed automated health checks + tiered DingTalk alerting, proactively catching a 23.6-hour robot heartbeat stall.">生产值守建设：定位客户 WMS 联调批量报错根因，搭建自动化巡检与钉钉分级告警，提前捕获 23.6 小时机器人心跳停滞故障。</li>
             </ul>
           </div>
         </div>
@@ -1352,7 +1352,7 @@
       <a href="https://github.com/MAHONGHAO1" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
       <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (robodata-workbench)</a> &nbsp;·&nbsp;
       <a href="robodata/" data-zh="RoboData 深度页" data-en="RoboData Deep Dive">RoboData 深度页</a> &nbsp;·&nbsp;
-      <a href="resume-mahonghao.pdf" download data-zh="简历 PDF" data-en="Resume PDF">简历 PDF</a>
+      <a href="resume-mahonghao.pdf?v=20261206" download="麻洪豪-具身智能数据工程-简历.pdf" data-zh="简历 PDF" data-en="Resume PDF">简历 PDF</a>
     </div>
   </div>
 </footer>
