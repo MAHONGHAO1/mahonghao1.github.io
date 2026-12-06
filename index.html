@@ -839,7 +839,7 @@
       <div class="hero-kicker">
         <span data-zh-html="<b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程"
               data-en-html="<b>ENGINEERING MONOGRAPH</b> &nbsp;/&nbsp; B.Eng. Robotics Engineering · SIT"><b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程</span>
-        <span>PYPI: ROBODATA-WORKBENCH v1.0.1</span>
+        <span>PYPI: ROBODATA-WORKBENCH v1.1.0</span>
       </div>
 
       <div class="hero-grid">
@@ -889,7 +889,7 @@
             </tr>
             <tr>
               <th data-zh="开源代表" data-en="Packages">开源代表</th>
-              <td><code>robodata-workbench</code> (v1.0.1) · <code>agent-shared-workspace</code> (v0.2.1)</td>
+              <td><code>robodata-workbench</code> (v1.1.0) · <code>agent-shared-workspace</code> (v0.2.1)</td>
             </tr>
             <tr>
               <th data-zh="教育背景" data-en="Education">教育背景</th>
@@ -940,17 +940,17 @@
       <div class="sec-head">
         <div class="sec-no">SEC. 01 — FLAGSHIP</div>
         <div class="sec-title-wrap">
-          <h2 class="sec-title" data-zh="RoboData Studio v1.0.1 · 全格式具身数据极速体检与洗片工作台" data-en="RoboData Studio v1.0.1 · Zero-Copy Embodied AI Dataset Doctor &amp; Trimmer">RoboData Studio v1.0.1 · 全格式具身数据极速体检与洗片工作台</h2>
+          <h2 class="sec-title" data-zh="RoboData Studio v1.1.0 · 全格式具身数据洗片、切子任务与安全合并工作台" data-en="RoboData Studio v1.1.0 · Zero-Copy Embodied AI Dataset Studio &amp; Safe Merger">RoboData Studio v1.1.0 · 全格式具身数据洗片、切子任务与安全合并工作台</h2>
           <span class="sec-sub">Embodied-AI-Data-Processing-Platform · MIT License</span>
         </div>
       </div>
 
       <div class="flagship-meta">
-        <span class="pill live">PyPI · robodata-workbench v1.0.1</span>
+        <span class="pill live">PyPI · robodata-workbench v1.1.0</span>
         <span class="pill accent">PushT Ablation · 12.5% → 58.8% (4.7×)</span>
-        <span class="pill">Zero-Copy &lt;500ms Open · &lt;50ms Switch</span>
-        <span class="pill">17 Quality Checks · LeRobot / HDF5 / ROS 2 MCAP</span>
-        <span class="pill">Unified LeRobot v3.0 Export</span>
+        <span class="pill">Safe Merge (#5576/#3177) · Subtask Split</span>
+        <span class="pill">Auto meta/stats.json · Zero-Copy &lt;500ms</span>
+        <span class="pill">LeRobot / HDF5 / ROS 2 MCAP</span>
       </div>
 
       <div class="flagship-grid">
@@ -970,9 +970,9 @@
                 data-en-html="<strong>17 Quality Checks &amp; Bad-First Ranking</strong>: 13 deterministic integrity rules plus 4 teleoperation detectors (head/tail idle auto-trim, action jerk, gripper chatter, motion-correlated camera blackout/freeze) ranked 0–100.">
               <strong>17 项体检 + 0–100 烂片置顶</strong>：在 13 条硬判据基础上新增<strong>首尾静止死区自动标裁剪点</strong>、<strong>动作抖动 Jerk</strong>、<strong>夹爪抽搐</strong>与<strong>运动关联相机黑屏/冻帧</strong>，坏片自动排到最前。
             </li>
-            <li data-zh-html="<strong>剪映式单屏导播台 + 统一导出标准 LeRobot v3.0</strong>：基于 <code>Tailwind + shadcn/ui + TanStack + uPlot</code>，键盘流掐头去尾裁剪与清洗战报卡，支持 0.2s 硬链接逻辑导出或物理转码导出标准 LeRobot v3.0。"
-                data-en-html="<strong>Single-Screen NLE Studio + Unified LeRobot v3.0 Export</strong>: Rebuilt with <code>Tailwind + shadcn/ui + TanStack + uPlot</code> for keyboard-first trimming, Before/After summaries, and instant logical (~0.2s hardlink) or physical LeRobot v3.0 export.">
-              <strong>剪映式单屏导播台 + 统一导出标准 LeRobot v3.0</strong>：基于 <code>Tailwind + shadcn/ui + TanStack + uPlot</code>，键盘流掐头去尾裁剪与清洗战报卡，支持 0.2s 硬链接逻辑导出或物理转码导出标准 LeRobot v3.0。
+            <li data-zh-html="<strong>单屏导播台切子任务 + 多批次安全合并 + 零崩溃导出</strong>：支持行内/批量改指令、<code>C</code> 键按帧切分子任务（独立子轨迹 / 长程 <code>task_index</code> 双模式）、<code>robodata merge</code> 跨源相机重映射根治 <code>FrameTimestampError</code>，并自动重算 <code>meta/stats.json</code>（含零方差 NaN 预警）与 <code>min_frames</code> 保护。"
+                data-en-html="<strong>Subtask Split, Safe Multi-Batch Merge &amp; Zero-Crash Export</strong>: Inline/batch task relabeling, <code>C</code>-key subtask segmentation (independent episodes or dense <code>task_index</code>), <code>robodata merge</code> with camera remapping curing <code>FrameTimestampError</code> (#5576/#3177), plus auto-recomputed <code>meta/stats.json</code> &amp; <code>min_frames</code> protection.">
+              <strong>单屏导播台切子任务 + 多批次安全合并 + 零崩溃导出</strong>：支持行内/批量改指令、<code>C</code> 键按帧切分子任务（独立子轨迹 / 长程 <code>task_index</code> 双模式）、<code>robodata merge</code> 跨源相机重映射根治 <code>FrameTimestampError</code>，并自动重算 <code>meta/stats.json</code>（含零方差 NaN 预警）与 <code>min_frames</code> 保护。
             </li>
           </ul>
 

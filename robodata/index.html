@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RoboData Studio v1.0.1 — 零拷贝体检、PushT 闭环消融与 17 项门禁交互实验</title>
+<title>RoboData Studio v1.1.0 — 零拷贝体检、多批次安全合并、切子任务与 PushT 消融实证</title>
 <meta name="description" content="RoboData Studio v1.0.1 技术深度页：16 秒工作台实录、RTX 3060 PushT 闭环扩散策略清洗消融实验（12.5% → 58.8%）、9 个公开 HF LeRobot v3.0 实测审计与 17 项交互式波形实验。" />
 <meta name="theme-color" content="#f4f1ea" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181b'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='%23f4f1ea' font-family='monospace' font-weight='700'%3ERD%3C/text%3E%3Crect x='5' y='25' width='22' height='2.2' fill='%23c43c1c'/%3E%3C/svg%3E" />
@@ -435,7 +435,7 @@
     <div class="nav-right">
       <a class="hide-sm" href="#ablation" data-zh="PushT 消融实证" data-en="PushT Ablation">PushT 消融实证</a>
       <a class="hide-sm" href="#audit" data-zh="9 公开集审计" data-en="9-Dataset Audit">9 公开集审计</a>
-      <a class="hide-sm" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v1.0.1) ↗</a>
+      <a class="hide-sm" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v1.1.0) ↗</a>
       <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="lang-btn" id="langToggle" type="button">EN</button>
     </div>
@@ -446,12 +446,12 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA STUDIO v1.0.1</div>
-      <h1 data-zh="全格式零拷贝具身数据体检仪、可视化洗片台与策略消融实证" data-en="Zero-Copy Embodied AI Dataset Doctor, Visual Trimmer &amp; Closed-Loop Policy Proof">全格式零拷贝具身数据体检仪、可视化洗片台与策略消融实证</h1>
+      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA STUDIO v1.1.0</div>
+      <h1 data-zh="全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证" data-en="Zero-Copy Embodied AI Dataset Studio, Safe Multi-Batch Merger &amp; Closed-Loop Proof">全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证</h1>
       <p class="sub"
-         data-zh-html="原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项具身遥操作体检</strong>把坏片自动置顶，键盘流掐头去尾后 0.2s 硬链接导出干净的 <strong>LeRobot v3.0</strong> 训练集。"
-         data-en-html="Open <strong>LeRobot v2/v3, HuggingFace Hub, HDF5, or ROS 2 MCAP</strong> in place (100% read-only source), float bad episodes to the top with <strong>17 embodied quality checks</strong>, keyboard-trim head/tail idle dead-zones, and export clean <strong>LeRobot v3.0</strong> datasets in 0.2s.">
-        原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项具身遥操作体检</strong>把坏片自动置顶，键盘流掐头去尾后 0.2s 硬链接导出干净的 <strong>LeRobot v3.0</strong> 训练集。
+         data-zh-html="原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项体检</strong>把坏片自动置顶，支持<strong>可视化改指令、C 键按帧切分子任务、多批次安全合并（根治 LeRobot #5576/#3177 时间戳漂移）</strong>，并自动重算完整 <code>meta/stats.json</code> 导出标准 LeRobot v3.0。"
+         data-en-html="Open <strong>LeRobot v2/v3, HuggingFace, HDF5, or ROS 2 MCAP</strong> in place (100% read-only source), rank bad demos with <strong>17 quality checks</strong>, edit task instructions, split long episodes into subtasks (<code>C</code> key), safely merge multi-day datasets without <code>FrameTimestampError</code> (#5576/#3177), and auto-recompute <code>meta/stats.json</code>.">
+        原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项体检</strong>把坏片自动置顶，支持<strong>可视化改指令、C 键按帧切分子任务、多批次安全合并（根治 LeRobot #5576/#3177 时间戳漂移）</strong>，并自动重算完整 <code>meta/stats.json</code> 导出标准 LeRobot v3.0。
       </p>
 
       <div class="cmd-strip">
@@ -778,26 +778,26 @@
         <div class="arch-card">
           <div class="arch-step">01 · UNIVERSAL OPEN</div>
           <h4 data-zh="全格式原地只读秒开" data-en="Read-Only Universal Open">全格式原地只读秒开</h4>
-          <p data-zh="原生嗅探 LeRobot v2/v3、HuggingFace、ALOHA/Robomimic HDF5 与纯 Python CDR 解析 ROS 2 MCAP（免装 ROS 2），遇到陌生字段弹 3 秒下拉映射卡。"
-             data-en="Auto-sniffs LeRobot v2/v3, HF Hub, ALOHA/Robomimic HDF5, and pure-Python ROS 2 MCAP (no ROS 2 install), with a 3-second field mapper for custom schemas.">原生嗅探 LeRobot v2/v3、HuggingFace、ALOHA/Robomimic HDF5 与纯 Python CDR 解析 ROS 2 MCAP（免装 ROS 2），遇到陌生字段弹 3 秒下拉映射卡。</p>
+          <p data-zh="原生嗅探 LeRobot v2/v3、HuggingFace、ALOHA/Robomimic HDF5 与纯 Python CDR 解析 ROS 2 MCAP（免装 ROS 2），9 个公开集首屏全部 &lt;500 ms。"
+             data-en="Auto-sniffs LeRobot v2/v3, HF Hub, ALOHA/Robomimic HDF5, and pure-Python ROS 2 MCAP (no ROS 2 install); &lt;500 ms open across 9 public HF sets.">原生嗅探 LeRobot v2/v3、HuggingFace、ALOHA/Robomimic HDF5 与纯 Python CDR 解析 ROS 2 MCAP（免装 ROS 2），9 个公开集首屏全部 &lt;500 ms。</p>
         </div>
         <div class="arch-card">
-          <div class="arch-step">02 · TWO-STAGE SSE</div>
-          <h4 data-zh="两阶段流式 17 项体检" data-en="2-Stage Progressive SSE Scan">两阶段流式 17 项体检</h4>
-          <p data-zh="Stage 1 向量化 Parquet 与 MP4 头秒出 0–100 坏片排名；Stage 2 常驻线程池后台流式推送 PTS 对齐与关键帧黑屏/冻帧体检结果。"
-             data-en="Stage 1 ranks bad episodes in &lt;500 ms from vectorized Parquet + MP4 headers; Stage 2 streams PTS and blackout/freeze checks from a persistent ThreadPool.">Stage 1 向量化 Parquet 与 MP4 头秒出 0–100 坏片排名；Stage 2 常驻线程池后台流式推送 PTS 对齐与关键帧黑屏/冻帧体检结果。</p>
+          <div class="arch-step">02 · RELABEL &amp; SUBTASKS</div>
+          <h4 data-zh="改指令与 C 键切分子任务" data-en="Task Relabel &amp; Subtask Split">改指令与 C 键切分子任务</h4>
+          <p data-zh="支持行内与批量查找替换任务指令；播放头停在任意帧按 C 键一刀切出多段彩色子任务，导出支持独立子轨迹或长程按帧 task_index 双模式。"
+             data-en="Inline &amp; batch find/replace task relabeling; press C at playhead to split long trajectories into subtask segments exported as independent episodes or dense per-frame task_index.">支持行内与批量查找替换任务指令；播放头停在任意帧按 C 键一刀切出多段彩色子任务，导出支持独立子轨迹或长程按帧 task_index 双模式。</p>
         </div>
         <div class="arch-card">
-          <div class="arch-step">03 · KEYBOARD NLE</div>
-          <h4 data-zh="单屏导播台键盘洗片" data-en="Keyboard-First NLE Trimmer">单屏导播台键盘洗片</h4>
-          <p data-zh="多路相机 + uPlot 60fps 波形精确同步，K 保留、X 剔除、[ / ] 设入出点、A 键采纳首尾死区裁剪、Ctrl+Z 撤销，清洗配方无损持久化到本地 JSON。"
-             data-en="Multi-camera + 60fps uPlot scrubbing with K keep, X drop, [/] trim bounds, A adopt suggested trim, Ctrl+Z undo, and non-destructive JSON recipe persistence.">多路相机 + uPlot 60fps 波形精确同步，K 保留、X 剔除、[ / ] 设入出点、A 键采纳首尾死区裁剪、Ctrl+Z 撤销，清洗配方无损持久化到本地 JSON。</p>
+          <div class="arch-step">03 · SAFE MERGE (#5576)</div>
+          <h4 data-zh="多批次安全合并防漂移" data-en="Zero-Drift Multi-Batch Merge">多批次安全合并防漂移</h4>
+          <p data-zh="robodata merge + Studio 合并弹窗：自动对齐相机重映射、严防 FPS/DoF 混脏；独立分片零拼接或整数 PTS 重编码，彻底消灭 FrameTimestampError。"
+             data-en="robodata merge + Studio Merge Modal: camera key remapping, strict FPS/DoF guard, and sharded hardlink or integer-PTS H.264 modes curing LeRobot #5576/#3177.">robodata merge + Studio 合并弹窗：自动对齐相机重映射、严防 FPS/DoF 混脏；独立分片零拼接或整数 PTS 重编码，彻底消灭 FrameTimestampError。</p>
         </div>
         <div class="arch-card">
-          <div class="arch-step">04 · LEROBOT v3.0</div>
-          <h4 data-zh="双模式导出标准训练集" data-en="Dual-Mode LeRobot v3.0 Export">双模式导出标准训练集</h4>
-          <p data-zh="LeRobot 源默认 0.2s 硬链接逻辑导出（零重编码画质损耗）；HDF5/MCAP 或瘦身需求自动 PyAV 物理重切，附带 QUALITY_REPORT 与等效官方 CLI 命令。"
-             data-en="0.2s zero-loss hardlink logical export for LeRobot sources, or PyAV physical re-encode for HDF5/MCAP compaction, bundled with QUALITY_REPORT and lerobot-edit-dataset CLI.">LeRobot 源默认 0.2s 硬链接逻辑导出（零重编码画质损耗）；HDF5/MCAP 或瘦身需求自动 PyAV 物理重切，附带 QUALITY_REPORT 与等效官方 CLI 命令。</p>
+          <div class="arch-step">04 · ZERO-CRASH EXPORT</div>
+          <h4 data-zh="自动重算 stats.json 防崩溃" data-en="Auto stats.json &amp; Min-Length Guard">自动重算 stats.json 防崩溃</h4>
+          <p data-zh="导出与合并自动重算完整 meta/stats.json（含 q01/q99 与零方差 NaN 预警），内置 min_frames 防 chunk_size 崩溃保护、train/val 拆分与时间戳自检。"
+             data-en="Recomputes complete meta/stats.json (q01/q99 + zero-variance NaN warnings), enforces min_frames chunk safety, optional train/val split, and post-export timestamp verification.">导出与合并自动重算完整 meta/stats.json（含 q01/q99 与零方差 NaN 预警），内置 min_frames 防 chunk_size 崩溃保护、train/val 拆分与时间戳自检。</p>
         </div>
       </div>
     </div>
@@ -806,7 +806,7 @@
 
 <div class="wrap">
   <footer>
-    <span>RoboData Studio v1.0.1 · MIT License</span>
+    <span>RoboData Studio v1.1.0 · MIT License</span>
     <span><a href="../" data-zh="← 返回个人主页" data-en="← Portfolio Home">← 返回个人主页</a> · <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a> · <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a></span>
   </footer>
 </div>
@@ -1015,8 +1015,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData Studio v1.0.1 — Zero-Copy Dataset Doctor, PushT Ablation & 17-Check Simulator"
-        : "RoboData Studio v1.0.1 — 零拷贝体检、PushT 闭环消融与 17 项门禁交互实验";
+        ? "RoboData Studio v1.1.0 — Zero-Copy Studio, Safe Multi-Batch Merger & PushT Ablation"
+        : "RoboData Studio v1.1.0 — 零拷贝体检、多批次安全合并、切子任务与 PushT 消融实证";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
