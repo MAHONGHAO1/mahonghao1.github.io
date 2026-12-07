@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RoboData Studio v1.3.1 — 真实 SO-101 4 步零拷贝体检洗片、17 项规则看板与 PushT 消融实证</title>
-<meta name="description" content="RoboData Studio v1.3.1 技术深度页：内置开源真实 SO-101 双相机机械臂演示集、4:3/16:9 原生比例与 0.5x–5x 倍速、4 步极简流水线 + 专业模式、17 项质检实时看板与 RTX 3060 PushT 闭环消融实证。" />
+<title>RoboData v1.3.1 — 本地零拷贝具身数据质检、裁剪与 LeRobot v3.0 导出</title>
+<meta name="description" content="RoboData v1.3.1 技术深度页：本地只读打开 LeRobot / HDF5 / ROS 2 MCAP，17 项跨机型自适应质检、4:3/16:9 原生多摄审片、多批次安全合并与 PushT 50-Seed 闭环实测。" />
 <meta name="theme-color" content="#f4f1ea" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181b'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='%23f4f1ea' font-family='monospace' font-weight='700'%3ERD%3C/text%3E%3Crect x='5' y='25' width='22' height='2.2' fill='%23c43c1c'/%3E%3C/svg%3E" />
 <style>
@@ -446,17 +446,17 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA STUDIO v1.3.1 · REAL SO-101 DEMO · 4-STEP + PRO · 3-OS</div>
-      <h1 data-zh="全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证" data-en="Zero-Copy Embodied AI Dataset Studio, Safe Multi-Batch Merger &amp; Closed-Loop Proof">全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证</h1>
+      <div class="kicker">ROBODATA v1.3.1 · LOCAL ZERO-COPY · 17 CHECKS · LEROBOT / HDF5 / ROS 2 MCAP</div>
+      <h1 data-zh="面向具身智能与 VLA 团队的本地零拷贝数据质检与 LeRobot v3.0 导出工具" data-en="Local, Zero-Copy Dataset Inspector, Trimmer &amp; LeRobot v3.0 Exporter for Robotics Teams">面向具身智能与 VLA 团队的本地零拷贝数据质检与 LeRobot v3.0 导出工具</h1>
       <p class="sub"
-         data-zh-html="原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项体检</strong>把坏片自动置顶，支持<strong>可视化改指令、C 键按帧切分子任务、多批次安全合并（根治 LeRobot #5576/#3177 时间戳漂移）</strong>，并自动重算完整 <code>meta/stats.json</code> 导出标准 LeRobot v3.0。"
-         data-en-html="Open <strong>LeRobot v2/v3, HuggingFace, HDF5, or ROS 2 MCAP</strong> in place (100% read-only source), rank bad demos with <strong>17 quality checks</strong>, edit task instructions, split long episodes into subtasks (<code>C</code> key), safely merge multi-day datasets without <code>FrameTimestampError</code> (#5576/#3177), and auto-recompute <code>meta/stats.json</code>.">
-        原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项体检</strong>把坏片自动置顶，支持<strong>可视化改指令、C 键按帧切分子任务、多批次安全合并（根治 LeRobot #5576/#3177 时间戳漂移）</strong>，并自动重算完整 <code>meta/stats.json</code> 导出标准 LeRobot v3.0。
+         data-zh-html="位于遥操作数采与策略训练之间：本地只读打开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>，执行 <strong>17 项跨机型自适应质检</strong>，支持多相机 <code>0.5x–5x</code> 同步审片、指令修订、<code>C</code> 键子任务切段与多批次安全合并（规避 LeRobot #5576/#3177 <code>FrameTimestampError</code>），导出时自动重算完整 <code>meta/stats.json</code>。"
+         data-en-html="Sits between raw robot teleoperation capture and policy training: opens <strong>LeRobot v2/v3, HuggingFace, HDF5, and ROS 2 MCAP</strong> read-only, runs <strong>17 scale-invariant quality checks</strong>, provides <code>0.5x–5x</code> synced multi-cam review, task relabeling, <code>C</code>-key subtask splitting, and safe multi-batch merging (<code>#5576/#3177</code>), exporting clean LeRobot v3.0 with recomputed <code>meta/stats.json</code>.">
+        位于遥操作数采与策略训练之间：本地只读打开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>，执行 <strong>17 项跨机型自适应质检</strong>，支持多相机 <code>0.5x–5x</code> 同步审片、指令修订、<code>C</code> 键子任务切段与多批次安全合并（规避 LeRobot #5576/#3177 <code>FrameTimestampError</code>），导出时自动重算完整 <code>meta/stats.json</code>。
       </p>
 
       <div class="cmd-strip">
         <code><span class="prompt">$ </span>pip install "robodata-workbench[all]" &amp;&amp; robodata open demo</code>
-        <button class="copy-btn" id="copyHeroBtn" type="button" data-zh="复制一键体验命令" data-en="Copy Command">复制一键体验命令</button>
+        <button class="copy-btn" id="copyHeroBtn" type="button" data-zh="复制命令" data-en="Copy">复制命令</button>
       </div>
 
       <div class="stat-strip">
@@ -472,22 +472,22 @@
   <section class="block" id="demo">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no">DEMO. 01 — WORKFLOW</div>
-        <h2 class="sec-title" data-zh="真实 SO-101 机械臂双相机洗片与 17 项质检实景（robodata open demo）" data-en="Real SO-101 Dual-Camera Inspection &amp; 17-Rule Live Board (robodata open demo)">真实 SO-101 机械臂双相机洗片与 17 项质检实景（robodata open demo）</h2>
+        <div class="sec-no">01 — WORKFLOW</div>
+        <h2 class="sec-title" data-zh="10 秒端到端工作流（robodata open demo）" data-en="10-Second End-to-End Workflow (robodata open demo)">10 秒端到端工作流（robodata open demo）</h2>
       </div>
       <p class="sec-desc"
-         data-zh="内置 2.16 MB 开源真实 SO-101 双相机机械臂演示集（源自 HuggingFace lerobot/svla_so101_pickplace，Apache-2.0，离线秒开）：原生 4:3 零黑边双摄同步、0.5x–5x 倍速速览、智能彩色进度条直达单帧飞点与首尾发呆区、17 项规则实时看板与一键自动修好。"
-         data-en="Ships offline with a 2.16 MB real SO-101 dual-camera sample (derived from HuggingFace lerobot/svla_so101_pickplace, Apache-2.0): native 4:3 zero-pillarbox sync playback, 0.5x–5x speed, smart color scrubber with clickable fault pins, 17-rule live board, and 1-click auto-clean.">
-        内置 2.16 MB 开源真实 SO-101 双相机机械臂演示集（源自 HuggingFace lerobot/svla_so101_pickplace，Apache-2.0，离线秒开）：原生 4:3 零黑边双摄同步、0.5x–5x 倍速速览、智能彩色进度条直达单帧飞点与首尾发呆区、17 项规则实时看板与一键自动修好。
+         data-zh="安装包内置 2.16 MB 开源真实 SO-101 双相机样本（源自 lerobot/svla_so101_pickplace，Apache-2.0，离线可用）：展示 17 项质检看板、一键自动清洗（83 → 98）、4:3 原生比例双摄 5x 同步播放与单路放大，以及标准 LeRobot v3.0 交付导出。"
+         data-en="Ships offline with a 2.16 MB real SO-101 dual-camera sample (lerobot/svla_so101_pickplace, Apache-2.0): 17-rule inspection board, 1-click auto-clean (83 → 98), native 4:3 dual-cam 5x playback &amp; solo zoom, and verified LeRobot v3.0 export.">
+        安装包内置 2.16 MB 开源真实 SO-101 双相机样本（源自 lerobot/svla_so101_pickplace，Apache-2.0，离线可用）：展示 17 项质检看板、一键自动清洗（83 → 98）、4:3 原生比例双摄 5x 同步播放与单路放大，以及标准 LeRobot v3.0 交付导出。
       </p>
       <div class="demo-frame">
-        <img src="../assets/rwb/studio-demo-v13.gif" alt="RoboData Studio v1.3.1 real SO-101 10-second workflow: 17-rule inspection, 1-click auto-clean, 4:3 dual-cam 5x playback & LeRobot v3 export" />
+        <img src="../assets/rwb/studio-demo-v13.gif" alt="RoboData v1.3.1 real SO-101 10-second workflow: 17-rule inspection, 1-click auto-clean, 4:3 dual-cam 5x playback and LeRobot v3 export" />
         <div class="demo-bar">
-          <span data-zh-html="<b>内置开源真机：</b>SO-101 双相机（4:3 原生比例 · 30 FPS · 0.5x–5x 倍速）· 4 步极简流水线 + 专业模式"
-                data-en-html="<b>Built-in Real Demo:</b> SO-101 Dual-Cam (4:3 native · 30 FPS · 0.5x–5x) · 4-Step Pipeline + Pro Mode">
-            <b>内置开源真机：</b>SO-101 双相机（4:3 原生比例 · 30 FPS · 0.5x–5x 倍速）· 4 步极简流水线 + 专业模式
+          <span data-zh-html="<b>内置样本：</b>SO-101 双相机（4:3 原生比例 · 30 FPS · 0.5x–5x 倍速）· 4 步引导 + 专业模式"
+                data-en-html="<b>Bundled Sample:</b> SO-101 Dual-Cam (4:3 native · 30 FPS · 0.5x–5x) · 4-Step Flow + Pro Mode">
+            <b>内置样本：</b>SO-101 双相机（4:3 原生比例 · 30 FPS · 0.5x–5x 倍速）· 4 步引导 + 专业模式
           </span>
-          <span style="font-family:var(--mono);color:var(--ok);font-weight:700;">Real SO-101 · 2.16 MB offline · 17 Checks</span>
+          <span style="font-family:var(--mono);color:var(--ok);font-weight:700;">SO-101 · 2.16 MB offline · 17 Checks</span>
         </div>
       </div>
     </div>
@@ -497,30 +497,30 @@
   <section class="block" id="ablation">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no">PROOF. 02 — ABLATION</div>
-        <h2 class="sec-title" data-zh="闭环扩散策略训练消融实验（RTX 3060 · PushT 50-Seed）" data-en="Closed-Loop Diffusion Policy Cleaning Ablation (RTX 3060 · 50 PushT Seeds)">闭环扩散策略训练消融实验（RTX 3060 · PushT 50-Seed）</h2>
+        <div class="sec-no">02 — BENCHMARK</div>
+        <h2 class="sec-title" data-zh="PushT 闭环扩散策略清洗消融（RTX 3060 · 50 Seeds）" data-en="Closed-Loop PushT Cleaning Ablation (RTX 3060 · 50 Seeds)">PushT 闭环扩散策略清洗消融（RTX 3060 · 50 Seeds）</h2>
       </div>
       <p class="sec-desc"
-         data-zh-html="清洗数据到底能不能提升下游策略表现？我们在 HuggingFace 官方 <code>lerobot/pusht</code> 注入真实遥操作故障（56 条死锁/毛刺/手抖/黑屏脏轨迹 + 70 条首尾发呆死区共 3,080 帧），使用<strong>完全相同的 Visual DDIM Diffusion Policy、随机种子（42）与 5,000 步训练预算</strong>，在 50 个相同 <code>gym-pusht/PushT-v0</code> 闭环仿真种子上严格对比。"
-         data-en-html="Does automated cleaning measurably improve policy training? Starting from HuggingFace <code>lerobot/pusht</code> with realistic teleop faults injected (56 frozen/spike/high-jerk/blackout episodes + 3,080 head/tail idle frames across 70 clean episodes), we train identical <strong>Visual DDIM Diffusion Policies</strong> (seed 42, 5,000 steps) and evaluate across 50 identical <code>gym-pusht/PushT-v0</code> seeds.">
-        清洗数据到底能不能提升下游策略表现？我们在 HuggingFace 官方 <code>lerobot/pusht</code> 注入真实遥操作故障（56 条死锁/毛刺/手抖/黑屏脏轨迹 + 70 条首尾发呆死区共 3,080 帧），使用<strong>完全相同的 Visual DDIM Diffusion Policy、随机种子（42）与 5,000 步训练预算</strong>，在 50 个相同 <code>gym-pusht/PushT-v0</code> 闭环仿真种子上严格对比。
+         data-zh-html="在 <code>lerobot/pusht</code> 注入遥操作故障（56 条死锁/毛刺/高频抖动/黑屏轨迹 + 70 条首尾静止死区共 3,080 帧），使用相同的 <strong>Visual DDIM Diffusion Policy（种子 42，5,000 步）</strong>，在 50 个固定 <code>gym-pusht/PushT-v0</code> 闭环仿真种子上对比清洗前后的策略表现。"
+         data-en-html="Starting from <code>lerobot/pusht</code> with injected teleop faults (56 frozen/spike/high-jerk/blackout episodes + 3,080 head/tail idle frames across 70 clean episodes), identical <strong>Visual DDIM Diffusion Policies</strong> (seed 42, 5,000 steps) are evaluated across 50 fixed <code>gym-pusht/PushT-v0</code> seeds.">
+        在 <code>lerobot/pusht</code> 注入遥操作故障（56 条死锁/毛刺/高频抖动/黑屏轨迹 + 70 条首尾静止死区共 3,080 帧），使用相同的 <strong>Visual DDIM Diffusion Policy（种子 42，5,000 步）</strong>，在 50 个固定 <code>gym-pusht/PushT-v0</code> 闭环仿真种子上对比清洗前后的策略表现。
       </p>
 
       <div class="ablation-media">
         <figure class="media-card">
           <img src="../assets/rwb/ablation-pusht-chart.png" alt="PushT 50-seed closed-loop ablation chart" loading="lazy" />
           <figcaption class="media-cap"
-                      data-zh-html="<b>50 个相同评估种子分布：</b>RoboData 两键自动清洗（Arm B）将平均峰值覆盖率从 <b>12.5% → 58.8%（+46.3 pp，4.7×）</b>，闭环成功率从 <b>0.0% → 14.0%</b>，追平甚至略超未裁剪的 Clean 基准（57.1%）。"
-                      data-en-html="<b>50-seed distribution:</b> Two clicks in RoboData Studio (Arm B) lifted mean peak PushT coverage from <b>12.5% → 58.8% (+46.3 pp, 4.7×)</b> and success rate from <b>0.0% → 14.0%</b>, matching the Clean reference ceiling (57.1%).">
-            <b>50 个相同评估种子分布：</b>RoboData 两键自动清洗（Arm B）将平均峰值覆盖率从 <b>12.5% → 58.8%（+46.3 pp，4.7×）</b>，闭环成功率从 <b>0.0% → 14.0%</b>，追平甚至略超未裁剪的 Clean 基准（57.1%）。
+                      data-zh-html="<b>50 种子评估分布：</b>自动清洗（Arm B，耗时 6.81 s）将平均峰值覆盖率由 <b>12.5% 提升至 58.8%（+46.3 pp，4.7×）</b>，闭环成功率由 <b>0.0% 提升至 14.0%</b>，与 Clean 基准（57.1%）持平。"
+                      data-en-html="<b>50-seed distribution:</b> Automated cleaning (Arm B, 6.81 s) raised mean peak coverage from <b>12.5% to 58.8% (+46.3 pp, 4.7×)</b> and success rate from <b>0.0% to 14.0%</b>, matching the Clean reference (57.1%).">
+            <b>50 种子评估分布：</b>自动清洗（Arm B，耗时 6.81 s）将平均峰值覆盖率由 <b>12.5% 提升至 58.8%（+46.3 pp，4.7×）</b>，闭环成功率由 <b>0.0% 提升至 14.0%</b>，与 Clean 基准（57.1%）持平。
           </figcaption>
         </figure>
         <figure class="media-card">
           <img src="../assets/rwb/ablation-pusht-rollout.gif" alt="Side-by-side PushT rollout comparison Seed #1039" loading="lazy" />
           <figcaption class="media-cap"
-                      data-zh-html="<b>同种子闭环仿真对比（Seed #1039）：</b>左侧 Arm A（未清洗脏数据）受发呆与抖动毒化难以推进 T 块；右侧 Arm B（RoboData 自动清洗）平滑把 T 块推入目标并通关。"
-                      data-en-html="<b>Same-seed rollout (Seed #1039):</b> Left Arm A (dirty raw data) stalls/jitters; Right Arm B (RoboData auto-cleaned) smoothly pushes the T-block into the goal.">
-            <b>同种子闭环仿真对比（Seed #1039）：</b>左侧 Arm A（未清洗脏数据）受发呆与抖动毒化难以推进 T 块；右侧 Arm B（RoboData 自动清洗）平滑把 T 块推入目标并通关。
+                      data-zh-html="<b>同种子闭环对比（Seed #1039）：</b>左侧 Arm A（未清洗）动作抖动明显且难以推进 T 块；右侧 Arm B（RoboData 自动清洗）稳定推动 T 块完成目标对齐。"
+                      data-en-html="<b>Same-seed rollout (Seed #1039):</b> Left Arm A (uncleaned) stalls and jitters; Right Arm B (RoboData auto-cleaned) smoothly pushes the T-block into the target.">
+            <b>同种子闭环对比（Seed #1039）：</b>左侧 Arm A（未清洗）动作抖动明显且难以推进 T 块；右侧 Arm B（RoboData 自动清洗）稳定推动 T 块完成目标对齐。
           </figcaption>
         </figure>
       </div>
@@ -771,33 +771,33 @@
   <section class="block" id="arch">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no">ARCH. 05 — ENGINE</div>
-        <h2 class="sec-title" data-zh="四步零拷贝架构：取代重型后台审批流" data-en="4-Step Zero-Copy Architecture (No Heavy DB or Copy Staging)">四步零拷贝架构：取代重型后台审批流</h2>
+        <div class="sec-no">05 — ARCHITECTURE</div>
+        <h2 class="sec-title" data-zh="本地零拷贝架构（FastAPI + PyArrow + React 19）" data-en="Local Zero-Copy Architecture (FastAPI + PyArrow + React 19)">本地零拷贝架构（FastAPI + PyArrow + React 19）</h2>
       </div>
       <div class="arch-grid">
         <div class="arch-card">
-          <div class="arch-step">01 · UNIVERSAL OPEN</div>
-          <h4 data-zh="全格式原地只读秒开" data-en="Read-Only Universal Open">全格式原地只读秒开</h4>
-          <p data-zh="原生嗅探 LeRobot v2/v3、HuggingFace、ALOHA/Robomimic HDF5 与纯 Python CDR 解析 ROS 2 MCAP（免装 ROS 2），9 个公开集首屏全部 &lt;500 ms。"
-             data-en="Auto-sniffs LeRobot v2/v3, HF Hub, ALOHA/Robomimic HDF5, and pure-Python ROS 2 MCAP (no ROS 2 install); &lt;500 ms open across 9 public HF sets.">原生嗅探 LeRobot v2/v3、HuggingFace、ALOHA/Robomimic HDF5 与纯 Python CDR 解析 ROS 2 MCAP（免装 ROS 2），9 个公开集首屏全部 &lt;500 ms。</p>
+          <div class="arch-step">01 · READ-ONLY INPUTS</div>
+          <h4 data-zh="多格式零拷贝打开" data-en="Read-Only Multi-Format Open">多格式零拷贝打开</h4>
+          <p data-zh="PyArrow 列式扫描 LeRobot v2/v3、HuggingFace、HDF5 与纯 Python 解析的 ROS 2 MCAP（免装 ROS 2），9 个公开集首屏均 &lt;500 ms，千条加载 1.43 s。"
+             data-en="Columnar PyArrow scan across LeRobot v2/v3, HF Hub, HDF5, and pure-Python ROS 2 MCAP (no ROS 2 install): &lt;500 ms open across 9 HF sets, 1.43 s on 1,000 episodes.">PyArrow 列式扫描 LeRobot v2/v3、HuggingFace、HDF5 与纯 Python 解析的 ROS 2 MCAP（免装 ROS 2），9 个公开集首屏均 &lt;500 ms，千条加载 1.43 s。</p>
         </div>
         <div class="arch-card">
-          <div class="arch-step">02 · RELABEL &amp; SUBTASKS</div>
-          <h4 data-zh="改指令与 C 键切分子任务" data-en="Task Relabel &amp; Subtask Split">改指令与 C 键切分子任务</h4>
-          <p data-zh="支持行内与批量查找替换任务指令；播放头停在任意帧按 C 键一刀切出多段彩色子任务，导出支持独立子轨迹或长程按帧 task_index 双模式。"
-             data-en="Inline &amp; batch find/replace task relabeling; press C at playhead to split long trajectories into subtask segments exported as independent episodes or dense per-frame task_index.">支持行内与批量查找替换任务指令；播放头停在任意帧按 C 键一刀切出多段彩色子任务，导出支持独立子轨迹或长程按帧 task_index 双模式。</p>
+          <div class="arch-step">02 · ADAPTIVE TRIAGE</div>
+          <h4 data-zh="17 项跨机型自适应质检" data-en="17 Scale-Invariant Checks">17 项跨机型自适应质检</h4>
+          <p data-zh="通道按 p95–p05 稳健跨度与中位步长自适应归一化，兼容弧度/角度/多自由度构型；支持 --max-step-delta 显式覆盖，后台线程池通过 SSE 推送视频深检结果。"
+             data-en="Channels normalize via p95–p05 span and clean median baselines across units and DoFs, with explicit --max-step-delta overrides and async PyAV video checks streamed over SSE.">通道按 p95–p05 稳健跨度与中位步长自适应归一化，兼容弧度/角度/多自由度构型；支持 --max-step-delta 显式覆盖，后台线程池通过 SSE 推送视频深检结果。</p>
         </div>
         <div class="arch-card">
           <div class="arch-step">03 · SAFE MERGE (#5576)</div>
-          <h4 data-zh="多批次安全合并防漂移" data-en="Zero-Drift Multi-Batch Merge">多批次安全合并防漂移</h4>
-          <p data-zh="robodata merge + Studio 合并弹窗：自动对齐相机重映射、严防 FPS/DoF 混脏；独立分片零拼接或整数 PTS 重编码，彻底消灭 FrameTimestampError。"
-             data-en="robodata merge + Studio Merge Modal: camera key remapping, strict FPS/DoF guard, and sharded hardlink or integer-PTS H.264 modes curing LeRobot #5576/#3177.">robodata merge + Studio 合并弹窗：自动对齐相机重映射、严防 FPS/DoF 混脏；独立分片零拼接或整数 PTS 重编码，彻底消灭 FrameTimestampError。</p>
+          <h4 data-zh="多批次合并与子任务切段" data-en="Safe Merge &amp; Subtask Split">多批次合并与子任务切段</h4>
+          <p data-zh="支持行内/批量改指令与 C 键按帧切分子任务；robodata merge 提供相机映射、FPS/DoF 校验与 safe_sharded 硬链接分片，规避 FrameTimestampError（#5576/#3177）。"
+             data-en="Inline/batch relabeling and C-key subtask splitting; robodata merge handles camera remapping, FPS/DoF checks, and safe_sharded hardlinks to avoid FrameTimestampError (#5576/#3177).">支持行内/批量改指令与 C 键按帧切分子任务；robodata merge 提供相机映射、FPS/DoF 校验与 safe_sharded 硬链接分片，规避 FrameTimestampError（#5576/#3177）。</p>
         </div>
         <div class="arch-card">
-          <div class="arch-step">04 · ZERO-CRASH EXPORT</div>
-          <h4 data-zh="自动重算 stats.json 防崩溃" data-en="Auto stats.json &amp; Min-Length Guard">自动重算 stats.json 防崩溃</h4>
-          <p data-zh="导出与合并自动重算完整 meta/stats.json（含 q01/q99 与零方差 NaN 预警），内置 min_frames 防 chunk_size 崩溃保护、train/val 拆分与时间戳自检。"
-             data-en="Recomputes complete meta/stats.json (q01/q99 + zero-variance NaN warnings), enforces min_frames chunk safety, optional train/val split, and post-export timestamp verification.">导出与合并自动重算完整 meta/stats.json（含 q01/q99 与零方差 NaN 预警），内置 min_frames 防 chunk_size 崩溃保护、train/val 拆分与时间戳自检。</p>
+          <div class="arch-step">04 · VERIFIED EXPORT</div>
+          <h4 data-zh="自动重算统计与交付自检" data-en="Recomputed Stats &amp; PTS Check">自动重算统计与交付自检</h4>
+          <p data-zh="导出自动重算完整 meta/stats.json（含 q01/q99 与零方差 NaN 预警），执行 min_frames 保护、可选 train/val 拆分、PTS 容差校验，并支持导出独立 HTML 体检报告。"
+             data-en="Recomputes complete meta/stats.json (q01/q99 + zero-variance warnings), enforces min_frames, optional train/val split, PTS tolerance verification, and standalone HTML reports.">导出自动重算完整 meta/stats.json（含 q01/q99 与零方差 NaN 预警），执行 min_frames 保护、可选 train/val 拆分、PTS 容差校验，并支持导出独立 HTML 体检报告。</p>
         </div>
       </div>
     </div>
