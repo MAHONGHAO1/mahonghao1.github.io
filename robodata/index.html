@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RoboData Studio v1.3.0 — 4 步零拷贝体检洗片、17 项规则看板、安全合并与 PushT 消融实证</title>
-<meta name="description" content="RoboData Studio v1.3.0 技术深度页：4 步极简流水线 + 专业模式双轨体验（16:9/9:16 适配）、17 项质检实时看板、可打印 HTML 体检报告、Windows/macOS/Ubuntu SSH 三端适配与 RTX 3060 PushT 闭环消融实证。" />
+<title>RoboData Studio v1.3.1 — 真实 SO-101 4 步零拷贝体检洗片、17 项规则看板与 PushT 消融实证</title>
+<meta name="description" content="RoboData Studio v1.3.1 技术深度页：内置开源真实 SO-101 双相机机械臂演示集、4:3/16:9 原生比例与 0.5x–5x 倍速、4 步极简流水线 + 专业模式、17 项质检实时看板与 RTX 3060 PushT 闭环消融实证。" />
 <meta name="theme-color" content="#f4f1ea" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181b'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='%23f4f1ea' font-family='monospace' font-weight='700'%3ERD%3C/text%3E%3Crect x='5' y='25' width='22' height='2.2' fill='%23c43c1c'/%3E%3C/svg%3E" />
 <style>
@@ -435,7 +435,7 @@
     <div class="nav-right">
       <a class="hide-sm" href="#ablation" data-zh="PushT 消融实证" data-en="PushT Ablation">PushT 消融实证</a>
       <a class="hide-sm" href="#audit" data-zh="9 公开集审计" data-en="9-Dataset Audit">9 公开集审计</a>
-      <a class="hide-sm" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v1.3.0) ↗</a>
+      <a class="hide-sm" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v1.3.1) ↗</a>
       <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="lang-btn" id="langToggle" type="button">EN</button>
     </div>
@@ -446,7 +446,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA STUDIO v1.3.0 · 4-STEP PIPELINE + PRO MODE · 3-OS</div>
+      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA STUDIO v1.3.1 · REAL SO-101 DEMO · 4-STEP + PRO · 3-OS</div>
       <h1 data-zh="全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证" data-en="Zero-Copy Embodied AI Dataset Studio, Safe Multi-Batch Merger &amp; Closed-Loop Proof">全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证</h1>
       <p class="sub"
          data-zh-html="原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项体检</strong>把坏片自动置顶，支持<strong>可视化改指令、C 键按帧切分子任务、多批次安全合并（根治 LeRobot #5576/#3177 时间戳漂移）</strong>，并自动重算完整 <code>meta/stats.json</code> 导出标准 LeRobot v3.0。"
@@ -473,21 +473,21 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-no">DEMO. 01 — WORKFLOW</div>
-        <h2 class="sec-title" data-zh="16 秒端到端洗片实录（robodata open demo）" data-en="16-Second Live Studio Workflow (robodata open demo)">16 秒端到端洗片实录（robodata open demo）</h2>
+        <h2 class="sec-title" data-zh="真实 SO-101 机械臂双相机洗片与 17 项质检实景（robodata open demo）" data-en="Real SO-101 Dual-Camera Inspection &amp; 17-Rule Live Board (robodata open demo)">真实 SO-101 机械臂双相机洗片与 17 项质检实景（robodata open demo）</h2>
       </div>
       <p class="sec-desc"
-         data-zh="真实 Playwright 驱动 RoboData Studio v1.0.1 录制：秒开自动烂片置顶 → 点击 @42f 跳转毛刺精确帧 → X 键秒删坏片 → A 键采纳首尾静止死区裁剪 → 批量清洗 → 清洗前后对比战报卡与 0.2s 导出 → 深浅双主题切换。"
-         data-en="Recorded live via Playwright driving RoboData Studio v1.0.1: instant bad-first open → jump to exact @42f spike → press X to drop → press A to adopt suggested head/tail trim → batch clean → Before/After summary &amp; 0.2s export → dark/light theme.">
-        真实 Playwright 驱动 RoboData Studio v1.0.1 录制：秒开自动烂片置顶 → 点击 @42f 跳转毛刺精确帧 → X 键秒删坏片 → A 键采纳首尾静止死区裁剪 → 批量清洗 → 清洗前后对比战报卡与 0.2s 导出 → 深浅双主题切换。
+         data-zh="内置 2.16 MB 开源真实 SO-101 双相机机械臂演示集（源自 HuggingFace lerobot/svla_so101_pickplace，Apache-2.0，离线秒开）：原生 4:3 零黑边双摄同步、0.5x–5x 倍速速览、智能彩色进度条直达单帧飞点与首尾发呆区、17 项规则实时看板与一键自动修好。"
+         data-en="Ships offline with a 2.16 MB real SO-101 dual-camera sample (derived from HuggingFace lerobot/svla_so101_pickplace, Apache-2.0): native 4:3 zero-pillarbox sync playback, 0.5x–5x speed, smart color scrubber with clickable fault pins, 17-rule live board, and 1-click auto-clean.">
+        内置 2.16 MB 开源真实 SO-101 双相机机械臂演示集（源自 HuggingFace lerobot/svla_so101_pickplace，Apache-2.0，离线秒开）：原生 4:3 零黑边双摄同步、0.5x–5x 倍速速览、智能彩色进度条直达单帧飞点与首尾发呆区、17 项规则实时看板与一键自动修好。
       </p>
       <div class="demo-frame">
-        <img src="../assets/rwb/studio-demo-v1.gif" alt="RoboData Studio v1.0.1 live workflow GIF" />
+        <img src="../assets/rwb/studio-v13-so101-review.png" alt="RoboData Studio v1.3.1 real SO-101 dual-camera video inspection and smart color scrubber" />
         <div class="demo-bar">
-          <span data-zh-html="<b>技术栈：</b>Tailwind CSS + shadcn/ui (Radix) + TanStack Query/Virtual + uPlot 60fps 波形 + FastAPI 常驻线程池 SSE"
-                data-en-html="<b>Stack:</b> Tailwind CSS + shadcn/ui (Radix) + TanStack Query/Virtual + uPlot 60fps + FastAPI ThreadPool SSE">
-            <b>技术栈：</b>Tailwind CSS + shadcn/ui (Radix) + TanStack Query/Virtual + uPlot 60fps 波形 + FastAPI 常驻线程池 SSE
+          <span data-zh-html="<b>内置开源真机：</b>SO-101 双相机（4:3 原生比例 · 30 FPS · 0.5x–5x 倍速）· 4 步极简流水线 + 专业模式"
+                data-en-html="<b>Built-in Real Demo:</b> SO-101 Dual-Cam (4:3 native · 30 FPS · 0.5x–5x) · 4-Step Pipeline + Pro Mode">
+            <b>内置开源真机：</b>SO-101 双相机（4:3 原生比例 · 30 FPS · 0.5x–5x 倍速）· 4 步极简流水线 + 专业模式
           </span>
-          <span style="font-family:var(--mono);color:var(--ok);font-weight:700;">12 → 10 eps · 85.5 → 92.3 · -23.4% dirty frames</span>
+          <span style="font-family:var(--mono);color:var(--ok);font-weight:700;">Real SO-101 · 2.16 MB offline · 17 Checks</span>
         </div>
       </div>
     </div>
@@ -806,7 +806,7 @@
 
 <div class="wrap">
   <footer>
-    <span>RoboData Studio v1.3.0 · MIT License</span>
+    <span>RoboData Studio v1.3.1 · MIT License</span>
     <span><a href="../" data-zh="← 返回个人主页" data-en="← Portfolio Home">← 返回个人主页</a> · <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a> · <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a></span>
   </footer>
 </div>
@@ -1015,8 +1015,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData Studio v1.3.0 — 4-Step Zero-Copy Studio, 17-Rule Live Board & PushT Ablation"
-        : "RoboData Studio v1.3.0 — 4 步零拷贝体检洗片、17 项规则看板、安全合并与 PushT 消融实证";
+        ? "RoboData Studio v1.3.1 — Real SO-101 4-Step Studio, 17-Rule Live Board & PushT Ablation"
+        : "RoboData Studio v1.3.1 — 真实 SO-101 4 步零拷贝体检洗片、17 项规则看板与 PushT 消融实证";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
