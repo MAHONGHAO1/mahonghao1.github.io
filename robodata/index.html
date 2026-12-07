@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RoboData Studio v1.2.0 — 三端零拷贝体检、多批次安全合并、切子任务与 PushT 消融实证</title>
-<meta name="description" content="RoboData Studio v1.2.0 技术深度页：Windows/macOS/Ubuntu SSH 三端适配、可视化目录选择器、PyAV AV1 降级帧流、RTX 3060 PushT 闭环扩散策略清洗消融实验（12.5% → 58.8%）与 9 个公开 HF LeRobot v3.0 实测审计。" />
+<title>RoboData Studio v1.3.0 — 4 步零拷贝体检洗片、17 项规则看板、安全合并与 PushT 消融实证</title>
+<meta name="description" content="RoboData Studio v1.3.0 技术深度页：4 步极简流水线 + 专业模式双轨体验（16:9/9:16 适配）、17 项质检实时看板、可打印 HTML 体检报告、Windows/macOS/Ubuntu SSH 三端适配与 RTX 3060 PushT 闭环消融实证。" />
 <meta name="theme-color" content="#f4f1ea" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181b'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='%23f4f1ea' font-family='monospace' font-weight='700'%3ERD%3C/text%3E%3Crect x='5' y='25' width='22' height='2.2' fill='%23c43c1c'/%3E%3C/svg%3E" />
 <style>
@@ -435,7 +435,7 @@
     <div class="nav-right">
       <a class="hide-sm" href="#ablation" data-zh="PushT 消融实证" data-en="PushT Ablation">PushT 消融实证</a>
       <a class="hide-sm" href="#audit" data-zh="9 公开集审计" data-en="9-Dataset Audit">9 公开集审计</a>
-      <a class="hide-sm" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v1.2.0) ↗</a>
+      <a class="hide-sm" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v1.3.0) ↗</a>
       <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="lang-btn" id="langToggle" type="button">EN</button>
     </div>
@@ -446,7 +446,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA STUDIO v1.2.0 · WIN / MACOS / UBUNTU SSH</div>
+      <div class="kicker">TECHNICAL DEEP DIVE · ROBODATA STUDIO v1.3.0 · 4-STEP PIPELINE + PRO MODE · 3-OS</div>
       <h1 data-zh="全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证" data-en="Zero-Copy Embodied AI Dataset Studio, Safe Multi-Batch Merger &amp; Closed-Loop Proof">全格式零拷贝具身数据洗片台、多批次安全合并与闭环消融实证</h1>
       <p class="sub"
          data-zh-html="原地零拷贝秒开 <strong>LeRobot v2/v3、HuggingFace、HDF5 与 ROS 2 MCAP</strong>（源目录 100% 只读），用 <strong>17 项体检</strong>把坏片自动置顶，支持<strong>可视化改指令、C 键按帧切分子任务、多批次安全合并（根治 LeRobot #5576/#3177 时间戳漂移）</strong>，并自动重算完整 <code>meta/stats.json</code> 导出标准 LeRobot v3.0。"
@@ -806,7 +806,7 @@
 
 <div class="wrap">
   <footer>
-    <span>RoboData Studio v1.2.0 · MIT License</span>
+    <span>RoboData Studio v1.3.0 · MIT License</span>
     <span><a href="../" data-zh="← 返回个人主页" data-en="← Portfolio Home">← 返回个人主页</a> · <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a> · <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a></span>
   </footer>
 </div>
@@ -1015,8 +1015,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData Studio v1.2.0 — 3-OS Zero-Copy Studio, Safe Multi-Batch Merger & PushT Ablation"
-        : "RoboData Studio v1.2.0 — 三端零拷贝体检、多批次安全合并、切子任务与 PushT 消融实证";
+        ? "RoboData Studio v1.3.0 — 4-Step Zero-Copy Studio, 17-Rule Live Board & PushT Ablation"
+        : "RoboData Studio v1.3.0 — 4 步零拷贝体检洗片、17 项规则看板、安全合并与 PushT 消融实证";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
