@@ -1,6 +1,6 @@
 # mahonghao1.github.io
 
-Personal engineering portfolio for **Honghao Ma (麻洪豪)** — 2027 Robotics Engineering undergraduate focusing on Embodied AI data pipelines, pre-delivery quality gates, and LeRobot tooling.
+Personal engineering portfolio for **Honghao Ma** — 2027 Robotics Engineering undergraduate focusing on Embodied AI data pipelines, pre-delivery quality gates, and LeRobot tooling.
 
 - **Live site**: https://mahonghao1.github.io/
 - **RoboData deep-dive & gate simulator**: https://mahonghao1.github.io/robodata/
