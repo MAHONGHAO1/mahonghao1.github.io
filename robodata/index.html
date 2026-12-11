@@ -562,7 +562,8 @@
       <div class="track-tabs" role="tablist">
         <button class="track-tab on" type="button" data-track="aloha" data-zh="双臂抓方块（3D ALOHA）" data-en="Bimanual ALOHA (3D)">双臂抓方块（3D ALOHA）</button>
         <button class="track-tab" type="button" data-track="pusht" data-zh="推 T 块（2D PushT）" data-en="PushT (2D)">推 T 块（2D PushT）</button>
-        <button class="track-tab" type="button" data-track="so101" data-zh="真机抓取（SO-101）" data-en="Real Robot (SO-101)">真机抓取（SO-101）</button>
+        <button class="track-tab" type="button" data-track="so101" data-zh="真机抓取（注噪对照）" data-en="Real SO-101 (injected)">真机抓取（注噪对照）</button>
+        <button class="track-tab" type="button" data-track="native" data-zh="真机零注噪（3 种子）" data-en="Native Real (3 seeds)">真机零注噪（3 种子）</button>
         <button class="track-tab" type="button" data-track="export" data-zh="4 种格式转换速度" data-en="Export Speed">4 种格式转换速度</button>
       </div>
 
@@ -707,7 +708,41 @@
         </div>
       </div>
 
-      <!-- Track 4: Export Speed -->
+      <!-- Track 4: Zero-Injection Native Real SO-101 (3 Seeds) -->
+      <div class="track-panel" id="panel-native">
+        <figure class="media-full">
+          <img src="../assets/rwb/so101-native-3seed-benchmark.png" alt="零注噪真机 SO-101 三种子双窗口对比图" loading="lazy" />
+        </figure>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-zh="评测窗口与指标（不加任何假故障 · 8k 步 × 3 种子）" data-en="Window &amp; metric (zero synthetic faults · 8k × 3 seeds)">评测窗口与指标（不加任何假故障 · 8k 步 × 3 种子）</th>
+                <th class="num" data-zh="原盘直接训" data-en="Native raw">原盘直接训</th>
+                <th class="num" data-zh="RoboData 洗完" data-en="RoboData cleaned">RoboData 洗完</th>
+                <th class="num" data-zh="变化（越低越好）" data-en="Change ↓">变化（越低越好）</th>
+                <th class="num" data-zh="3 次赢几次" data-en="Seeds won">3 次赢几次</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hi"><td><b data-zh="动作区间 · 平均误差 L1 (°)" data-en="Active span · Mean L1 (°)">动作区间 · 平均误差 L1 (°)</b></td><td class="num">4.67 ± 0.10</td><td class="num pill-ok">4.58 ± 0.03</td><td class="num pill-ok">-0.09° (p=0.080)</td><td class="num pill-ok">3 / 3</td></tr>
+              <tr class="hi"><td><b data-zh="动作区间 · 均方根 RMSE (°)" data-en="Active span · RMSE (°)">动作区间 · 均方根 RMSE (°)</b></td><td class="num">7.43 ± 0.16</td><td class="num pill-ok">7.31 ± 0.19</td><td class="num pill-ok">-0.12° (p=0.045)</td><td class="num pill-ok">3 / 3</td></tr>
+              <tr class="hi"><td><b data-zh="动作区间 · 最差 1% 跳变 (°)" data-en="Active span · Global p99 (°)">动作区间 · 最差 1% 跳变 (°)</b></td><td class="num">27.34 ± 0.73</td><td class="num pill-ok">26.59 ± 0.64</td><td class="num pill-ok">-0.75°</td><td class="num pill-ok">3 / 3</td></tr>
+              <tr class="hi"><td><b data-zh="动作区间 · 抖动 Accel RMS" data-en="Active span · Accel RMS">动作区间 · 抖动 Accel RMS</b></td><td class="num">912.7 ± 95.6</td><td class="num pill-ok">881.0 ± 108.6</td><td class="num pill-ok">-3.5% (p=0.017)</td><td class="num pill-ok">3 / 3</td></tr>
+              <tr><td><b data-zh="动作区间 · 起步误差 Onset L1 (°)" data-en="Active span · Onset L1 (°)">动作区间 · 起步误差 Onset L1 (°)</b></td><td class="num">5.32 ± 0.24</td><td class="num">5.54 ± 0.27</td><td class="num">+0.22° (p=0.887)</td><td class="num">0 / 3</td></tr>
+              <tr><td><b data-zh="整段含静止 · 平均误差 L1 (°)" data-en="Full untrimmed · Mean L1 (°)">整段含静止 · 平均误差 L1 (°)</b></td><td class="num">4.36 ± 0.09</td><td class="num">4.55 ± 0.03</td><td class="num pill-hit">+0.19° (p=0.0017)</td><td class="num">0 / 3</td></tr>
+              <tr><td><b data-zh="整段含静止 · 抖动 Accel RMS" data-en="Full untrimmed · Accel RMS">整段含静止 · 抖动 Accel RMS</b></td><td class="num">839.4 ± 67.4</td><td class="num pill-ok">800.3 ± 96.2</td><td class="num pill-ok">-4.7% (p=0.0071)</td><td class="num pill-ok">3 / 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"
+             data-zh-html="<b>不造任何假故障，直接洗官方真机数据会怎样？</b>我把 HuggingFace 上的 <code>lerobot/svla_so101_pickplace</code> 原封不动拉下来，40 条全部留着一条没删，只让 RoboData 修掉了 <b>3 处真实单帧毛刺</b>、裁掉了 <b>1,320 帧头尾发呆</b>（9,664 → 8,344 帧，-13.7%，均分 89.8 → 97.8）。两边都在两张 T4 上用同样步数换 3 个种子重训后，<b>把头尾发呆去掉、只看机械臂真正在干活的那一段</b>，三次重训每一次都是洗过的模型误差更低、动作更稳；而把两边<b>连着 ~13% 静止发呆一起打分</b>，原盘模型更擅长「开头先乖乖坐着不动」，所以位置误差略低，但清洗组依然更平滑。实用经验：如果你的真机部署需要先静止等触发信号，裁剪时记得留 5 帧左右的缓冲边。<div class='stat-foot'>复核口径：lerobot/svla_so101_pickplace@f641879e2217，40 训 / 10 测，官方 ACTPolicy (fp16, bs=16, 种子 42/102/202, N=30 配对精确双侧 Wilcoxon)；合看 4k+8k (N=60) 动作区间 RMSE p=0.013、Accel p=0.015；两组静止卡停率均为 0.00%。注：p99 列为每种子全帧全局 p99 均值，按单条 p99 配对几乎持平 (-0.05°, p=0.919)。另附只读抽查真实触觉集 TAPTIC (30 条)：2.5 秒找出 27/30 条里的 98 处孤立单帧毛刺（均分 55.0 → 80.7，其余 5 条连续多帧异常保守不动）。</div>"
+             data-en-html="<b>What happens with zero synthetic faults?</b> I took official <code>lerobot/svla_so101_pickplace</code> straight from HuggingFace, kept all 40/40 demos, patched its <b>3 real single-frame spikes</b>, and trimmed <b>1,320 native idle border frames</b> (9,664 → 8,344, -13.7%, score 89.8 → 97.8). Across 3 seeds on twin T4s, inside the <b>active motion window</b> (excluding dead air), the cleaned policy beat raw on L1, RMSE, global p99, and jitter on <b>all 3/3 seeds</b>. On <b>untrimmed</b> full episodes, raw sits still along the ~13% idle borders more tightly (lower border error), though RoboData stays smoother (-4.7%). Practical tip: if your robot waits motionless for a start cue, keep a ~5-frame idle margin instead of trimming flush.<div class='stat-foot'>Details: lerobot/svla_so101_pickplace@f641879e2217, 40 train / 10 held-out, official ACTPolicy (fp16, bs=16, seeds 42/102/202, N=30 exact two-sided Wilcoxon); pooled 4k+8k (N=60) active RMSE p=0.013, Accel p=0.015; active stall ratio 0.00% on both arms. Per-episode p99 mean is flat (-0.05°, p=0.919). Bonus read-only TAPTIC haptic audit (30 real eps): 98 isolated single-frame spikes in 27/30 eps (score 55.0 → 80.7; 5 multi-frame anomalies left untouched).</div>">
+          <b>不造任何假故障，直接洗官方真机数据会怎样？</b>我把 HuggingFace 上的 <code>lerobot/svla_so101_pickplace</code> 原封不动拉下来，40 条全部留着一条没删，只让 RoboData 修掉了 <b>3 处真实单帧毛刺</b>、裁掉了 <b>1,320 帧头尾发呆</b>（9,664 → 8,344 帧，-13.7%，均分 89.8 → 97.8）。两边都在两张 T4 上用同样步数换 3 个种子重训后，<b>把头尾发呆去掉、只看机械臂真正在干活的那一段</b>，三次重训每一次都是洗过的模型误差更低、动作更稳；而把两边<b>连着 ~13% 静止发呆一起打分</b>，原盘模型更擅长「开头先乖乖坐着不动」，所以位置误差略低，但清洗组依然更平滑。实用经验：如果你的真机部署需要先静止等触发信号，裁剪时记得留 5 帧左右的缓冲边。<div class="stat-foot">复核口径：lerobot/svla_so101_pickplace@f641879e2217，40 训 / 10 测，官方 ACTPolicy (fp16, bs=16, 种子 42/102/202, N=30 配对精确双侧 Wilcoxon)；合看 4k+8k (N=60) 动作区间 RMSE p=0.013、Accel p=0.015；两组静止卡停率均为 0.00%。注：p99 列为每种子全帧全局 p99 均值，按单条 p99 配对几乎持平 (-0.05°, p=0.919)。另附只读抽查真实触觉集 TAPTIC (30 条)：2.5 秒找出 27/30 条里的 98 处孤立单帧毛刺（均分 55.0 → 80.7，其余 5 条连续多帧异常保守不动）。</div>
+        </div>
+      </div>
+
+      <!-- Track 5: Export Speed -->
       <div class="track-panel" id="panel-export">
         <div class="table-scroll">
           <table class="data-table">
@@ -734,7 +769,8 @@
         <a class="colab-link" href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener" data-zh="看完整统计表 ↗" data-en="Full stats table ↗">看完整统计表 ↗</a>
         <a class="colab-link" href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_01_aloha_and_export_bench.ipynb" target="_blank" rel="noopener">Colab 复现：ALOHA ↗</a>
         <a class="colab-link" href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_02_pusht_diffusion.ipynb" target="_blank" rel="noopener">Colab 复现：PushT ↗</a>
-        <a class="colab-link" href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_03_so101_real_vla.ipynb" target="_blank" rel="noopener">Colab 复现：SO-101 ↗</a>
+        <a class="colab-link" href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_03_so101_real_vla.ipynb" target="_blank" rel="noopener">Colab 复现：SO-101 注噪 ↗</a>
+        <a class="colab-link" href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_04_so101_native_real.ipynb" target="_blank" rel="noopener">Colab 复现：SO-101 零注噪 ↗</a>
       </div>
     </div>
   </section>
