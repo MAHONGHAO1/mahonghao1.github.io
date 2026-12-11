@@ -480,9 +480,10 @@
   <div class="wrap mast-inner">
     <a class="back-link" href="../" data-zh="← 返回麻洪豪个人主页" data-en="← Back to Portfolio">← 返回麻洪豪个人主页</a>
     <div class="nav-right">
-      <a class="hide-sm" href="#ablation" data-zh="云端 3 赛道实测" data-en="Benchmarks">云端 3 赛道实测</a>
-      <a class="hide-sm" href="#lab" data-zh="17 项交互演示" data-en="17-Check Demo">17 项交互演示</a>
-      <a class="hide-sm" href="#audit" data-zh="公开集抽检" data-en="HF Audit">公开集抽检</a>
+      <a class="hide-sm" href="#ablation" data-zh="策略实测" data-en="Benchmarks">策略实测</a>
+      <a class="hide-sm" href="#tradeoffs" data-zh="工程取舍" data-en="Tradeoffs">工程取舍</a>
+      <a class="hide-sm" href="#demo" data-zh="v2.0 实拍" data-en="v2.0 UI">v2.0 实拍</a>
+      <a class="hide-sm" href="#lab" data-zh="交互演示" data-en="Lab">交互演示</a>
       <a class="hide-sm" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (v2.0.1) ↗</a>
       <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="lang-btn" id="langToggle" type="button">EN</button>
@@ -516,36 +517,11 @@
     </div>
   </section>
 
-  <!-- 01. LIVE STUDIO DEMO GIF -->
-  <section class="block" id="demo">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no">01 — WORKFLOW</div>
-        <h2 class="sec-title" data-zh="长什么样？10 秒看一遍（robodata open demo）" data-en="What it looks like (robodata open demo)">长什么样？10 秒看一遍（robodata open demo）</h2>
-      </div>
-      <p class="sec-desc"
-         data-zh="装完直接自带 2.16 MB 真实 SO-101 双摄样本（Apache-2.0，断网也能开）。默认 4 步引导页点几下就能出结果，需要抠帧看波形、3D 末端轨迹、深度伪彩或切子任务时随时切专业模式。"
-         data-en="Ships with a 2.16 MB real SO-101 dual-camera sample (Apache-2.0, works offline). Start in the guided 4-step view, or jump into Pro Mode for uPlot waveforms, 3D trajectories, depth colormaps, and C-key subtask splitting.">
-        装完直接自带 2.16 MB 真实 SO-101 双摄样本（Apache-2.0，断网也能开）。默认 4 步引导页点几下就能出结果，需要抠帧看波形、3D 末端轨迹、深度伪彩或切子任务时随时切专业模式。
-      </p>
-      <div class="demo-frame">
-        <img src="../assets/rwb/studio-demo-v13.gif" alt="RoboData Studio opening a real SO-101 dual-camera sample" />
-        <div class="demo-bar">
-          <span data-zh-html="<b>内置样本：</b>SO-101 双相机（4:3 原比例 · 0.5x–5x 同步）· 中英双语 · 4 步引导 + 专业模式"
-                data-en-html="<b>Bundled sample:</b> SO-101 dual-cam (native 4:3 · 0.5x–5x synced) · EN / 中文 · 4-step + Pro Mode">
-            <b>内置样本：</b>SO-101 双相机（4:3 原比例 · 0.5x–5x 同步）· 中英双语 · 4 步引导 + 专业模式
-          </span>
-          <span style="font-family:var(--mono);color:var(--ok);font-weight:700;">SO-101 · 2.16 MB offline · v2.0.1</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02. MULTI-TRACK CLOUD BENCHMARKS -->
+  <!-- 01. MULTI-TRACK CLOUD BENCHMARKS -->
   <section class="block" id="ablation">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no">02 — BENCHMARKS</div>
+        <div class="sec-no">01 — BENCHMARKS</div>
         <h2 class="sec-title" data-zh="真比「有问题直接删」更好吗？云端 3 赛道实测" data-en="Does repairing beat just dropping bad episodes?">真比「有问题直接删」更好吗？云端 3 赛道实测</h2>
       </div>
       <p class="sec-desc"
@@ -734,11 +710,120 @@
     </div>
   </section>
 
-  <!-- 03. INTERACTIVE 17-CHECK & AUTO-TRIM SIMULATOR -->
+  <!-- 02. ENGINEERING DESIGN TRADEOFFS -->
+  <section class="block" id="tradeoffs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">02 — TRADEOFFS</div>
+        <h2 class="sec-title" data-zh="底层工程设计取舍：为什么这样写？" data-en="Engineering Design Tradeoffs">底层工程设计取舍：为什么这样写？</h2>
+      </div>
+      <p class="sec-desc"
+         data-zh="下面 6 个决定都来自真实数采文件踩过的坑；右侧直接链接到 v2.0.1 仓库源码，方便直接核对实现。"
+         data-en="Six concrete choices driven by real teleop log failures, linked straight to the shipped v2.0.1 source files.">
+        下面 6 个决定都来自真实数采文件踩过的坑；右侧直接链接到 v2.0.1 仓库源码，方便直接核对实现。
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-zh="工程问题" data-en="Problem">工程问题</th>
+              <th data-zh="常见简单做法的坑" data-en="Naive Pitfall">常见简单做法的坑</th>
+              <th data-zh="RoboData 的做法与结果" data-en="RoboData Approach &amp; Result">RoboData 的做法与结果</th>
+              <th data-zh="源码" data-en="Source">源码</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b data-zh="单帧编码器毛刺" data-en="1-frame spikes">单帧编码器毛刺</b></td>
+              <td data-zh="用全序列 p95 会被短轨迹上的毛刺自己拉高基线导致漏检；长段插值会捏造物理轨迹" data-en="Full-sequence p95 inflates itself on short runs; interpolating multi-frame faults fabricates physics">用全序列 p95 会被短轨迹上的毛刺自己拉高基线导致漏检；长段插值会捏造物理轨迹</td>
+              <td data-zh-html="先<b>遮蔽双边脉冲候选</b>再估中位步长；<b>仅对孤立单帧跳回</b>线性插值，连续异常段只标不插" data-en-html="Masks bilateral impulse candidates <b>before</b> median step estimation; interpolates <b>only isolated 1-frame spikes</b>">先<b>遮蔽双边脉冲候选</b>再估中位步长；<b>仅对孤立单帧跳回</b>线性插值，连续异常段只标不插</td>
+              <td><a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/spike_repair.py" target="_blank" rel="noopener"><code>spike_repair.py</code> ↗</a></td>
+            </tr>
+            <tr>
+              <td><b data-zh="合法但“抓失败”" data-en="Valid log, failed grasp">合法但“抓失败”</b></td>
+              <td data-zh="只查 NaN/丢帧会全放行；让规则直接自动删容易误杀合理多模态动作" data-en="Integrity rules pass failed runs; auto-dropping on heuristics kills valid multimodal demos">只查 NaN/丢帧会全放行；让规则直接自动删容易误杀合理多模态动作</td>
+              <td data-zh-html="第 3 层群体统计初筛（&lt;38% 中位时长、≥65% 同类动夹爪而本条未动、尾段 25% 重抓、&gt;4 MAD 终点偏离），<b>只置顶不自动删</b>" data-en-html="Layer-3 peer stats (&lt;38% median length, missed grasp vs ≥65% peers, final-25% re-grasps, &gt;4 MAD terminal pose) — <b>ranks only, never auto-drops</b>">第 3 层群体统计初筛（&lt;38% 中位时长、≥65% 同类动夹爪而本条未动、尾段 25% 重抓、&gt;4 MAD 终点偏离），<b>只置顶不自动删</b></td>
+              <td><a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/outcome_triage.py" target="_blank" rel="noopener"><code>outcome_triage.py</code> ↗</a></td>
+            </tr>
+            <tr>
+              <td><b data-zh="多天合并报错" data-en="Multi-day merge">多天合并报错</b></td>
+              <td data-zh="拼接异构 time_base（1/15360 vs 1/90000）MP4 写歪接缝 PTS（#5576），触发 FrameTimestampError（#3177）" data-en="Concatenating mixed time_base MP4s skews boundary PTS (#5576) and triggers FrameTimestampError (#3177)">拼接异构 time_base（1/15360 vs 1/90000）MP4 写歪接缝 PTS（#5576），触发 FrameTimestampError（#3177）</td>
+              <td data-zh-html="默认 <b><code>safe_sharded</code> 硬链接独立分片</b>（零拷贝不重编码），同步相机映射（#2326）并重算 <code>meta/stats.json</code>" data-en-html="Defaults to <b><code>safe_sharded</code> hardlinked shards</b> (zero-copy), camera remapping (#2326), and fresh <code>meta/stats.json</code>">默认 <b><code>safe_sharded</code> 硬链接独立分片</b>（零拷贝不重编码），同步相机映射（#2326）并重算 <code>meta/stats.json</code></td>
+              <td><a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/merge.py" target="_blank" rel="noopener"><code>merge.py</code> ↗</a></td>
+            </tr>
+            <tr>
+              <td><b data-zh="异构格式重依赖" data-en="Heavy runtimes">异构格式重依赖</b></td>
+              <td data-zh="为了看数据给算法机装 2 GB TensorFlow 或 ROS 1 Noetic，破坏 CUDA 环境" data-en="Pulling 2 GB TensorFlow or ROS 1 Noetic breaks pinned CUDA training boxes">为了看数据给算法机装 2 GB TensorFlow 或 ROS 1 Noetic，破坏 CUDA 环境</td>
+              <td data-zh="纯 Python 解 TFRecord 线协议与 #ROSBAG V2.0 chunk 头，支持顺序扫描恢复 Ctrl+C 未封尾 .bag 残包" data-en="Pure-Python TFRecord wire reader and #ROSBAG V2.0 parser, including unindexed crashed-bag recovery">纯 Python 解 TFRecord 线协议与 #ROSBAG V2.0 chunk 头，支持顺序扫描恢复 Ctrl+C 未封尾 .bag 残包</td>
+              <td><a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/ros1_bag_loader.py" target="_blank" rel="noopener"><code>ros1_bag_loader.py</code> ↗</a></td>
+            </tr>
+            <tr>
+              <td><b data-zh="大数据集启动慢" data-en="Slow startup">大数据集启动慢</b></td>
+              <td data-zh="启动即全量解码 MP4，几百条轨迹要干等几分钟" data-en="Decoding every MP4 upfront stalls UI startup for minutes">启动即全量解码 MP4，几百条轨迹要干等几分钟</td>
+              <td data-zh-html="Stage-1 列式读元数据/Parquet（9 HF 集全 <b>&lt;500 ms</b>；千条 <b>1.43 s / +38.3 MB</b> RSS）；视频深检走后台 SSE" data-en-html="Stage-1 columnar scan (<b>&lt;500 ms</b> across 9 HF sets; 1k eps in <b>1.43 s / +38.3 MB</b> RSS); async SSE video scan">Stage-1 列式读元数据/Parquet（9 HF 集全 <b>&lt;500 ms</b>；千条 <b>1.43 s / +38.3 MB</b> RSS）；视频深检走后台 SSE</td>
+              <td><a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/deep_scan.py" target="_blank" rel="noopener"><code>deep_scan.py</code> ↗</a></td>
+            </tr>
+            <tr>
+              <td><b data-zh="3D 与 VLM 成本" data-en="3D &amp; VLM overhead">3D 与 VLM 成本</b></td>
+              <td data-zh="引入 Three.js / 重型 VLM SDK 体积大；逐帧送图 Token 贵且断网不可用" data-en="Three.js &amp; vendor SDKs bloat installs; per-frame prompting burns tokens and breaks offline">引入 Three.js / 重型 VLM SDK 体积大；逐帧送图 Token 贵且断网不可用</td>
+              <td data-zh="自绘 Canvas 3D PCA 投影 + 纯 NumPy Turbo/Inferno 伪彩；VLM 拼 4 帧 2×2 四宫格省约 75% 图片 Token，无 Key 离线降级" data-en="Canvas 3D PCA + pure-NumPy Turbo/Inferno LUTs; OpenAI-compatible VLM uses 2×2 montages (~75% fewer tokens) with offline fallback">自绘 Canvas 3D PCA 投影 + 纯 NumPy Turbo/Inferno 伪彩；VLM 拼 4 帧 2×2 四宫格省约 75% 图片 Token，无 Key 离线降级</td>
+              <td><a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/vlm_engine.py" target="_blank" rel="noopener"><code>vlm_engine.py</code> ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. v2.0.1 REAL STUDIO SCREENSHOTS -->
+  <section class="block" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">03 — STUDIO v2.0.1</div>
+        <h2 class="sec-title" data-zh="v2.0.1 真实界面实拍（PyPI 隔离运行零修图）" data-en="Real v2.0.1 Studio Screenshots">v2.0.1 真实界面实拍（PyPI 隔离运行零修图）</h2>
+      </div>
+      <p class="sec-desc"
+         data-zh="直接运行 pip 安装的 robodata-workbench==2.0.1 打开内置 2.16 MB 真实 SO-101 样本截取（支持中文 / EN 切换）。"
+         data-en="Captured straight from PyPI robodata-workbench==2.0.1 on the bundled 2.16 MB real SO-101 sample (UI switches between EN and 中文).">
+        直接运行 pip 安装的 robodata-workbench==2.0.1 打开内置 2.16 MB 真实 SO-101 样本截取（支持中文 / EN 切换）。
+      </p>
+      <div class="track-tabs" role="tablist">
+        <button class="track-tab shot-tab on" type="button"
+                data-src="../assets/rwb/studio-v201-pro-3d.png"
+                data-zh="01 · 专业模式 + 3D 轨迹 + Turbo 伪彩" data-en="01 · Pro Mode + 3D + Turbo"
+                data-cap-zh="<b>专业模式（实测首屏 113 ms）：</b>双摄原比例同步、uPlot 6 轴波形、@101f 毛刺标线、Canvas 3D PCA 轨迹与 Turbo 伪彩同屏联动。"
+                data-cap-en="<b>Pro Mode (113 ms initial open):</b> synced dual cameras, 6-DoF uPlot waveforms, @101f spike marker, Canvas 3D PCA trajectory &amp; Turbo colormap.">01 · 专业模式 + 3D 轨迹 + Turbo 伪彩</button>
+        <button class="track-tab shot-tab" type="button"
+                data-src="../assets/rwb/studio-v201-overview.png"
+                data-zh="02 · 体检总览与 17 项规则" data-en="02 · Overview &amp; 17 Rules"
+                data-cap-zh="<b>4 步引导体检总览：</b>默认勾选「裁剪发呆 (8)」与「修复飞点 (2)」，刻意不勾选「剔除异常」，防手滑误删真数据。"
+                data-cap-en="<b>Guided inspect overview:</b> auto-trim (8) and spike repair (2) enabled by default; mass-drop stays unchecked to protect scarce demos.">02 · 体检总览与 17 项规则</button>
+        <button class="track-tab shot-tab" type="button"
+                data-src="../assets/rwb/studio-v201-vlm-triage.png"
+                data-zh="03 · VLM 助手（离线降级）" data-en="03 · VLM Helper (Offline)"
+                data-cap-zh="<b>可插拔 VLM 助手（v2.0）：</b>支持 Ollama / vLLM / Qwen-VL / Gemini；未配 API Key 时自动切入「离线运动学降级」照常检索与复核。"
+                data-cap-en="<b>Pluggable VLM helper (v2.0):</b> connects to Ollama / vLLM / Qwen-VL / Gemini, or falls back cleanly to offline kinematic triage with no API key.">03 · VLM 助手（离线降级）</button>
+        <button class="track-tab shot-tab" type="button"
+                data-src="../assets/rwb/studio-demo-v13.gif"
+                data-zh="04 · 10 秒操作录屏 GIF" data-en="04 · 10s Workflow GIF"
+                data-cap-zh="<b>动态工作流录屏：</b>从自动体检、5x 双摄播放到标准 LeRobot v3.0 导出的完整交互节奏。"
+                data-cap-en="<b>Animated workflow clip:</b> inspection, 5x dual-cam playback, and LeRobot v3.0 export end to end.">04 · 10 秒操作录屏 GIF</button>
+      </div>
+      <div class="demo-frame">
+        <img id="studioShotImg" src="../assets/rwb/studio-v201-pro-3d.png" alt="RoboData v2.0.1 Pro Mode screenshot" />
+        <div class="demo-bar">
+          <span id="studioShotCap"><b>专业模式（实测首屏 113 ms）：</b>双摄原比例同步、uPlot 6 轴波形、@101f 毛刺标线、Canvas 3D PCA 轨迹与 Turbo 伪彩同屏联动。</span>
+          <span style="font-family:var(--mono);color:var(--ok);font-weight:700;">SO-101 · 2.16 MB offline · v2.0.1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. INTERACTIVE 17-CHECK & AUTO-TRIM SIMULATOR -->
   <section class="block" id="lab">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no">LAB. 03 — SIMULATOR</div>
+        <div class="sec-no">LAB. 04 — SIMULATOR</div>
         <h2 class="sec-title" data-zh="17 项体检与首尾死区自动裁剪交互实验" data-en="Interactive 17-Check Quality Score &amp; Auto-Trim Simulator">17 项体检与首尾死区自动裁剪交互实验</h2>
       </div>
       <p class="sec-desc"
@@ -813,7 +898,7 @@
   <section class="block" id="audit">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no">AUDIT. 04 — 9 HF SETS</div>
+        <div class="sec-no">AUDIT. 05 — 9 HF SETS</div>
         <h2 class="sec-title" data-zh="9 个真实公开 HuggingFace LeRobot v3.0 数据集 17 项实测" data-en="17-Check Audit Across 9 Public HuggingFace LeRobot v3.0 Datasets">9 个真实公开 HuggingFace LeRobot v3.0 数据集 17 项实测</h2>
       </div>
       <p class="sec-desc"
@@ -923,41 +1008,6 @@
     </div>
   </section>
 
-  <!-- 05. ZERO-COPY STUDIO ARCHITECTURE -->
-  <section class="block" id="arch">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no">05 — ARCHITECTURE</div>
-        <h2 class="sec-title" data-zh="本地零拷贝架构（FastAPI + PyArrow + React 19）" data-en="Local Zero-Copy Architecture (FastAPI + PyArrow + React 19)">本地零拷贝架构（FastAPI + PyArrow + React 19）</h2>
-      </div>
-      <div class="arch-grid">
-        <div class="arch-card">
-          <div class="arch-step">01 · READ-ONLY INPUTS</div>
-          <h4 data-zh="六种格式直接看" data-en="6 read-only formats">六种格式直接看</h4>
-          <p data-zh="不改源文件，原地打开 LeRobot v2/v3、HuggingFace、HDF5、纯 Python RLDS（免装 TF）、ROS 2 .mcap 和 ROS 1 .bag（免装 ROS 1，崩掉的残包也能救）。"
-             data-en="Never edits source files. Opens LeRobot v2/v3, HF Hub, HDF5, pure-Python RLDS (no TensorFlow), ROS 2 .mcap, and ROS 1 .bag (no ROS 1; recovers unindexed bags).">不改源文件，原地打开 LeRobot v2/v3、HuggingFace、HDF5、纯 Python RLDS（免装 TF）、ROS 2 .mcap 和 ROS 1 .bag（免装 ROS 1，崩掉的残包也能救）。</p>
-        </div>
-        <div class="arch-card">
-          <div class="arch-step">02 · RESCUE FIRST</div>
-          <h4 data-zh="先体检，能修就修" data-en="Check &amp; rescue first">先体检，能修就修</h4>
-          <p data-zh="17 项规则按各通道跨度自动缩放，外加早停/抓空初筛。单帧毛刺线性插值补平，相机尾差一键对齐，头尾发呆自动标出裁剪点。"
-             data-en="17 scale-invariant checks plus basic outcome triage. Linearly patches 1-frame spikes, aligns tail-frame shortfalls between cameras and tabular logs, and flags idle dead-zones.">17 项规则按各通道跨度自动缩放，外加早停/抓空初筛。单帧毛刺线性插值补平，相机尾差一键对齐，头尾发呆自动标出裁剪点。</p>
-        </div>
-        <div class="arch-card">
-          <div class="arch-step">03 · REVIEW &amp; VLM</div>
-          <h4 data-zh="3D 轨迹与可选 VLM" data-en="3D view &amp; optional VLM">3D 轨迹与可选 VLM</h4>
-          <p data-zh="中英双语界面，支持 0.5x–5x 多摄同步、uPlot 曲线、3D 末端轨迹与深度伪彩。想用大模型复核可接 Ollama / Qwen-VL / Gemini，不配 Key 完全离线用。"
-             data-en="Bilingual EN/中文 UI with 0.5x–5x synced video, uPlot waveforms, 3D EEF/PCA trajectories, and depth colormaps. Optional OpenAI-compatible VLM helper; stays 100% offline without a key.">中英双语界面，支持 0.5x–5x 多摄同步、uPlot 曲线、3D 末端轨迹与深度伪彩。想用大模型复核可接 Ollama / Qwen-VL / Gemini，不配 Key 完全离线用。</p>
-        </div>
-        <div class="arch-card">
-          <div class="arch-step">04 · MERGE &amp; EXPORT</div>
-          <h4 data-zh="安全合并与多格式导出" data-en="Safe merge &amp; export">安全合并与多格式导出</h4>
-          <p data-zh="支持导出 LeRobot v3.0 / v2.1 / ALOHA HDF5，自动重算 meta/stats.json；内置改帧率/缩放/单位变换、资产库血缘与 safe_sharded 防报错合并。"
-             data-en="Exports to LeRobot v3.0, v2.1, or ALOHA HDF5 with fresh meta/stats.json. Includes FPS/resize/unit transforms, local/NAS lineage catalog, and safe_sharded merge (#5576/#3177).">支持导出 LeRobot v3.0 / v2.1 / ALOHA HDF5，自动重算 meta/stats.json；内置改帧率/缩放/单位变换、资产库血缘与 safe_sharded 防报错合并。</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <div class="wrap">
@@ -984,12 +1034,29 @@
       });
     });
 
-    // Benchmark track tabs
-    document.querySelectorAll(".track-tab").forEach((btn) => {
+    // Benchmark track tabs (exclude shot tabs)
+    document.querySelectorAll(".track-tab[data-track]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-track");
-        document.querySelectorAll(".track-tab").forEach((b) => b.classList.toggle("on", b === btn));
+        document.querySelectorAll(".track-tab[data-track]").forEach((b) => b.classList.toggle("on", b === btn));
         document.querySelectorAll(".track-panel").forEach((p) => p.classList.toggle("on", p.id === `panel-${key}`));
+      });
+    });
+
+    // Studio v2.0.1 screenshot viewer tabs
+    const shotImg = document.getElementById("studioShotImg");
+    const shotCap = document.getElementById("studioShotCap");
+    function syncActiveShotCap() {
+      const active = document.querySelector(".shot-tab.on");
+      if (active && shotCap) {
+        shotCap.innerHTML = active.getAttribute(lang === "en" ? "data-cap-en" : "data-cap-zh");
+      }
+    }
+    document.querySelectorAll(".shot-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".shot-tab").forEach((b) => b.classList.toggle("on", b === btn));
+        if (shotImg) shotImg.src = btn.getAttribute("data-src");
+        syncActiveShotCap();
       });
     });
 
@@ -1163,15 +1230,18 @@
     document.getElementById("trimPresetBtn").addEventListener("click", () => {
       ["defJerk", "defSpike", "defFrozen", "defNan"].forEach((id) => { document.getElementById(id).checked = false; });
       document.getElementById("defIdle").checked = true;
+      syncActiveShotCap();
       simulate();
     });
     document.getElementById("spikePresetBtn").addEventListener("click", () => {
       ["defIdle", "defJerk", "defFrozen", "defNan"].forEach((id) => { document.getElementById(id).checked = false; });
       document.getElementById("defSpike").checked = true;
+      syncActiveShotCap();
       simulate();
     });
     document.getElementById("resetBtn").addEventListener("click", () => {
       ["defIdle", "defJerk", "defSpike", "defFrozen", "defNan"].forEach((id) => { document.getElementById(id).checked = false; });
+      syncActiveShotCap();
       simulate();
     });
 
@@ -1189,6 +1259,7 @@
       document.querySelectorAll("[data-zh-html]").forEach((el) => {
         el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-zh-html");
       });
+      syncActiveShotCap();
       simulate();
     }
 
