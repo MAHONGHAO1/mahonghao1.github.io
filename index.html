@@ -1,833 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>麻洪豪 Mahonghao — 具身智能数据工程 · Embodied AI Data Infrastructure</title>
-<meta name="description" content="麻洪豪（Mahonghao）· 2027 届机器人工程 · 具身智能数据工程 / 数据质量门禁 / LeRobot 工具链 · RoboData Workbench 作者" />
-<meta name="theme-color" content="#f4f1ea" />
-<meta property="og:title" content="麻洪豪 Mahonghao — 具身智能数据工程" />
-<meta property="og:description" content="从真机遥操数采、上传对账到训练前交付门禁。开源项目 RoboData (pip install robodata-workbench) 已实测 9 个公开 LeRobot 数据集 / 84,566 帧。" />
-<meta property="og:type" content="website" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181b'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='%23f4f1ea' font-family='monospace' font-weight='700'%3EMH%3C/text%3E%3Crect x='5' y='25' width='22' height='2.2' fill='%23c43c1c'/%3E%3C/svg%3E" />
-<style>
-  :root {
-    --paper: #f4f1ea;
-    --paper-deep: #ebe6dc;
-    --sheet: #fbfaf6;
-    --ink: #16181b;
-    --ink-2: #3d4148;
-    --ink-3: #52565f;
-    --rule: #d5cfc3;
-    --rule-strong: #16181b;
-    --signal: #c43c1c;
-    --signal-soft: #fbece8;
-    --cobalt: #184a84;
-    --ok: #17633e;
-    --ok-soft: #e6f3ec;
-    --term: #15171a;
-    --term-border: #2c3036;
-    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-    --mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; background: var(--paper); overflow-x: clip; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 15.5px;
-    line-height: 1.68;
-    -webkit-font-smoothing: antialiased;
-    font-variant-numeric: tabular-nums;
-    overflow-x: clip;
-  }
-  a { color: var(--cobalt); text-decoration: none; transition: color .15s ease, border-color .15s ease; }
-  a:hover { color: var(--signal); }
-  code {
-    font-family: var(--mono);
-    font-size: 0.88em;
-    background: var(--paper-deep);
-    padding: 1px 5px;
-    border-radius: 3px;
-    color: var(--ink);
-  }
-
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-
-  /* ---------- Top Masthead ---------- */
-  header.masthead {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(244, 241, 234, 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--rule);
-  }
-  .mast-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-    gap: 16px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-  .brand:hover { color: var(--ink); }
-  .brand-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--signal);
-    display: inline-block;
-  }
-  .brand-meta {
-    color: var(--ink-3);
-    font-weight: 400;
-    padding-left: 12px;
-    border-left: 1px solid var(--rule);
-  }
-  .nav-bar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 13.5px;
-  }
-  .nav-bar a {
-    color: var(--ink-2);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .nav-bar a .idx {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink-3);
-    margin-right: 4px;
-  }
-  .nav-bar a:hover, .nav-bar a.active { color: var(--signal); }
-  .nav-bar a.active .idx { color: var(--signal); }
-  .lang-btn {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--sheet);
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    padding: 3px 10px;
-    cursor: pointer;
-    letter-spacing: 0.04em;
-    transition: background .15s, color .15s;
-  }
-  .lang-btn:hover { background: var(--ink); color: var(--sheet); }
-
-  /* ---------- Hero Monograph ---------- */
-  .hero {
-    padding: 56px 0 42px;
-    border-bottom: 1.5px solid var(--rule-strong);
-  }
-  .hero-kicker {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    padding-bottom: 18px;
-    margin-bottom: 28px;
-    border-bottom: 1px solid var(--rule);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .hero-kicker b { color: var(--signal); font-weight: 600; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-    gap: 44px;
-    align-items: start;
-  }
-  .hero-grid > *, .flagship-grid > *, .plat-grid > *, .sec4-grid > *, .exp-row > *, .ledger-cell {
-    min-width: 0;
-  }
-  .sig-heading {
-    margin-bottom: 16px;
-  }
-  .sig-hero {
-    display: block;
-    height: 98px;
-    width: auto;
-    max-width: min(100%, 268px);
-    object-fit: contain;
-    user-select: none;
-  }
-  .sig-heading span.en {
-    display: block;
-    font-family: var(--mono);
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ink-3);
-    letter-spacing: 0.08em;
-    margin-top: 10px;
-    text-transform: uppercase;
-  }
-  .hero-role {
-    font-size: 18.5px;
-    font-weight: 600;
-    color: var(--ink-2);
-    margin: 14px 0 16px;
-  }
-  .hero-lead {
-    color: var(--ink-2);
-    max-width: 610px;
-    margin-bottom: 26px;
-    font-size: 15.5px;
-  }
-  .hero-lead strong { color: var(--ink); font-weight: 600; }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 18px;
-    font-size: 13.5px;
-    font-weight: 600;
-    border: 1px solid var(--ink);
-    background: var(--sheet);
-    color: var(--ink);
-    cursor: pointer;
-    transition: background .15s, color .15s, border-color .15s;
-  }
-  .btn:hover {
-    background: var(--ink);
-    color: var(--sheet);
-    border-color: var(--ink);
-  }
-  .btn.primary {
-    background: var(--ink);
-    color: var(--sheet);
-  }
-  .btn.primary:hover {
-    background: var(--signal);
-    border-color: var(--signal);
-    color: #fff;
-  }
-  .btn.mono { font-family: var(--mono); font-size: 12.5px; }
-
-  /* Right Dossier Card */
-  .dossier {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-top: 2px solid var(--ink);
-  }
-  .dossier-photo {
-    position: relative;
-    border-bottom: 1px solid var(--rule);
-    background: #1a1c1e;
-  }
-  .dossier-photo img {
-    width: 100%;
-    aspect-ratio: 16 / 9.5;
-    object-fit: cover;
-    display: block;
-    cursor: zoom-in;
-  }
-  .photo-cap {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink-3);
-    padding: 8px 14px;
-    background: var(--sheet);
-    border-top: 1px solid var(--rule);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .dossier-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .dossier-table th, .dossier-table td {
-    padding: 8px 14px;
-    border-bottom: 1px solid var(--rule);
-    text-align: left;
-    vertical-align: top;
-  }
-  .dossier-table tr:last-child th, .dossier-table tr:last-child td { border-bottom: none; }
-  .dossier-table th {
-    width: 86px;
-    font-family: var(--mono);
-    font-weight: 500;
-    color: var(--ink-3);
-    font-size: 11.5px;
-    text-transform: uppercase;
-  }
-  .dossier-table td { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; word-break: break-word; }
-
-  /* ---------- Metrics Ledger ---------- */
-  .ledger {
-    border-bottom: 1px solid var(--rule);
-    background: var(--sheet);
-  }
-  .ledger-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .ledger-cell {
-    padding: 22px 20px;
-    border-right: 1px solid var(--rule);
-  }
-  .ledger-cell:first-child { padding-left: 0; }
-  .ledger-cell:last-child { border-right: none; padding-right: 0; }
-  .ledger-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-3);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-  .ledger-val {
-    font-family: var(--mono);
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-  .ledger-val em {
-    font-style: normal;
-    color: var(--signal);
-  }
-  .ledger-desc {
-    font-size: 12.5px;
-    color: var(--ink-2);
-    margin-top: 4px;
-  }
-  .ledger-foot {
-    padding: 9px 0;
-    border-top: 1px solid var(--rule);
-    font-size: 12px;
-    color: var(--ink-3);
-    font-family: var(--mono);
-  }
-
-  /* ---------- Section Structural Frame ---------- */
-  section.block {
-    padding: 58px 0;
-    border-bottom: 1.5px solid var(--rule-strong);
-  }
-  section.block:last-of-type { border-bottom: 1px solid var(--rule); }
-  .sec-head {
-    display: grid;
-    grid-template-columns: 210px 1fr;
-    gap: 32px;
-    align-items: baseline;
-    margin-bottom: 32px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .sec-no {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--signal);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .sec-title-wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .sec-title {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .sec-sub {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-
-  /* ---------- SEC 01: Flagship RoboData ---------- */
-  .flagship-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 22px;
-  }
-  .pill {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    padding: 3px 9px;
-    border: 1px solid var(--rule);
-    background: var(--sheet);
-    color: var(--ink-2);
-  }
-  .pill.live {
-    border-color: var(--ok);
-    background: var(--ok-soft);
-    color: var(--ok);
-    font-weight: 600;
-  }
-  .pill.accent {
-    border-color: var(--signal);
-    background: var(--signal-soft);
-    color: var(--signal);
-    font-weight: 600;
-  }
-
-  .flagship-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
-    gap: 32px;
-    align-items: start;
-  }
-  .prose-list {
-    list-style: none;
-    margin: 16px 0 22px;
-  }
-  .prose-list li {
-    position: relative;
-    padding-left: 18px;
-    margin-bottom: 10px;
-    font-size: 14.5px;
-    color: var(--ink-2);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  .prose-list li::before {
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: var(--signal);
-    font-family: var(--mono);
-    font-weight: 700;
-  }
-  .prose-list li strong { color: var(--ink); font-weight: 600; }
-
-  /* Terminal box */
-  .term-box {
-    background: var(--term);
-    color: #e6e8ec;
-    border: 1px solid var(--term-border);
-    margin-bottom: 18px;
-  }
-  .term-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 12px;
-    border-bottom: 1px solid var(--term-border);
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: #9aa0aa;
-  }
-  .copy-btn {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: #e6e8ec;
-    background: transparent;
-    border: 1px solid #454b54;
-    padding: 2px 8px;
-    cursor: pointer;
-  }
-  .copy-btn:hover { border-color: #e6e8ec; }
-  .term-body {
-    padding: 13px 14px;
-    font-family: var(--mono);
-    font-size: 12.2px;
-    line-height: 1.62;
-    overflow-x: auto;
-    white-space: pre;
-  }
-  .term-body .prompt { color: #e06c50; user-select: none; }
-  .term-body .dim { color: #8a919c; }
-  .term-body .pass { color: #56c288; }
-
-  .finding-box {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--signal);
-    padding: 13px 16px;
-    font-size: 13.5px;
-    color: var(--ink-2);
-    margin-bottom: 20px;
-  }
-  .finding-box b { color: var(--ink); }
-
-  .link-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-    padding-top: 10px;
-    border-top: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 12.8px;
-    font-weight: 600;
-  }
-
-  /* Gallery & Benchmark on Right */
-  .viewer {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-  }
-  .viewer-tabs {
-    display: flex;
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper-deep);
-    overflow-x: auto;
-  }
-  .v-tab {
-    font-family: var(--mono);
-    font-size: 11.8px;
-    padding: 8px 13px;
-    border: none;
-    border-right: 1px solid var(--rule);
-    background: transparent;
-    color: var(--ink-2);
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .v-tab.on {
-    background: var(--sheet);
-    color: var(--signal);
-    font-weight: 700;
-  }
-  .viewer-stage {
-    padding: 12px;
-    background: var(--sheet);
-  }
-  .viewer-stage img {
-    width: 100%;
-    aspect-ratio: 16 / 9.4;
-    object-fit: contain;
-    background: #141619;
-    border: 1px solid var(--rule);
-    display: block;
-    cursor: zoom-in;
-  }
-  .viewer-cap {
-    font-family: var(--mono);
-    font-size: 11.8px;
-    color: var(--ink-3);
-    padding: 9px 12px 11px;
-    border-top: 1px solid var(--rule);
-  }
-
-  .table-scroll {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    margin-top: 16px;
-  }
-  .bench-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    font-size: 12.5px;
-  }
-  .bench-table caption {
-    text-align: left;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink-3);
-    padding: 8px 12px;
-    background: var(--paper-deep);
-    border: 1px solid var(--rule);
-    border-bottom: none;
-  }
-  .bench-table th, .bench-table td {
-    padding: 7px 10px;
-    border-bottom: 1px solid var(--rule);
-    text-align: left;
-  }
-  .bench-table th {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-3);
-    text-transform: uppercase;
-    background: var(--sheet);
-  }
-  .bench-table td.num, .bench-table th.num {
-    text-align: right;
-    font-family: var(--mono);
-  }
-  .bench-table tr.total td {
-    font-weight: 700;
-    background: var(--paper-deep);
-    border-bottom: none;
-  }
-  .status-ok { color: var(--ok); font-family: var(--mono); font-weight: 600; }
-  .status-hit { color: var(--signal); font-family: var(--mono); font-weight: 600; }
-
-  /* ---------- SEC 02: Quic Robot Platforms ---------- */
-  .plat-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px;
-  }
-  .plat-card {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-top: 2px solid var(--ink);
-    display: flex;
-    flex-direction: column;
-  }
-  .plat-top {
-    padding: 18px 20px 14px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .plat-kicker {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink-3);
-    margin-bottom: 6px;
-  }
-  .plat-card h3 { font-size: 19px; font-weight: 700; }
-  .plat-media {
-    padding: 12px 16px 10px;
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper);
-  }
-  .plat-main-img {
-    width: 100%;
-    aspect-ratio: 16 / 9.2;
-    object-fit: contain;
-    background: #ffffff;
-    border: 1px solid var(--rule);
-    display: block;
-    cursor: zoom-in;
-  }
-  .thumb-bar {
-    display: flex;
-    gap: 8px;
-    margin-top: 9px;
-  }
-  .thumb-bar button {
-    flex: 1;
-    font-family: var(--mono);
-    font-size: 11.2px;
-    padding: 5px 6px;
-    border: 1px solid var(--rule);
-    background: var(--sheet);
-    color: var(--ink-2);
-    cursor: pointer;
-    text-align: center;
-  }
-  .thumb-bar button.on {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--sheet);
-    font-weight: 600;
-  }
-  .plat-body { padding: 16px 20px 18px; flex: 1; }
-  .disclaim-bar {
-    margin-top: 20px;
-    padding: 12px 16px;
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    font-size: 12.8px;
-    color: var(--ink-3);
-  }
-  .disclaim-bar strong { color: var(--ink-2); }
-
-  /* ---------- SEC 03: Experience Ledger ---------- */
-  .exp-table {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--rule);
-  }
-  .exp-row {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 32px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .exp-when {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    color: var(--ink-3);
-    margin-bottom: 4px;
-  }
-  .exp-when .now-badge {
-    display: inline-block;
-    background: var(--signal);
-    color: #fff;
-    font-size: 10.5px;
-    padding: 1px 6px;
-    margin-left: 6px;
-    font-weight: 600;
-  }
-  .exp-co {
-    font-size: 16.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .exp-role {
-    font-size: 13.5px;
-    color: var(--ink-2);
-    margin-top: 2px;
-  }
-  .exp-focus {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--cobalt);
-    margin-bottom: 8px;
-  }
-
-  /* ---------- SEC 04: Tooling, Stack & Honors ---------- */
-  .sec4-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 28px;
-    align-items: start;
-  }
-  .tool-card {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-top: 2px solid var(--cobalt);
-    padding: 20px 22px;
-  }
-  .tool-card h3 { font-size: 18px; margin: 4px 0 6px; }
-  .sub-archive {
-    margin-top: 14px;
-    padding: 12px 15px;
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    font-size: 13px;
-    color: var(--ink-2);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  .spec-box {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-  }
-  .spec-box h4 {
-    font-family: var(--mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 10px 16px;
-    background: var(--paper-deep);
-    border-bottom: 1px solid var(--rule);
-    color: var(--ink);
-  }
-  .spec-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-  }
-  .spec-table th, .spec-table td {
-    padding: 9px 16px;
-    border-bottom: 1px solid var(--rule);
-    text-align: left;
-    vertical-align: top;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
-  .spec-table th {
-    width: 118px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    font-weight: 600;
-  }
-
-  /* ---------- Footer & Lightbox ---------- */
-  footer {
-    padding: 34px 0 46px;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    color: var(--ink-3);
-  }
-  .foot-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(18, 20, 23, 0.88);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
-    cursor: zoom-out;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 94vw;
-    max-height: 88vh;
-    border: 1px solid #444;
-    background: #fff;
-  }
-
-  @media (max-width: 900px) {
-    .wrap { padding: 0 16px; }
-    .brand-meta { display: none; }
-    .nav-bar { gap: 11px; font-size: 12.5px; }
-    .nav-bar a.hide-sm { display: none; }
-    .hero-grid, .flagship-grid, .plat-grid, .sec4-grid { grid-template-columns: minmax(0, 1fr); }
-    .ledger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ledger-cell:nth-child(2) { border-right: none; }
-    .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
-    .ledger-cell { padding: 16px 12px !important; }
-    .sec-head, .exp-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .sig-hero { height: 78px; max-width: 215px; }
-    .dossier-table th, .spec-table th { width: 82px; padding: 8px 10px; }
-    .dossier-table td, .spec-table td { padding: 8px 10px; }
-  }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAHONGHAO — 本地开源工具 · 具身数据与多 Agent 协作</title>
+  <meta name="description" content="MAHONGHAO 开源工具主页：RoboData 具身数据本地质检与修复工作台（v2.3.1），以及 agent-shared-workspace 多 Coding Agent 纯文本共享记忆（v0.4.0）。" />
+  <meta property="og:title" content="MAHONGHAO — 本地开源工具" />
+  <meta property="og:description" content="把一线踩过的坑，做成跑在本地、开箱能用的小工具：RoboData（v2.3.1）与 agent-shared-workspace（v0.4.0）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mahonghao1.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/studio.css" />
 </head>
 <body>
 
 <header class="masthead">
   <div class="wrap mast-inner">
     <a class="brand" href="#top">
-      <span class="brand-dot"></span>
       <span>MAHONGHAO</span>
-      <span class="brand-meta" data-zh="具身智能数据工程 · 2027 届" data-en="Embodied AI Data Engineering · Class of 2027">具身智能数据工程 · 2027 届</span>
+      <span class="brand-sub" data-zh="本地开源工具" data-en="Local open-source tools">本地开源工具</span>
     </a>
-    <nav class="nav-bar" aria-label="Primary">
-      <a href="#robodata"><span class="idx">01</span><span data-zh="RoboData" data-en="RoboData">RoboData</span></a>
-      <a href="#platforms"><span class="idx">02</span><span data-zh="真机平台" data-en="Platforms">真机平台</span></a>
-      <a class="hide-sm" href="#experience"><span class="idx">03</span><span data-zh="实习经历" data-en="Experience">实习经历</span></a>
-      <a class="hide-sm" href="#tooling"><span class="idx">04</span><span data-zh="工具与荣誉" data-en="Tooling &amp; CV">工具与荣誉</span></a>
-      <a class="hide-sm" href="https://github.com/MAHONGHAO1" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+    <nav class="nav-bar" aria-label="主导航">
+      <a href="robodata/">RoboData</a>
+      <a href="workspace/">Workspace</a>
+      <a class="hide-sm" href="#archive" data-zh="早期实验" data-en="Archive">早期实验</a>
+      <a class="hide-sm" href="https://github.com/MAHONGHAO1" target="_blank" rel="noopener">GitHub</a>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="切换中英文">EN</button>
     </nav>
   </div>
 </header>
@@ -835,604 +33,384 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-kicker">
-        <span data-zh-html="<b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程"
-              data-en-html="<b>ENGINEERING MONOGRAPH</b> &nbsp;/&nbsp; B.Eng. Robotics Engineering · SIT"><b>工程档案 · PORTFOLIO MONOGRAPH</b> &nbsp;/&nbsp; 上海应用技术大学 · 机器人工程</span>
-        <span>PYPI: ROBODATA-WORKBENCH v2.1</span>
+    <div class="wrap hero-split">
+      <div>
+        <div class="tag-line" data-zh="一线具身数据与多模态工程背景 / MIT 开源" data-en="Embodied AI data &amp; multimodal engineering / MIT open source">一线具身数据与多模态工程背景 / MIT 开源</div>
+        <h1 class="hero-title" data-zh="把一线踩过的坑，做成跑在本地的好工具。" data-en="Local tools built from real engineering bugs.">把一线踩过的坑，做成跑在本地的好工具。</h1>
+        <p class="hero-lead"
+           data-zh="平时折腾最多的，是两件天天浪费半天时间的真麻烦：几条带毛刺的机器人轨迹毁掉一整晚训练，以及同时开着几个 Coding Agent 却互相失忆。这里的工具全跑在你自己电脑上，绝不改原文件，不绑云端。"
+           data-en="I build small local-first tools for two recurring headaches: bad robot teleop demos ruining overnight training runs, and multiple coding agents forgetting the exact same bug. Everything runs on your own machine, leaves source files untouched, and carries zero cloud lock-in.">
+          平时折腾最多的，是两件天天浪费半天时间的真麻烦：几条带毛刺的机器人轨迹毁掉一整晚训练，以及同时开着几个 Coding Agent 却互相失忆。这里的工具全跑在你自己电脑上，绝不改原文件，不绑云端。
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="robodata/" data-zh="体验 RoboData 互动页" data-en="Explore RoboData">体验 RoboData 互动页</a>
+          <a class="btn" href="workspace/" data-zh="体验多 Agent 共享记忆" data-en="Explore Shared Workspace">体验多 Agent 共享记忆</a>
+        </div>
       </div>
 
-      <div class="hero-grid">
-        <div>
-          <h1 class="sig-heading">
-            <img class="sig-hero" src="assets/signature.png" alt="麻洪豪 Honghao Ma" width="1065" height="432" />
-            <span class="en">HONGHAO MA · ROBOTICS DATA INFRASTRUCTURE</span>
-          </h1>
+      <!-- Signature above-the-fold live product switcher -->
+      <div class="stage-card" aria-label="主力开源工具实时预览">
+        <div class="stage-tabs" role="tablist">
+          <button class="stage-tab on" type="button" role="tab" aria-selected="true" data-hero-tab="robodata"
+                  data-zh="RoboData v2.3.1" data-en="RoboData v2.3.1">RoboData v2.3.1</button>
+          <button class="stage-tab" type="button" role="tab" aria-selected="false" data-hero-tab="workspace"
+                  data-zh="Shared Workspace v0.4.0" data-en="Shared Workspace v0.4.0">Shared Workspace v0.4.0</button>
+        </div>
 
-          <p class="hero-role"
-             data-zh="具身智能数据算法工程师 · 真机数采 / 质检门禁 / LeRobot 工具链"
-             data-en="Embodied AI Data Engineer · Teleop Collection, Quality Gates &amp; LeRobot Tooling">
-            具身智能数据算法工程师 · 真机数采 / 质检门禁 / LeRobot 工具链
-          </p>
-
-          <p class="hero-lead"
-             data-zh-html="专注机器人演示数据从<strong>真机遥操录制、分阶段对账上传到训练集群准入</strong>之间的工程闭环——在损坏分片、时间戳漂移、编码器死锁与单帧毛刺烧掉 GPU 算力之前将其精确拦截到具体帧号。四段一线具身与自动驾驶数据工程实战（擎仓机器人、光轮智能、中国电信 TeleAI、商汤科技）。"
-             data-en-html="Building the reliability layer between <strong>real-robot teleoperation recording, staged upload reconciliation, and VLA training ingestion</strong>—catching missing camera shards, timestamp drift, frozen encoders, and single-frame sensor spikes down to the exact frame before they burn GPU hours. Four industry stints across Quic Robot, Lightwheel, China Telecom TeleAI, and SenseTime.">
-            专注机器人演示数据从<strong>真机遥操录制、分阶段对账上传到训练集群准入</strong>之间的工程闭环——在损坏分片、时间戳漂移、编码器死锁与单帧毛刺烧掉 GPU 算力之前将其精确拦截到具体帧号。四段一线具身与自动驾驶数据工程实战（擎仓机器人、光轮智能、中国电信 TeleAI、商汤科技）。
-          </p>
-
-          <div class="cta-row">
-            <a class="btn primary" href="resume-mahonghao.pdf?v=20261206" download="麻洪豪-具身智能数据工程-简历.pdf"
-               data-zh="下载简历 PDF ↓" data-en="Download Resume PDF ↓">下载简历 PDF ↓</a>
-            <a class="btn mono" href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">pip install robodata-workbench ↗</a>
-            <a class="btn" href="https://github.com/MAHONGHAO1" target="_blank" rel="noopener">GitHub ↗</a>
-            <a class="btn mono" href="mailto:Mahonghao11@outlook.com">Mahonghao11@outlook.com</a>
+        <div class="stage-body" id="heroPaneRobodata">
+          <div class="stage-media">
+            <img class="zoomable" src="assets/rwb/aloha-3d-2x2-eval1042.gif" alt="3D 双臂 ALOHA 四组同台闭环对比" />
+          </div>
+          <div class="stage-metrics">
+            <div class="mini-stat">
+              <strong class="accent">20% → 48%</strong>
+              <span data-zh="3D ALOHA 三种子实测，比直接全删高 +6 pp" data-en="3D ALOHA 3-seed peak (+6 pp over drop-only)">3D ALOHA 三种子实测，比直接全删高 +6 pp</span>
+            </div>
+            <div class="mini-stat">
+              <strong data-zh="23 项检查" data-en="23 checks">23 项检查</strong>
+              <span data-zh="6 种格式纯 Python 直开，4.1 ms 扫总目录" data-en="6 formats in pure Python, 4.1 ms root scan">6 种格式纯 Python 直开，4.1 ms 扫总目录</span>
+            </div>
+          </div>
+          <div class="cmd-strip">
+            <code><span class="cmd-prompt">$ </span>uv tool install "robodata-workbench[all]"</code>
+            <button class="copy-btn" type="button" data-copy='uv tool install "robodata-workbench[all]"' data-zh="复制" data-en="Copy">复制</button>
           </div>
         </div>
 
-        <aside class="dossier" aria-label="Engineer Dossier">
-          <div class="dossier-photo">
-            <img class="zoomable" src="assets/lab-robots.jpg" alt="双臂遥操作与机械臂数采工作台实拍" />
-            <div class="photo-cap">
-              <span data-zh="真机双臂遥操与多机种数采现场" data-en="Bimanual teleop &amp; multi-arm data collection bay">真机双臂遥操与多机种数采现场</span>
-              <span>FLEXIV / ARX / VR TELEOP</span>
+        <div class="stage-body" id="heroPaneWorkspace" hidden>
+          <div class="stage-media">
+            <img class="zoomable" src="assets/asw/cli-demo.png" alt="agent-shared-workspace 真实终端运行截图" />
+          </div>
+          <div class="stage-metrics">
+            <div class="mini-stat">
+              <strong class="accent" data-zh="0 外部依赖" data-en="0 external deps">0 外部依赖</strong>
+              <span data-zh="纯 Python 标准库 + 跨进程排他文件锁" data-en="Python stdlib + cross-process file lock">纯 Python 标准库 + 跨进程排他文件锁</span>
+            </div>
+            <div class="mini-stat">
+              <strong data-zh="8 进程并发" data-en="8-proc safe">8 进程并发</strong>
+              <span data-zh="纯文本 Markdown + Git，告别黑盒向量库" data-en="Plain Markdown + Git instead of black-box RAG">纯文本 Markdown + Git，告别黑盒向量库</span>
             </div>
           </div>
-          <table class="dossier-table">
-            <tr>
-              <th data-zh="当前岗位" data-en="Current">当前岗位</th>
-              <td data-zh="擎仓机器人 Quic Robot · 具身数据算法工程师" data-en="Quic Robot · Embodied Data Engineer">擎仓机器人 Quic Robot · 具身数据算法工程师</td>
-            </tr>
-            <tr>
-              <th data-zh="主攻方向" data-en="Focus">主攻方向</th>
-              <td data-zh="多模态数采平台 / 交付质检门禁 / LeRobot v2–v3" data-en="Multimodal Collection / Quality Gates / LeRobot v2–v3">多模态数采平台 / 交付质检门禁 / LeRobot v2–v3</td>
-            </tr>
-            <tr>
-              <th data-zh="开源代表" data-en="Packages">开源代表</th>
-              <td><code>robodata-workbench</code> (v2.1) · <code>agent-shared-workspace</code> (v0.2.1)</td>
-            </tr>
-            <tr>
-              <th data-zh="教育背景" data-en="Education">教育背景</th>
-              <td data-zh="2027 届 · 上海应用技术大学 机器人工程 · GPA 3.8/4.0（前 5%）" data-en="2027 B.Eng. Robotics Engineering · GPA 3.8/4.0 (Top 5%)">2027 届 · 上海应用技术大学 机器人工程 · GPA 3.8/4.0（前 5%）</td>
-            </tr>
-          </table>
-        </aside>
+          <div class="cmd-strip">
+            <code><span class="cmd-prompt">$ </span>uv tool install agent-shared-workspace</code>
+            <button class="copy-btn" type="button" data-copy="uv tool install agent-shared-workspace" data-zh="复制" data-en="Copy">复制</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- METRICS LEDGER -->
-  <div class="ledger">
+  <!-- 01: ROBODATA -->
+  <section class="section" id="robodata">
     <div class="wrap">
-      <div class="ledger-grid">
-        <div class="ledger-cell">
-          <div class="ledger-tag" data-zh="公开集端到端实测 · ROBODATA" data-en="PUBLIC HF AUDIT · ROBODATA">公开集端到端实测 · ROBODATA</div>
-          <div class="ledger-val">9 <em>/</em> 84,566</div>
-          <div class="ledger-desc" data-zh="公开 LeRobot v3.0 数据集 / 实测总帧数（7 种构型）" data-en="Pinned HuggingFace datasets / decoded frames across 7 embodiments">公开 LeRobot v3.0 数据集 / 实测总帧数（7 种构型）</div>
-        </div>
-        <div class="ledger-cell">
-          <div class="ledger-tag" data-zh="确定性门禁 · 坏样本回归" data-en="DETERMINISTIC GATE · FIXTURES">确定性门禁 · 坏样本回归</div>
-          <div class="ledger-val">17 Checks <em>·</em> 8/8</div>
-          <div class="ledger-desc" data-zh="覆盖表格、视频 PTS、毛刺死锁、首尾死区裁剪、Jerk、夹爪抽搐与黑屏冻帧" data-en="13 deterministic rules + 4 teleop quality detectors (idle auto-trim, jerk, chatter, blackout)">覆盖表格、视频 PTS、毛刺死锁、首尾死区裁剪、Jerk、夹爪抽搐与黑屏冻帧</div>
-        </div>
-        <div class="ledger-cell">
-          <div class="ledger-tag" data-zh="真机长时序与对账 · 擎仓内部" data-en="TELEOP &amp; RECONCILIATION · QUIC">真机长时序与对账 · 擎仓内部</div>
-          <div class="ledger-val">25.9G <em>→</em> 63M</div>
-          <div class="ledger-desc" data-zh="深度流分段有界缓冲峰值内存下降；2,300+ 上传作业分阶段对账" data-en="Bounded depth-stream buffer peak RAM reduction; 2,300+ upload jobs reconciled">深度流分段有界缓冲峰值内存下降；2,300+ 上传作业分阶段对账</div>
-        </div>
-        <div class="ledger-cell">
-          <div class="ledger-tag" data-zh="VLA 预训练流水线 · TELEAI" data-en="VLA DATA PIPELINE · TELEAI">VLA 预训练流水线 · TELEAI</div>
-          <div class="ledger-val">400M+ <em>·</em> 98%</div>
-          <div class="ledger-desc" data-zh="PB 级多模态样本自动化处理帧数与稳定交付合格率" data-en="Multimodal frames processed at PB scale with ≥98% delivery pass rate">PB 级多模态样本自动化处理帧数与稳定交付合格率</div>
-        </div>
-      </div>
-      <div class="ledger-foot"
-           data-zh-html="口径说明：前两项公开指标可通过 <code>pip install robodata-workbench</code> 与仓库脚本一键复现；后两项来自企业内部脱敏验收记录，原始数据与代码不公开。"
-           data-en-html="Provenance: Columns 1–2 are reproducible publicly via <code>pip install robodata-workbench</code>; Columns 3–4 reflect desensitized internal engineering records.">
-        口径说明：前两项公开指标可通过 <code>pip install robodata-workbench</code> 与仓库脚本一键复现；后两项来自企业内部脱敏验收记录，原始数据与代码不公开。
-      </div>
-    </div>
-  </div>
-
-  <!-- SEC 01: FLAGSHIP ROBODATA -->
-  <section class="block" id="robodata">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no">SEC. 01 — FLAGSHIP</div>
-        <div class="sec-title-wrap">
-          <h2 class="sec-title" data-zh="RoboData · 别等显卡跑了一整晚，才发现数据里混了坏片" data-en="RoboData · Catch and Fix Bad Robot Demos Locally Before Training">RoboData · 别等显卡跑了一整晚，才发现数据里混了坏片</h2>
-          <span class="sec-sub">Embodied-AI-Data-Processing-Platform · MIT License</span>
-        </div>
-      </div>
-
-      <div class="flagship-meta">
-        <span class="pill live">PyPI · robodata-workbench v2.1</span>
-        <span class="pill accent">3D ALOHA (3 Seeds) · 20% → 48% (2.4×)</span>
-        <span class="pill">6 Formats · Zero-Copy Read-Only</span>
-        <span class="pill">EN / 中文 · Win / macOS / Ubuntu</span>
-        <span class="pill">3D Traj · Depth LUT · Optional VLM</span>
-      </div>
-
-      <div class="flagship-grid">
+      <div class="sec-header">
         <div>
-          <p style="color:var(--ink-2);font-size:15px;"
-             data-zh="被机器人遥操数据坑多了以后写的开源本地工具：绝不动原文件，先把冻帧、单帧毛刺、相机尾差和头尾发呆挑出来排最前面，能修好的尽量救回来，再导出干净的 LeRobot 或 HDF5。"
-             data-en="A local open-source tool I wrote after losing too many runs to quiet teleop bugs. It never touches your source files: surfaces frozen cameras, 1-frame spikes, tail mismatches, and dead lead-in/out first, rescues what can be fixed, and exports clean LeRobot or HDF5.">
-            被机器人遥操数据坑多了以后写的开源本地工具：绝不动原文件，先把冻帧、单帧毛刺、相机尾差和头尾发呆挑出来排最前面，能修好的尽量救回来，再导出干净的 LeRobot 或 HDF5。
+          <div class="sec-index">01 / RoboData</div>
+          <h2 class="sec-title" data-zh="别等显卡跑了一整晚，才发现机器人数据里混了坏片。" data-en="Catch and repair bad robot demos locally before training.">别等显卡跑了一整晚，才发现机器人数据里混了坏片。</h2>
+        </div>
+        <span class="sec-meta">robodata-workbench v2.3.1</span>
+      </div>
+
+      <div class="feature-split">
+        <div>
+          <div class="pill-row">
+            <span class="pill ok">PyPI v2.3.1</span>
+            <span class="pill accent" data-zh="3D ALOHA 20% → 48%" data-en="3D ALOHA 20% → 48%">3D ALOHA 20% → 48%</span>
+            <span class="pill" data-zh="6 种格式只读" data-en="6 formats read-only">6 种格式只读</span>
+            <span class="pill" data-zh="Win / macOS / Ubuntu" data-en="Win / macOS / Ubuntu">Win / macOS / Ubuntu</span>
+          </div>
+
+          <p style="color:var(--ink-2);"
+             data-zh="真机遥操每一条都是人戴着设备实打实采出来的。遇上 1 帧传感器飞点、镜头缺 2 帧尾巴或轻微控制滞后，直接整条删太肉疼；直接硬训又会把策略训崩。RoboData 在开训前把烂片顶到最前面，能按物理规矩救回来的尽量留下来。"
+             data-en="Every real teleoperation demo takes human time on real hardware. Throwing away an entire episode over a 1-frame spike or a 2-frame camera shortfall wastes half an afternoon—yet training on dirty logs silently breaks policies. RoboData surfaces bad episodes first and rescues fixable ones with physical math.">
+            真机遥操每一条都是人戴着设备实打实采出来的。遇上 1 帧传感器飞点、镜头缺 2 帧尾巴或轻微控制滞后，直接整条删太肉疼；直接硬训又会把策略训崩。RoboData 在开训前把烂片顶到最前面，能按物理规矩救回来的尽量留下来。
           </p>
 
-          <ul class="prose-list">
-            <li data-zh-html="<strong>6 种格式直接看，不折腾环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（不用装 TensorFlow）、ROS 2 <code>.mcap</code>（支持双臂多 Topic 对齐）和 ROS 1 <code>.bag</code>（不用装 ROS 1，录崩的残包也能救），9 个公开集全在半秒内打开。"
-                data-en-html="<strong>Open 6 formats without wrecking your env</strong>: pure-Python readers for LeRobot v2/v3, HF Hub, HDF5, RLDS (no TensorFlow), ROS 2 <code>.mcap</code> (including dual-arm multi-topic alignment), and ROS 1 <code>.bag</code> (no ROS 1; recovers crashed bags). All 9 public sets open under 0.5 s.">
-              <strong>6 种格式直接看，不折腾环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（不用装 TensorFlow）、ROS 2 <code>.mcap</code>（支持双臂多 Topic 对齐）和 ROS 1 <code>.bag</code>（不用装 ROS 1，录崩的残包也能救），9 个公开集全在半秒内打开。
+          <ul class="point-list">
+            <li data-zh-html="<strong>真测过，能修比全删强</strong>：在 3D 双臂 ALOHA 上拿官方 LeRobot <code>ACTPolicy</code> 换 3 个种子重训，自动修好留下来每次都比「有问题直接全删」高 6 个百分点（全程均值 39.2% vs 30.8%），4 份 Colab 笔记本全部公开复现。"
+                data-en-html="<strong>Proven to beat dropping bad runs</strong>: Across 3 seeds of official LeRobot <code>ACTPolicy</code> on 3D ALOHA, auto-rescue finished +6 pp ahead of fair drop-only on every seed (39.2% vs 30.8% avg), with 4 reproducible Colab notebooks.">
+              <strong>真测过，能修比全删强</strong>：在 3D 双臂 ALOHA 上拿官方 LeRobot <code>ACTPolicy</code> 换 3 个种子重训，自动修好留下来每次都比「有问题直接全删」高 6 个百分点（全程均值 39.2% vs 30.8%），4 份 Colab 笔记本全部公开复现。
             </li>
-            <li data-zh-html="<strong>能修就别一刀切全删</strong>：17 项自动检查，能修单帧毛刺（四元数/欧拉角/夹爪各按各的规矩，曲线上可叠出修复前后对比）、对齐缺帧尾巴、自动裁掉头尾发呆；自带 4 倍 / 5 倍速流畅双摄回放和轻量 3D 轨迹。"
-                data-en-html="<strong>Fix instead of throwing good teleop away</strong>: 17 automatic checks, geometry-aware 1-frame spike repair with before/after curve overlay, tail alignment, auto-trim for idle ends, smooth 4x/5x multi-cam review, and a lightweight 3D trajectory view.">
-              <strong>能修就别一刀切全删</strong>：17 项自动检查，能修单帧毛刺（四元数/欧拉角/夹爪各按各的规矩，曲线上可叠出修复前后对比）、对齐缺帧尾巴、自动裁掉头尾发呆；自带 4 倍 / 5 倍速流畅双摄回放和轻量 3D 轨迹。
+            <li data-zh-html="<strong>不碰你娇贵的训练环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（免装 TensorFlow）、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>（免装 ROS 1，残包可救）；多天合并默认硬链接分片，绕开 <code>lerobot#5576</code> 时间戳炸裂。"
+                data-en-html="<strong>Never wrecks your training box</strong>: Pure-Python readers for LeRobot v2/v3, HuggingFace, HDF5, RLDS (no TensorFlow), ROS 2 <code>.mcap</code>, and ROS 1 <code>.bag</code> (recovers crashed bags), plus hardlinked shard merging that avoids <code>lerobot#5576</code>.">
+              <strong>不碰你娇贵的训练环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（免装 TensorFlow）、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>（免装 ROS 1，残包可救）；多天合并默认硬链接分片，绕开 <code>lerobot#5576</code> 时间戳炸裂。
             </li>
-            <li data-zh-html="<strong>两天数据合并不再炸时间戳</strong>：<code>robodata merge</code> 改用硬链接分片，不硬拼 MP4、不占双倍盘，顺带对齐改名的相机；支持多核并行导出和可选 AI 助手（不填 Key 断网照常用）。"
-                data-en-html="<strong>Merge multi-day runs without timestamp crashes</strong>: <code>robodata merge</code> links clean shards instead of concatenating mismatched MP4s, remaps renamed cameras, exports across CPU cores, and includes an optional vision-model helper that still works offline.">
-              <strong>两天数据合并不再炸时间戳</strong>：<code>robodata merge</code> 改用硬链接分片，不硬拼 MP4、不占双倍盘，顺带对齐改名的相机；支持多核并行导出和可选 AI 助手（不填 Key 断网照常用）。
+            <li data-zh-html="<strong>给标注员和外包也能直接用</strong>：内置 23 项物理与视觉检查、零代码网页自定义厂规、几 KB <code>recipe.json</code> 微信接力，以及 Windows / macOS 双击启动图标。"
+                data-en-html="<strong>Built for real collection teams</strong>: 23 physics &amp; vision checks, zero-code custom rules in the browser, lightweight <code>recipe.json</code> team handoff, and double-click Windows / macOS launchers.">
+              <strong>给标注员和外包也能直接用</strong>：内置 23 项物理与视觉检查、零代码网页自定义厂规、几 KB <code>recipe.json</code> 微信接力，以及 Windows / macOS 双击启动图标。
             </li>
           </ul>
 
-          <div class="term-box">
-            <div class="term-head">
-              <span>QUICKSTART · PYTHON 3.10–3.12</span>
-              <button class="copy-btn" id="copyCmdBtn" type="button" data-zh="复制命令" data-en="Copy">复制命令</button>
+          <div class="action-links">
+            <a class="btn primary" href="robodata/" data-zh="看 4 赛道实测与波形沙盒" data-en="Open benchmarks &amp; waveform lab">看 4 赛道实测与波形沙盒</a>
+            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a>
+          </div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-tabs" role="tablist">
+            <button class="stage-tab on" type="button" data-rwb-img="assets/rwb/studio-v220-overview.png"
+                    data-cap-zh="v2.2+ 四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。"
+                    data-cap-en="v2.2+ health dashboard: 23 live rules, multi-modal action conflict alerts, and 8×8 workspace coverage heatmap."
+                    data-zh="23 项体检看板" data-en="23-rule dashboard">23 项体检看板</button>
+            <button class="stage-tab" type="button" data-rwb-img="assets/rwb/studio-v201-pro-3d.png"
+                    data-cap-zh="专业模式：左边按毛病排序，中间双摄同步，底下红线直指第 101 帧毛刺，右边可拖 3D 轨迹和深度伪彩。"
+                    data-cap-en="Pro Mode: worst episodes ranked left, synced dual cameras center, red marker on frame-101 spike, and draggable 3D trajectory right."
+                    data-zh="波形与 3D 轨迹" data-en="Waves &amp; 3D view">波形与 3D 轨迹</button>
+            <button class="stage-tab" type="button" data-rwb-img="assets/rwb/robodata-studio-demo.gif"
+                    data-cap-zh="15 秒本地实录：只读打开、自动体检排序、一键修毛刺叠前后波形对比，最后硬链接零拷贝导出。"
+                    data-cap-en="15-second live capture: read-only open, auto-ranking, spike fix with before/after curve overlay, and zero-copy export."
+                    data-zh="15 秒实操动图" data-en="15s live clip">15 秒实操动图</button>
+          </div>
+          <div class="stage-body">
+            <div class="stage-media">
+              <img id="homeRwbImg" class="zoomable" src="assets/rwb/studio-v220-overview.png" alt="RoboData 体检总览看板实拍" />
             </div>
-            <div class="term-body" id="cmdText"><span class="prompt">$ </span>uv tool install "robodata-workbench[all]"
-<span class="prompt">$ </span>robodata open demo
-<span class="dim">RoboData Studio 已启动：http://127.0.0.1:8765</span>
-<span class="dim">[studio] Zero-copy open: 8 real SO-101 eps in 112ms · 17-rule live scan</span>
-<span class="pass">✓ Auto-clean 83 → 98 · 5x dual-cam review · Ready for LeRobot v3.0 export</span></div>
+            <p class="stage-caption" id="homeRwbCap">v2.2+ 四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="finding-box"
-               data-zh-html="<b>真有用吗？在双臂抓方块（3D ALOHA）上拿官方 ACT 换 3 个种子测了一轮：</b>脏数据硬训最好只有 <b>20.0%</b>；把有毛病的全删掉能到 42.0%，但一口气扔掉了 14 条本来能救的轨迹；RoboData 花 <b>36.8 秒</b>自动修好留下来，最好成绩拉到 <b>48.0%（每次都比直接删高 6 个百分点，全程均值 39.2% vs 30.8%）</b>。详情页里还有 PushT、真机 SO-101 对比和 Colab 复现链接。"
-               data-en-html="<b>Does it actually help?</b> Across 3 seeds of official LeRobot ACT on bimanual ALOHA: dirty data peaks at <b>20.0%</b>, dropping every flawed run hits 42.0% (losing 14 fixable demos), and RoboData auto-rescue reaches <b>48.0% (+6 points ahead of drop-only on every seed; 39.2% vs 30.8% avg)</b> in <b>36.8 s</b>. Full charts, PushT, real SO-101, and Colab notebooks are on the detail page.">
-            <b>真有用吗？在双臂抓方块（3D ALOHA）上拿官方 ACT 换 3 个种子测了一轮：</b>脏数据硬训最好只有 <b>20.0%</b>；把有毛病的全删掉能到 42.0%，但一口气扔掉了 14 条本来能救的轨迹；RoboData 花 <b>36.8 秒</b>自动修好留下来，最好成绩拉到 <b>48.0%（每次都比直接删高 6 个百分点，全程均值 39.2% vs 30.8%）</b>。详情页里还有 PushT、真机 SO-101 对比和 Colab 复现链接。
+  <!-- 02: AGENT SHARED WORKSPACE -->
+  <section class="section tint" id="workspace">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">02 / agent-shared-workspace</div>
+          <h2 class="sec-title" data-zh="同时用几个 Coding Agent，别让同一个坑踩三遍。" data-en="Stop letting multiple coding agents repeat the same bug.">同时用几个 Coding Agent，别让同一个坑踩三遍。</h2>
+        </div>
+        <span class="sec-meta">agent-shared-workspace v0.4.0</span>
+      </div>
+
+      <div class="feature-split flip">
+        <!-- Interactive Before/After Contrast Card -->
+        <div class="stage-card">
+          <div class="stage-tabs" role="tablist">
+            <button class="stage-tab on" type="button" data-asw-view="with"
+                    data-zh="接入 Shared Workspace 后" data-en="With Shared Workspace">接入 Shared Workspace 后</button>
+            <button class="stage-tab" type="button" data-asw-view="without"
+                    data-zh="没有共享记忆的日常" data-en="Without shared memory">没有共享记忆的日常</button>
+            <button class="stage-tab" type="button" data-asw-view="shot"
+                    data-zh="真实终端截图" data-en="Real CLI output">真实终端截图</button>
           </div>
+          <div class="stage-body">
+            <div id="aswViewWith">
+              <pre class="term-pre" style="min-height:245px;border-radius:var(--radius-sm);background:var(--term-bg);color:var(--term-text);margin:0;">$ agent-workspace brief --project 133 --budget 2000
+[lock] .workspace.lock acquired (msvcrt / fcntl)
+[bm25] hit EXP-044: Windows MCP stdio gbk 乱码修复 (score 4.82)
+[safe] skipped private profile docs (privacy boundary)
 
-          <div class="link-strip">
-            <a href="robodata/" data-zh="看完整 3 赛道实测、Colab 链接与 17 项交互演示 →" data-en="See 3-Track Benchmarks, Colab Links &amp; 17-Check Demo →">看完整 3 赛道实测、Colab 链接与 17 项交互演示 →</a>
-            <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI ↗</a>
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener" data-zh="GitHub 源码 ↗" data-en="GitHub Repo ↗">GitHub 源码 ↗</a>
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener">BENCHMARKS_CLOUD.md ↗</a>
+# 接力交接（直接可读可改的 Markdown + Git Diff）
+- 上一棒 Codex 已验证：二进制 stdin.buffer UTF-8 落盘
+- 待确认新坑 INBOX-014 暂存收件箱，等你点头再进正式库</pre>
+              <p class="stage-caption" data-zh="所有 Agent 共用同一套纯文本 Markdown，文件锁防并发撞车，未确认的发现先进收件箱不污染主库。" data-en="Every agent shares the same plain Markdown files behind a cross-process lock; unverified notes wait in inbox until you approve them.">所有 Agent 共用同一套纯文本 Markdown，文件锁防并发撞车，未确认的发现先进收件箱不污染主库。</p>
+            </div>
+
+            <div id="aswViewWithout" hidden>
+              <pre class="term-pre" style="min-height:245px;border-radius:var(--radius-sm);background:var(--term-bg);color:var(--term-text);margin:0;">Day 1 (Codex):      花 40 分钟定位 Windows gbk 乱码 → 修完关窗口
+Day 2 (Claude):     换个工具继续干 → 记不住昨天的坑，重新踩一遍
+Day 3 (Antigravity):并排跑两个任务 → 同时改同一份 AGENTS.md 直接覆盖
+Day 4 (上向量库):   搜出来一堆过时碎片，想删一句还得重建索引</pre>
+              <p class="stage-caption" data-zh="各记各的 = 反复踩坑；无锁共用 = 并发覆盖；黑盒向量库 = 召回错了人改不动。" data-en="Isolated memories repeat bugs; unlocked Markdown gets torn; black-box vector DBs are hard to inspect or fix.">各记各的 = 反复踩坑；无锁共用 = 并发覆盖；黑盒向量库 = 召回错了人改不动。</p>
+            </div>
+
+            <div id="aswViewShot" hidden>
+              <div class="stage-media">
+                <img class="zoomable" src="assets/asw/cli-demo.png" alt="agent-shared-workspace CLI 真实运行截图" />
+              </div>
+              <p class="stage-caption" data-zh="真实本地终端输出：初始化、建项顺号、查坑、交接与 Git 巡检全部只用 Python 标准库。" data-en="Real local CLI output: init, sequential project numbering, pitfall search, handoff, and Git guard using Python stdlib only.">真实本地终端输出：初始化、建项顺号、查坑、交接与 Git 巡检全部只用 Python 标准库。</p>
+            </div>
           </div>
         </div>
 
         <div>
-          <div class="viewer">
-            <div class="viewer-tabs" role="tablist">
-              <button class="v-tab on" type="button"
-                      data-src="assets/rwb/aloha-3d-2x2-eval1042.gif"
-                      data-cap-zh="3D 双臂 ALOHA 同场景 2×2 闭环对比（#1042）：上排脏数据 / 直接删双双失败，下排 RoboData 自动修复与纯净上限顺利完成交接"
-                      data-cap-en="Same-seed 3D ALOHA 2×2 closed-loop rollout (#1042): Raw dirty and Drop-only both fail; RoboData auto-rescue and Clean ceiling complete transfer"
-                      data-zh="01 · 3D 双臂对比" data-en="01 · 3D ALOHA GIF">01 · 3D 双臂对比</button>
-              <button class="v-tab" type="button"
-                      data-src="assets/rwb/aloha-3d-3seed-benchmark.png"
-                      data-cap-zh="3 种子 3D ALOHA 实测曲线（官方 LeRobot ACT，N=150/节点）：20.0% 脏数据 → 42.0% 直接删 → 48.0% RoboData → 56.0% 纯净上限"
-                      data-cap-en="3-seed 3D ALOHA curve (official LeRobot ACT, N=150/ckpt): 20.0% raw → 42.0% drop-only → 48.0% RoboData → 56.0% clean ceiling"
-                      data-zh="02 · 三种子曲线" data-en="02 · 3-Seed Chart">02 · 三种子曲线</button>
-              <button class="v-tab" type="button"
-                      data-src="assets/rwb/studio-v201-pro-3d.png"
-                      data-cap-zh="RoboData v2.0.1 专业模式（实测首屏 113 ms）：双摄同步、uPlot 6 轴波形、@101f 毛刺标线、3D PCA 轨迹与 Turbo 深度伪彩"
-                      data-cap-en="RoboData v2.0.1 Pro Mode (113 ms open): synced dual-cam, 6-DoF uPlot curves, @101f spike marker, 3D PCA trajectory &amp; Turbo colormap"
-                      data-zh="03 · v2.0 专业台" data-en="03 · v2.0 Pro UI">03 · v2.0 专业台</button>
-              <button class="v-tab" type="button"
-                      data-src="assets/rwb/robodata-studio-demo.gif"
-                      data-cap-zh="v2.1.3 15 秒实录：只读打开、17 项体检、一键修毛刺叠前后波形对比，最后零拷贝导出"
-                      data-cap-en="15s v2.1.3 clip: open read-only, 17 checks, spike repair with before/after curve overlay, and zero-copy export"
-                      data-zh="04 · 15秒实录" data-en="04 · 15s Clip">04 · 15秒实录</button>
-            </div>
-            <div class="viewer-stage">
-              <img id="rwbMainImg" class="zoomable" src="assets/rwb/aloha-3d-2x2-eval1042.gif" alt="3D 双臂 ALOHA 同场景 2×2 闭环对比动图" />
-            </div>
-            <div class="viewer-cap" id="rwbCap">3D 双臂 ALOHA 同场景 2×2 闭环对比（#1042）：上排脏数据 / 直接删双双失败，下排 RoboData 自动修复与纯净上限顺利完成交接</div>
+          <div class="pill-row">
+            <span class="pill ok">PyPI v0.4.0</span>
+            <span class="pill info" data-zh="Python 标准库零依赖" data-en="Python stdlib only">Python 标准库零依赖</span>
+            <span class="pill" data-zh="CLI / MCP / Skill / Plugin" data-en="CLI / MCP / Skill / Plugin">CLI / MCP / Skill / Plugin</span>
           </div>
 
-          <div class="table-scroll">
-          <table class="bench-table">
-            <caption data-zh="公开 HuggingFace LeRobot v3.0 端到端实测（含全量 MP4 解码耗时；门禁结论已按 v0.4.0 复核）"
-                     data-en="Pinned HuggingFace LeRobot v3.0 End-to-End Audit (Full MP4 decode timings; verdicts verified under v0.4.0)">
-              公开 HuggingFace LeRobot v3.0 端到端实测（含全量 MP4 解码耗时；门禁结论已按 v0.4.0 复核）
-            </caption>
-            <thead>
-              <tr>
-                <th data-zh="数据集（固定 SHA）" data-en="Dataset (Pinned SHA)">数据集（固定 SHA）</th>
-                <th class="num">Ep / Frames</th>
-                <th class="num" data-zh="全量耗时" data-en="Full Gate">全量耗时</th>
-                <th data-zh="门禁结论 (v0.4.0)" data-en="Verdict (v0.4.0)">门禁结论 (v0.4.0)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>lerobot/pusht</code> (7628202a)</td>
-                <td class="num">206 / 25,650</td>
-                <td class="num">11.28 s</td>
-                <td class="status-ok">206/206 PASS</td>
-              </tr>
-              <tr>
-                <td><code>lerobot/svla_so101_pickplace</code> (f641879e)</td>
-                <td class="num">50 / 11,939</td>
-                <td class="num">12.89 s</td>
-                <td class="status-ok">50/50 PASS</td>
-              </tr>
-              <tr>
-                <td><code>lerobot/aloha_sim_transfer_cube_human</code> (6a43d500)</td>
-                <td class="num">50 / 20,000</td>
-                <td class="num">12.55 s</td>
-                <td class="status-ok">50/50 PASS</td>
-              </tr>
-              <tr>
-                <td data-zh="4 个社区机械臂集（SO101 / ReBot / MechArm）" data-en="4 Community Arm Sets (SO101 / ReBot / MechArm)">4 个社区机械臂集（SO101 / ReBot / MechArm）</td>
-                <td class="num">23 / 14,097</td>
-                <td class="num">11.14 s</td>
-                <td class="status-ok">23/23 PASS</td>
-              </tr>
-              <tr>
-                <td data-zh="2 个社区灵巧手触觉集（Panda + xHand）" data-en="2 Community Tactile Sets (Panda + xHand)">2 个社区灵巧手触觉集（Panda + xHand）</td>
-                <td class="num">60 / 12,880</td>
-                <td class="num">12.84 s</td>
-                <td class="status-hit" data-zh="抓获 3 处单帧毛刺" data-en="3 Spikes Caught">抓获 3 处单帧毛刺</td>
-              </tr>
-              <tr class="total">
-                <td data-zh="合计（9 个公开集 · 7 种机器人构型）" data-en="Total (9 Datasets · 7 Robot Embodiments)">合计（9 个公开集 · 7 种机器人构型）</td>
-                <td class="num">389 / 84,566</td>
-                <td class="num">60.70 s</td>
-                <td class="status-ok">506.5 MB Verified</td>
-              </tr>
-            </tbody>
-          </table>
+          <p style="color:var(--ink-2);"
+             data-zh="不需要架数据库、不需要配 embedding 服务。记忆就是本地仓库里人能直接看懂、直接改的几份 Markdown，所有 Agent 通过同一个零依赖 CLI / MCP 读写，Git 负责留痕与随时回滚。"
+             data-en="No database server, no embedding API. Shared memory is just plain Markdown files you can open and edit yourself, accessed by every agent through one zero-dependency CLI/MCP with Git tracking every change.">
+            不需要架数据库、不需要配 embedding 服务。记忆就是本地仓库里人能直接看懂、直接改的几份 Markdown，所有 Agent 通过同一个零依赖 CLI / MCP 读写，Git 负责留痕与随时回滚。
+          </p>
+
+          <ul class="point-list">
+            <li data-zh-html="<strong>多 Agent 并发写绝不撕文件</strong>：Windows 走 <code>msvcrt</code>、Linux/macOS 走 <code>fcntl</code> 跨进程排他锁，8 进程并发压测编号连续零冲突。"
+                data-en-html="<strong>Concurrent writes stay intact</strong>: Cross-process locking via <code>msvcrt</code> on Windows and <code>fcntl</code> on Unix, stress-tested across 8 parallel processes with zero ID collisions.">
+              <strong>多 Agent 并发写绝不撕文件</strong>：Windows 走 <code>msvcrt</code>、Linux/macOS 走 <code>fcntl</code> 跨进程排他锁，8 进程并发压测编号连续零冲突。
+            </li>
+            <li data-zh-html="<strong>两阶段收件箱防记忆发臭</strong>：Agent 发现的新坑先落 <code>inbox</code> 暂存，你扫一眼点头后再原子提升为正式 <code>EXP-XXX</code>，顺带配 <code>pre-commit</code> 拦住误提交的明文密钥。"
+                data-en-html="<strong>Two-stage inbox prevents memory rot</strong>: Agent findings land in <code>inbox</code> first and only become formal <code>EXP-XXX</code> entries after you approve, backed by a <code>pre-commit</code> secret guard.">
+              <strong>两阶段收件箱防记忆发臭</strong>：Agent 发现的新坑先落 <code>inbox</code> 暂存，你扫一眼点头后再原子提升为正式 <code>EXP-XXX</code>，顺带配 <code>pre-commit</code> 拦住误提交的明文密钥。
+            </li>
+            <li data-zh-html="<strong>人机分治 + 零缓存中英 BM25</strong>：<code>digest</code> 给人看清爽总览，<code>brief</code> 给 Agent 吐脱敏省 Token 冷启动包，<code>exp search / recommend</code> 支持中英同义词秒搜老坑。"
+                data-en-html="<strong>Dual Human/Agent views + in-memory BM25</strong>: <code>digest</code> builds a clean overview for humans, <code>brief</code> builds a privacy-filtered token-budgeted packet for agents, and bilingual BM25 recalls matching pitfalls.">
+              <strong>人机分治 + 零缓存中英 BM25</strong>：<code>digest</code> 给人看清爽总览，<code>brief</code> 给 Agent 吐脱敏省 Token 冷启动包，<code>exp search / recommend</code> 支持中英同义词秒搜老坑。
+            </li>
+          </ul>
+
+          <div class="action-links">
+            <a class="btn primary" href="workspace/" data-zh="进入多 Agent 接力沙盒" data-en="Try the multi-agent sandbox">进入多 Agent 接力沙盒</a>
+            <a href="https://github.com/MAHONGHAO1/agent-shared-workspace" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://pypi.org/project/agent-shared-workspace/" target="_blank" rel="noopener">PyPI</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SEC 02: PRODUCTION PLATFORMS @ QUIC ROBOT -->
-  <section class="block" id="platforms">
+  <!-- 03: PRINCIPLES -->
+  <section class="section">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no">SEC. 02 — PRODUCTION</div>
-        <div class="sec-title-wrap">
-          <h2 class="sec-title" data-zh="企业真机数采与数据管理平台（擎仓机器人）" data-en="Production Robotics Data Platforms (@ Quic Robot)">企业真机数采与数据管理平台（擎仓机器人）</h2>
-          <span class="sec-sub" data-zh="内部生产系统 · 经脱敏展示架构与界面形态" data-en="Internal Production Systems · Desensitized UI &amp; Architecture">内部生产系统 · 经脱敏展示架构与界面形态</span>
-        </div>
-      </div>
-
-      <div class="plat-grid">
-        <!-- QuicStation -->
-        <article class="plat-card">
-          <div class="plat-top">
-            <div class="plat-kicker">
-              <span>QUICSTATION · v0.4.2</span>
-              <span data-zh="真机数采工作站控制端" data-en="Workstation Teleop Recorder">真机数采工作站控制端</span>
-            </div>
-            <h3 data-zh="数据采集端 QuicStation（双格式并行录制）" data-en="QuicStation · Dual-Format Teleop Recorder">数据采集端 QuicStation（双格式并行录制）</h3>
-          </div>
-          <div class="plat-media">
-            <img class="plat-main-img zoomable" id="qsImg" src="assets/quic/collect-quick.png" alt="QuicStation 数采控制界面" />
-            <div class="thumb-bar" data-target="qsImg">
-              <button class="on" type="button" data-src="assets/quic/collect-quick.png" data-zh="快速数采主控" data-en="Quick Collect">快速数采主控</button>
-              <button type="button" data-src="assets/quic/05-collect-setup.png" data-zh="QRDF/LeRobot 批次" data-en="Dual-Root Setup">QRDF/LeRobot 批次</button>
-              <button type="button" data-src="assets/quic/07-uploads.png" data-zh="上传队列与对账" data-en="Upload Queue">上传队列与对账</button>
-            </div>
-          </div>
-          <div class="plat-body">
-            <ul class="prose-list" style="margin:0;">
-              <li data-zh-html="<strong>单步双格式同写</strong>：数采员在单机完成从臂反馈、三路相机确认与启停控制，QRDF 与 LeRobot v3.0 双根目录实时同步落盘。"
-                  data-en-html="<strong>Single-Pass Dual Writing</strong>: Pre-flight checks across follower arms and 3 cameras, writing QRDF and LeRobot v3.0 trees simultaneously.">
-                <strong>单步双格式同写</strong>：数采员在单机完成从臂反馈、三路相机确认与启停控制，QRDF 与 LeRobot v3.0 双根目录实时同步落盘。
-              </li>
-              <li data-zh-html="<strong>深度流分段有界缓冲</strong>：支撑单次 1,510 秒超长时序连续采集，内存峰值从 <code>25.9 GiB</code> 压降至 <code>63 MiB</code>。"
-                  data-en-html="<strong>Bounded Depth Buffering</strong>: Sustains 1,510 s continuous long-horizon recording while cutting peak memory from <code>25.9 GiB</code> to <code>63 MiB</code>.">
-                <strong>深度流分段有界缓冲</strong>：支撑单次 1,510 秒超长时序连续采集，内存峰值从 <code>25.9 GiB</code> 压降至 <code>63 MiB</code>。
-              </li>
-              <li data-zh-html="<strong>上传对账与自动回收</strong>：2,300+ 上传作业分阶段对账与根因分类；开发暂存回收算子，678 项回归测试零新增失败。"
-                  data-en-html="<strong>Staged Upload Reconciliation</strong>: Root-cause classification across 2,300+ upload jobs and automated staging GC (678 regression tests green).">
-                <strong>上传对账与自动回收</strong>：2,300+ 上传作业分阶段对账与根因分类；开发暂存回收算子，678 项回归测试零新增失败。
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- QuicStudio -->
-        <article class="plat-card">
-          <div class="plat-top">
-            <div class="plat-kicker">
-              <span>QUICSTUDIO · CONSOLE</span>
-              <span data-zh="数据全生命周期管理端" data-en="Lifecycle Data Governance">数据全生命周期管理端</span>
-            </div>
-            <h3 data-zh="数据管理端 QuicStudio（任务 · 标注 · 入库）" data-en="QuicStudio · Task, Annotation &amp; Asset Console">数据管理端 QuicStudio（任务 · 标注 · 入库）</h3>
-          </div>
-          <div class="plat-media">
-            <img class="plat-main-img zoomable" id="qstImg" src="assets/quic/01-mining-tasks.png" alt="QuicStudio 数据管理控制台" />
-            <div class="thumb-bar" data-target="qstImg">
-              <button class="on" type="button" data-src="assets/quic/01-mining-tasks.png" data-zh="数采任务进度" data-en="Collection Tasks">数采任务进度</button>
-              <button type="button" data-src="assets/quic/02-annotation.png" data-zh="标注分配流转" data-en="Annotation Flow">标注分配流转</button>
-              <button type="button" data-src="assets/quic/04-data-overview.png" data-zh="数据包资产库" data-en="Dataset Assets">数据包资产库</button>
-            </div>
-          </div>
-          <div class="plat-body">
-            <ul class="prose-list" style="margin:0;">
-              <li data-zh-html="<strong>统一批次与 Episode 口径</strong>：打通采集端落盘、上传准入、标注治理与训练取数，消除上下游台账割裂。"
-                  data-en-html="<strong>Unified Batch &amp; Episode Identity</strong>: Connects workstation recording, upload admission, annotation, and training queries under one schema.">
-                <strong>统一批次与 Episode 口径</strong>：打通采集端落盘、上传准入、标注治理与训练取数，消除上下游台账割裂。
-              </li>
-              <li data-zh-html="<strong>时长核算与标注流转</strong>：实时追踪目标采集时长与有效入库时长，支持批次分配、转派与多级审核闭环。"
-                  data-en-html="<strong>Duration Accounting &amp; Review Routing</strong>: Tracks target vs. accepted recording hours alongside batch assignment and multi-stage QA.">
-                <strong>时长核算与标注流转</strong>：实时追踪目标采集时长与有效入库时长，支持批次分配、转派与多级审核闭环。
-              </li>
-              <li data-zh-html="<strong>训练侧资产视图</strong>：按数据包管理 Episodes 规模、有效率与场景标签，直接服务下游策略训练取数。"
-                  data-en-html="<strong>Training-Ready Asset Catalog</strong>: Organizes episodes, pass rates, and task metadata for downstream policy training.">
-                <strong>训练侧资产视图</strong>：按数据包管理 Episodes 规模、有效率与场景标签，直接服务下游策略训练取数。
-              </li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <div class="disclaim-bar"
-           data-zh-html="<strong>合规声明：</strong>QuicStation 与 QuicStudio 为北京擎仓机器人科技有限公司内部商用系统，源码与提交记录不公开。上图为真前端配合本地仿真后端的脱敏界面截图，不含任何真实客户或现场业务数据。"
-           data-en-html="<strong>Disclosure:</strong> QuicStation and QuicStudio are proprietary internal systems at Quic Robot; source code is not public. Screenshots above run against a local mock backend with desensitized synthetic metadata.">
-        <strong>合规声明：</strong>QuicStation 与 QuicStudio 为北京擎仓机器人科技有限公司内部商用系统，源码与提交记录不公开。上图为真前端配合本地仿真后端的脱敏界面截图，不含任何真实客户或现场业务数据。
-      </div>
-    </div>
-  </section>
-
-  <!-- SEC 03: EXPERIENCE -->
-  <section class="block" id="experience">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no">SEC. 03 — EXPERIENCE</div>
-        <div class="sec-title-wrap">
-          <h2 class="sec-title" data-zh="工程与实习经历" data-en="Industry Experience">工程与实习经历</h2>
-          <span class="sec-sub" data-zh="四段具身智能与多模态数据工程一线经历" data-en="Four Embodied AI &amp; Multimodal Data Engineering Roles">四段具身智能与多模态数据工程一线经历</span>
-        </div>
-      </div>
-
-      <div class="exp-table">
-        <div class="exp-row">
-          <div>
-            <div class="exp-when">2026.10 – PRESENT <span class="now-badge" data-zh="在职" data-en="CURRENT">在职</span></div>
-            <div class="exp-co" data-zh="擎仓机器人 · Quic Robot" data-en="Quic Robot">擎仓机器人 · Quic Robot</div>
-            <div class="exp-role" data-zh="具身数据算法工程师（算法研究员方向）" data-en="Embodied Data Algorithm Engineer">具身数据算法工程师（算法研究员方向）</div>
-          </div>
-          <div>
-            <div class="exp-focus" data-zh="RK 边缘实时数采 · 四段对账状态机 · 长时序内存治理 · 自动化值守" data-en="Edge 30Hz Teleop · 4-Stage Upload Reconciliation · Bounded RAM · Proactive Alerting">RK 边缘实时数采 · 四段对账状态机 · 长时序内存治理 · 自动化值守</div>
-            <ul class="prose-list" style="margin:0;">
-              <li data-zh="实时链路优化：剥离 RK 边缘端上传 IO 为独立子进程并优化图像编解码链路，硬件零升级实现三路相机 30Hz 长录制零丢帧，CPU 占用下降 31%。"
-                  data-en="Real-time edge optimization: isolated upload I/O into a dedicated subprocess and streamlined codec pipelines on RK edge hardware—achieving zero-drop 30Hz 3-camera recording and -31% CPU load.">实时链路优化：剥离 RK 边缘端上传 IO 为独立子进程并优化图像编解码链路，硬件零升级实现三路相机 30Hz 长录制零丢帧，CPU 占用下降 31%。</li>
-              <li data-zh="长时序内存治理与对账闭环：设计分段有界缓冲与异步原子落盘，峰值内存由 25.92 GiB 降至 63.28 MiB（支撑 1,510 秒双格式并行采集）；构建四段对账状态机与过期数据回收算子，完成 2,300+ 作业对账并识别归档 53 条异常样本。"
-                  data-en="Bounded memory &amp; upload reconciliation: cut depth-stream peak RAM from 25.92 GiB to 63.28 MiB across 1,510 s dual-format runs; built a 4-stage reconciliation state machine and GC operator auditing 2,300+ jobs and isolating 53 defective batches.">长时序内存治理与对账闭环：设计分段有界缓冲与异步原子落盘，峰值内存由 25.92 GiB 降至 63.28 MiB（支撑 1,510 秒双格式并行采集）；构建四段对账状态机与过期数据回收算子，完成 2,300+ 作业对账并识别归档 53 条异常样本。</li>
-              <li data-zh="生产值守建设：定位客户 WMS 联调批量报错根因，搭建自动化巡检与钉钉分级告警，提前捕获 23.6 小时机器人心跳停滞故障。"
-                  data-en="Production observability: diagnosed client WMS integration root causes and deployed automated health checks + tiered DingTalk alerting, proactively catching a 23.6-hour robot heartbeat stall.">生产值守建设：定位客户 WMS 联调批量报错根因，搭建自动化巡检与钉钉分级告警，提前捕获 23.6 小时机器人心跳停滞故障。</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-row">
-          <div>
-            <div class="exp-when">2026.06 – 2026.10</div>
-            <div class="exp-co" data-zh="光轮智能 · Lightwheel" data-en="Lightwheel AI">光轮智能 · Lightwheel</div>
-            <div class="exp-role" data-zh="数据交付工程师（实习）" data-en="Data Delivery Engineer Intern">数据交付工程师（实习）</div>
-          </div>
-          <div>
-            <div class="exp-focus" data-zh="LeRobot v3.0 转换校验 · 多模态对齐 · 客户交付容器化" data-en="LeRobot v3.0 Conversion · MANO Multimodal Alignment · Client Delivery">LeRobot v3.0 转换校验 · 多模态对齐 · 客户交付容器化</div>
-            <ul class="prose-list" style="margin:0;">
-              <li data-zh="独立开发 LeRobot v3.0 转换与校验工具，精确对齐机械臂位姿、相机内外参及 MANO 手部参数等多模态字段，交付标准数据集。"
-                  data-en="Built standalone LeRobot v3.0 conversion and validation tooling aligning arm poses, camera intrinsics/extrinsics, and MANO hand parameters.">独立开发 LeRobot v3.0 转换与校验工具，精确对齐机械臂位姿、相机内外参及 MANO 手部参数等多模态字段，交付标准数据集。</li>
-              <li data-zh="面向 Sample、Plum、Papaya 等海外及头部客户场景迭代 Python 自动化导出与验包脚本，参与 Docker 交付镜像构建与出厂门禁核验。"
-                  data-en="Iterated automated Python packaging and QA scripts across multiple enterprise delivery pipelines (Sample, Plum, Papaya) and Dockerized release checks.">面向 Sample、Plum、Papaya 等海外及头部客户场景迭代 Python 自动化导出与验包脚本，参与 Docker 交付镜像构建与出厂门禁核验。</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-row">
-          <div>
-            <div class="exp-when">2026.01 – 2026.06</div>
-            <div class="exp-co" data-zh="中国电信人工智能研究院 · TeleAI" data-en="China Telecom AI Research Institute (TeleAI)">中国电信人工智能研究院 · TeleAI</div>
-            <div class="exp-role" data-zh="具身智能数据工程（实习）" data-en="Embodied AI Data Engineering Intern">具身智能数据工程（实习）</div>
-          </div>
-          <div>
-            <div class="exp-focus" data-zh="PB 级 VLA 预训练流水线 · 全量质检体系 · 真机推理评测" data-en="PB-Scale VLA Pre-training Pipeline · Automated QA · Real-Robot Eval">PB 级 VLA 预训练流水线 · 全量质检体系 · 真机推理评测</div>
-            <ul class="prose-list" style="margin:0;">
-              <li data-zh="基于 Python 搭建自动化多模态数据处理与清洗流水线，累计处理 PB 级超 4 亿帧样本，数据交付合格率稳定在 98% 以上。"
-                  data-en="Built automated Python multimodal data cleaning and QA pipelines processing over 400M frames at PB scale with ≥98% delivery qualification rate.">基于 Python 搭建自动化多模态数据处理与清洗流水线，累计处理 PB 级超 4 亿帧样本，数据交付合格率稳定在 98% 以上。</li>
-              <li data-zh-html="参与 VLA 模型真机推理部署与 RL 策略验证，构建标准化评测数据集，支撑团队开源项目（<a href='https://github.com/TeleHuman/PRTS' target='_blank' rel='noopener'>TeleHuman/PRTS ↗</a>）与论文发布（<a href='https://arxiv.org/abs/2604.27472' target='_blank' rel='noopener'>arXiv:2604.27472 ↗</a>）。"
-                  data-en-html="Supported real-robot VLA inference rollouts and RL policy evaluations, curating standardized benchmark datasets for open-source releases (<a href='https://github.com/TeleHuman/PRTS' target='_blank' rel='noopener'>TeleHuman/PRTS ↗</a>) and <a href='https://arxiv.org/abs/2604.27472' target='_blank' rel='noopener'>arXiv:2604.27472 ↗</a>.">参与 VLA 模型真机推理部署与 RL 策略验证，构建标准化评测数据集，支撑团队开源项目（<a href="https://github.com/TeleHuman/PRTS" target="_blank" rel="noopener">TeleHuman/PRTS ↗</a>）与论文发布（<a href="https://arxiv.org/abs/2604.27472" target="_blank" rel="noopener">arXiv:2604.27472 ↗</a>）。</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-row">
-          <div>
-            <div class="exp-when">2025.07 – 2026.01</div>
-            <div class="exp-co" data-zh="商汤科技 · SenseTime" data-en="SenseTime">商汤科技 · SenseTime</div>
-            <div class="exp-role" data-zh="智能车舱数据工程（实习）" data-en="Smart Cabin Data Engineering Intern">智能车舱数据工程（实习）</div>
-          </div>
-          <div>
-            <div class="exp-focus" data-zh="多传感器时序对齐 · 采集自动化 · 长尾样本治理" data-en="Multi-Sensor Time Sync · Collection Automation · Long-Tail Curation">多传感器时序对齐 · 采集自动化 · 长尾样本治理</div>
-            <ul class="prose-list" style="margin:0;">
-              <li data-zh="针对车载 DMS/OMS 误检场景设计多模态采集协议，交付 2 TB 标注数据与 500 GB 稀缺长尾样本，推动量产误检率下降 10%。"
-                  data-en="Designed multimodal collection protocols targeting cabin DMS/OMS false positives, delivering 2 TB labeled data + 500 GB long-tail edge cases (-10% production false-positive rate).">针对车载 DMS/OMS 误检场景设计多模态采集协议，交付 2 TB 标注数据与 500 GB 稀缺长尾样本，推动量产误检率下降 10%。</li>
-              <li data-zh="开发设备启停、断点续传、自动归档与多路相机/麦克风时序对齐脚本，人工操作耗时缩减 40%，复用至 3 款量产新车型。"
-                  data-en="Automated rig control, resumable uploads, archiving, and multi-camera/mic synchronization, cutting manual operator time by 40% across 3 vehicle programs.">开发设备启停、断点续传、自动归档与多路相机/麦克风时序对齐脚本，人工操作耗时缩减 40%，复用至 3 款量产新车型。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEC 04: TOOLING, STACK & HONORS -->
-  <section class="block" id="tooling">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no">SEC. 04 — TOOLING &amp; CV</div>
-        <div class="sec-title-wrap">
-          <h2 class="sec-title" data-zh="工程效率插件、技术栈与专利荣誉" data-en="Developer Tooling, Technical Stack &amp; Honors">工程效率插件、技术栈与专利荣誉</h2>
-          <span class="sec-sub">Open-Source Utility · Skills · Patents &amp; Awards</span>
-        </div>
-      </div>
-
-      <div class="sec4-grid">
+      <div class="sec-header">
         <div>
-          <div class="tool-card">
-            <div style="font-family:var(--mono);font-size:11.5px;color:var(--cobalt);font-weight:600;">PYPI · CLAUDE PLUGIN · MCP · SKILL (v0.2.1)</div>
-            <h3>agent-shared-workspace</h3>
-            <p style="font-size:14px;color:var(--ink-2);margin-bottom:12px;"
-               data-zh="给多个 Coding Agent（Codex / Claude Code / Antigravity / Cursor）共用的一套纯文本共享记忆插件：用可读可 diff 的本地 Markdown 替代黑盒向量库。"
-               data-en="Plain-text shared memory plugin and CLI for multi-agent coding workflows (Codex, Claude Code, Antigravity, Cursor)—replacing opaque vector stores with git-diffable Markdown.">
-              给多个 Coding Agent（Codex / Claude Code / Antigravity / Cursor）共用的一套纯文本共享记忆插件：用可读可 diff 的本地 Markdown 替代黑盒向量库。
-            </p>
-            <ul class="prose-list" style="margin:0 0 14px;">
-              <li data-zh-html="<strong>零外部依赖并发安全</strong>：仅用 Python 标准库实现 CLI 与 MCP stdio Server，内置 <code>msvcrt</code> / <code>fcntl</code> 跨进程排他文件锁与脏工作树守卫。"
-                  data-en-html="<strong>Zero-Dependency Concurrency Safety</strong>: Pure Python stdlib CLI + MCP stdio server with cross-process <code>msvcrt</code> / <code>fcntl</code> file locking.">
-                <strong>零外部依赖并发安全</strong>：仅用 Python 标准库实现 CLI 与 MCP stdio Server，内置 <code>msvcrt</code> / <code>fcntl</code> 跨进程排他文件锁与脏工作树守卫。
-              </li>
-              <li data-zh-html="<strong>四端开箱安装</strong>：支持 <code>pip install agent-shared-workspace</code>、<code>npx skills add</code>、Claude Code 插件市场与 DeepSeek Harness。"
-                  data-en-html="<strong>4-Way Distribution</strong>: Install via <code>pip install agent-shared-workspace</code>, <code>npx skills add</code>, Claude Code Plugin, or MCP.">
-                <strong>四端开箱安装</strong>：支持 <code>pip install agent-shared-workspace</code>、<code>npx skills add</code>、Claude Code 插件市场与 DeepSeek Harness。
-              </li>
-            </ul>
-            <div class="link-strip" style="padding-top:10px;">
-              <a href="https://pypi.org/project/agent-shared-workspace/" target="_blank" rel="noopener">PyPI (v0.2.1) ↗</a>
-              <a href="https://github.com/MAHONGHAO1/agent-shared-workspace" target="_blank" rel="noopener" data-zh="GitHub 仓库 ↗" data-en="GitHub Repo ↗">GitHub 仓库 ↗</a>
-            </div>
-          </div>
-
-          <div class="sub-archive"
-               data-zh-html="<strong>早期归档实验 · Fund Lens（仓库 v0.6.2）</strong>：在切入具身数据门禁前用于验证「多源回退留痕、区间不足显式标不可用」的本地数据溯源练手项目（合成持仓与离线快照）— <a href='demo/'>v0.3.0 静态快照演示 ↗</a> · <a href='https://github.com/MAHONGHAO1/AI-Fund-Management-Platform' target='_blank' rel='noopener'>v0.6.2 仓库源码 ↗</a>"
-               data-en-html="<strong>Archived Early Experiment · Fund Lens (Repo v0.6.2)</strong>: Local data-provenance exercise built prior to RoboData to test explicit fallback tracing and missing-window guards (synthetic holdings, offline snapshot) — <a href='demo/'>v0.3.0 Static Snapshot ↗</a> · <a href='https://github.com/MAHONGHAO1/AI-Fund-Management-Platform' target='_blank' rel='noopener'>v0.6.2 Repo Source ↗</a>">
-            <strong>早期归档实验 · Fund Lens（仓库 v0.6.2）</strong>：在切入具身数据门禁前用于验证「多源回退留痕、区间不足显式标不可用」的本地数据溯源练手项目（合成持仓与离线快照）— <a href="demo/">v0.3.0 静态快照演示 ↗</a> · <a href="https://github.com/MAHONGHAO1/AI-Fund-Management-Platform" target="_blank" rel="noopener">v0.6.2 仓库源码 ↗</a>
-          </div>
+          <div class="sec-index" data-zh="03 / 为什么只做这类工具" data-en="03 / Design principles">03 / 为什么只做这类工具</div>
+          <h2 class="sec-title" data-zh="三条写进代码里的老实规矩" data-en="Three rules baked into every tool here">三条写进代码里的老实规矩</h2>
         </div>
+      </div>
 
-        <div class="spec-box">
-          <h4 data-zh="技术栈、专利与竞赛档案 · TECHNICAL SPECIFICATION" data-en="TECHNICAL STACK, PATENT &amp; AWARDS">技术栈、专利与竞赛档案 · TECHNICAL SPECIFICATION</h4>
-          <table class="spec-table">
-            <tr>
-              <th data-zh="具身数据工程" data-en="Robotics Data">具身数据工程</th>
-              <td data-zh="多模态遥操数采、清洗、确定性门禁、标注治理；LeRobot v2.0–v3.0 / HDF5 / QRDF / MCAP；PyArrow、PyAV、多相机 PTS 对齐与传感器毛刺检测"
-                  data-en="Multimodal teleop collection, deterministic QA gates, curation; LeRobot v2.0–v3.0, HDF5, QRDF, MCAP; PyArrow, PyAV, multi-cam PTS &amp; sensor glitch detection">多模态遥操数采、清洗、确定性门禁、标注治理；LeRobot v2.0–v3.0 / HDF5 / QRDF / MCAP；PyArrow、PyAV、多相机 PTS 对齐与传感器毛刺检测</td>
-            </tr>
-            <tr>
-              <th data-zh="系统与全栈" data-en="Systems &amp; Dev">系统与全栈</th>
-              <td>Python, C/C++, ROS 1/2, Linux, SQL, FastAPI, React 19, TypeScript, <code>uv</code>, Docker, GitHub Actions (OIDC / SARIF)</td>
-            </tr>
-            <tr>
-              <th data-zh="发明/实用专利" data-en="Patent">发明/实用专利</th>
-              <td data-zh="国家实用新型专利《一种机器人快速升降定位装置》· 第一发明人"
-                  data-en="Utility Model Patent: Rapid Robot Lifting &amp; Positioning Mechanism · First Inventor">国家实用新型专利《一种机器人快速升降定位装置》· 第一发明人</td>
-            </tr>
-            <tr>
-              <th data-zh="国家级奖项" data-en="National Awards">国家级奖项</th>
-              <td data-zh="中国国际「互联网+」大学生创新创业大赛 国家级铜奖 · 全国无人系统应用大赛 国家级三等奖"
-                  data-en="China International 'Internet+' Innovation Competition (National Bronze) · National Unmanned Systems Challenge (National 3rd Prize)">中国国际「互联网+」大学生创新创业大赛 国家级铜奖 · 全国无人系统应用大赛 国家级三等奖</td>
-            </tr>
-            <tr>
-              <th data-zh="省部/校级荣誉" data-en="Regional &amp; Univ">省部/校级荣誉</th>
-              <td data-zh="「西门子杯」中国智能制造挑战赛逻辑算法赛道 省部级三等奖 · 「知行杯」省部级三等奖 · 多次校优秀奖学金与优秀学生干部"
-                  data-en="'Siemens Cup' Smart Manufacturing Logic Algorithm Track (Provincial 3rd Prize) · 'Zhixing Cup' (Provincial 3rd Prize) · Multiple Academic Scholarships">「西门子杯」中国智能制造挑战赛逻辑算法赛道 省部级三等奖 · 「知行杯」省部级三等奖 · 多次校优秀奖学金与优秀学生干部</td>
-            </tr>
-            <tr>
-              <th data-zh="职业资格" data-en="Certifications">职业资格</th>
-              <td data-zh="人工智能训练师 · 上海市信息技术水平人工智能一级 · 全国计算机等级三级（C 语言）· CET-4"
-                  data-en="Certified AI Trainer · Shanghai IT Level-1 (AI) · NCRE Level-3 (C Language) · CET-4">人工智能训练师 · 上海市信息技术水平人工智能一级 · 全国计算机等级三级（C 语言）· CET-4</td>
-            </tr>
-          </table>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-num">01</div>
+            <h3 data-zh="绝不偷偷改你的原文件" data-en="Never mutate your source files">绝不偷偷改你的原文件</h3>
+            <p data-zh="不管是一盘几十 GB 的真机遥操录包，还是写了一周的工作笔记，工具默认只读，所有修改走独立的几 KB 配方文件或 Git Diff，随时能撤回。" data-en="Whether it is 50 GB of robot teleop logs or a week of engineering notes, every tool opens read-only and keeps changes in tiny reversible recipe files or Git commits.">不管是一盘几十 GB 的真机遥操录包，还是写了一周的工作笔记，工具默认只读，所有修改走独立的几 KB 配方文件或 Git Diff，随时能撤回。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-num">02</div>
+            <h3 data-zh="敢把边界和反面数据摆桌面" data-en="Show the trade-offs up front">敢把边界和反面数据摆桌面</h3>
+            <p data-zh="每个仓库都会单开一节写「什么时候别用我」。连零注噪真机 SO-101 裁剪后整段含静止窗口的小幅回退，也原样标上 p 值摊开给同行自己判断。" data-en="Every repo has an explicit 'When not to use this' section—and even unfavorable side-by-side numbers like untrimmed idle borders on real SO-101 are published with exact p-values.">每个仓库都会单开一节写「什么时候别用我」。连零注噪真机 SO-101 裁剪后整段含静止窗口的小幅回退，也原样标上 p 值摊开给同行自己判断。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-num">03</div>
+            <h3 data-zh="装完断网能跑，导出随时带走" data-en="Offline-ready, zero cloud lock-in">装完断网能跑，导出随时带走</h3>
+            <p data-zh="不强迫注册账号、不强迫上传数据、不绑定任何私有格式。输出全是标准 LeRobot / HDF5 / Markdown / Git，哪天不用了也能无缝接别的工具。" data-en="No accounts, no forced uploads, no proprietary formats. Outputs stay open standards—LeRobot, HDF5, Markdown, and Git—so you can walk away anytime.">不强迫注册账号、不强迫上传数据、不绑定任何私有格式。输出全是标准 LeRobot / HDF5 / Markdown / Git，哪天不用了也能无缝接别的工具。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: ARCHIVE -->
+  <section class="section tint" id="archive">
+    <div class="wrap">
+      <div class="archive-band">
+        <div>
+          <div class="sec-index" data-zh="早期归档实验 / v0.6.2" data-en="Archived early experiment / v0.6.2">早期归档实验 / v0.6.2</div>
+          <h3 data-zh="Fund Lens（基金净值数据溯源实验）" data-en="Fund Lens (Local Data Provenance Exercise)">Fund Lens（基金净值数据溯源实验）</h3>
+          <p data-zh="写 RoboData 之前做的数据口径练手项目：逐只标清每个数字从哪来、算不出来老实显示「不可用」而不是填 0.00% 糊弄过去。纯本地离线虚构持仓样例，不连真实账户。"
+             data-en="An early local experiment built before RoboData to test explicit data-source tracing and honest 'Unavailable' states instead of fake 0.00% defaults. Runs on offline synthetic holdings only.">
+            写 RoboData 之前做的数据口径练手项目：逐只标清每个数字从哪来、算不出来老实显示「不可用」而不是填 0.00% 糊弄过去。纯本地离线虚构持仓样例，不连真实账户。
+          </p>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="demo/" data-zh="打开静态演示" data-en="Open static demo">打开静态演示</a>
+          <a class="btn ghost" href="https://github.com/MAHONGHAO1/AI-Fund-Management-Platform" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>MAHONGHAO · <a href="mailto:Mahonghao11@outlook.com">Mahonghao11@outlook.com</a> · Shanghai, China</div>
-    <div>
-      <a href="https://github.com/MAHONGHAO1" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
-      <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI (robodata-workbench)</a> &nbsp;·&nbsp;
-      <a href="robodata/" data-zh="RoboData 深度页" data-en="RoboData Deep Dive">RoboData 深度页</a> &nbsp;·&nbsp;
-      <a href="resume-mahonghao.pdf?v=20261206" download="麻洪豪-具身智能数据工程-简历.pdf" data-zh="简历 PDF" data-en="Resume PDF">简历 PDF</a>
+    <div>MAHONGHAO · <a href="mailto:Mahonghao11@outlook.com">Mahonghao11@outlook.com</a></div>
+    <div class="foot-links">
+      <a href="robodata/">RoboData</a>
+      <a href="workspace/">Shared Workspace</a>
+      <a href="demo/">Fund Lens Demo</a>
+      <a href="https://github.com/MAHONGHAO1" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a>
     </div>
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Image preview">
-  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Preview" />
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图片放大预览">
+  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="放大预览" />
 </div>
 
 <script>
   (function () {
-    let currentLang = localStorage.getItem("mhh_lang") === "en" ? "en" : "zh";
+    let lang = localStorage.getItem("mhh_lang") === "en" ? "en" : "zh";
     const langBtn = document.getElementById("langToggle");
 
-    function applyLang(lang) {
-      currentLang = lang;
-      localStorage.setItem("mhh_lang", lang);
-      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
-      langBtn.textContent = lang === "en" ? "中文" : "EN";
-
-      document.querySelectorAll("[data-zh]").forEach((el) => {
-        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
+    // Hero live switcher
+    const heroTabs = document.querySelectorAll("[data-hero-tab]");
+    const paneRwb = document.getElementById("heroPaneRobodata");
+    const paneAsw = document.getElementById("heroPaneWorkspace");
+    heroTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-hero-tab");
+        heroTabs.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        paneRwb.hidden = key !== "robodata";
+        paneAsw.hidden = key !== "workspace";
       });
-      document.querySelectorAll("[data-zh-html]").forEach((el) => {
-        el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-zh-html");
-      });
+    });
 
-      const activeTab = document.querySelector(".v-tab.on");
-      const capEl = document.getElementById("rwbCap");
-      if (activeTab && capEl) {
-        capEl.textContent = activeTab.getAttribute(lang === "en" ? "data-cap-en" : "data-cap-zh") || "";
+    // RoboData preview tabs
+    const rwbImg = document.getElementById("homeRwbImg");
+    const rwbCap = document.getElementById("homeRwbCap");
+    const rwbTabs = document.querySelectorAll("[data-rwb-img]");
+    function syncRwbCap() {
+      const active = document.querySelector("[data-rwb-img].on");
+      if (active && rwbCap) {
+        rwbCap.textContent = active.getAttribute(lang === "en" ? "data-cap-en" : "data-cap-zh") || "";
       }
     }
-
-    langBtn.addEventListener("click", () => {
-      applyLang(currentLang === "zh" ? "en" : "zh");
-    });
-
-    // RoboData viewer tabs
-    const rwbImg = document.getElementById("rwbMainImg");
-    const rwbCap = document.getElementById("rwbCap");
-    document.querySelectorAll(".v-tab").forEach((btn) => {
+    rwbTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".v-tab").forEach((b) => b.classList.remove("on"));
-        btn.classList.add("on");
-        rwbImg.src = btn.getAttribute("data-src");
-        rwbCap.textContent = btn.getAttribute(currentLang === "en" ? "data-cap-en" : "data-cap-zh") || "";
+        rwbTabs.forEach((b) => b.classList.toggle("on", b === btn));
+        rwbImg.src = btn.getAttribute("data-rwb-img");
+        syncRwbCap();
       });
     });
 
-    // Quic platform thumbnail switchers
-    document.querySelectorAll(".thumb-bar").forEach((bar) => {
-      const targetId = bar.getAttribute("data-target");
-      const targetImg = document.getElementById(targetId);
-      bar.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          bar.querySelectorAll("button").forEach((b) => b.classList.remove("on"));
-          btn.classList.add("on");
-          if (targetImg) targetImg.src = btn.getAttribute("data-src");
+    // Shared Workspace contrast tabs
+    const aswTabs = document.querySelectorAll("[data-asw-view]");
+    const aswViews = {
+      with: document.getElementById("aswViewWith"),
+      without: document.getElementById("aswViewWithout"),
+      shot: document.getElementById("aswViewShot"),
+    };
+    aswTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-asw-view");
+        aswTabs.forEach((b) => b.classList.toggle("on", b === btn));
+        Object.keys(aswViews).forEach((k) => {
+          aswViews[k].hidden = k !== key;
         });
       });
     });
 
-    // Copy quickstart command
-    const copyBtn = document.getElementById("copyCmdBtn");
-    copyBtn.addEventListener("click", () => {
-      const raw = 'uv tool install "robodata-workbench[all]"\nrobodata open demo';
-      navigator.clipboard.writeText(raw).then(() => {
-        copyBtn.textContent = currentLang === "en" ? "Copied ✓" : "已复制 ✓";
-        setTimeout(() => {
-          copyBtn.textContent = currentLang === "en" ? "Copy" : "复制命令";
-        }, 1600);
-      }).catch(() => {});
+    // Copy buttons
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const text = btn.getAttribute("data-copy") || "";
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = lang === "en" ? "Copied" : "已复制";
+          setTimeout(() => {
+            btn.textContent = lang === "en" ? "Copy" : "复制";
+          }, 1500);
+        }).catch(() => {});
+      });
     });
 
-    // Lightbox zoom
+    // Lightbox
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightboxImg");
     document.querySelectorAll(".zoomable").forEach((img) => {
@@ -1446,21 +424,25 @@
       if (e.key === "Escape") lb.classList.remove("open");
     });
 
-    // Active section highlight in masthead
-    const sections = ["robodata", "platforms", "experience", "tooling"]
-      .map((id) => [id, document.getElementById(id)])
-      .filter(([, el]) => Boolean(el));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        document.querySelectorAll(".nav-bar a").forEach((a) => a.classList.remove("active"));
-        const link = document.querySelector('.nav-bar a[href="#' + entry.target.id + '"]');
-        if (link) link.classList.add("active");
+    function applyLang(next) {
+      lang = next;
+      localStorage.setItem("mhh_lang", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      document.title = lang === "en"
+        ? "MAHONGHAO — Local Open-Source Tools"
+        : "MAHONGHAO — 本地开源工具 · 具身数据与多 Agent 协作";
+      langBtn.textContent = lang === "en" ? "中文" : "EN";
+      document.querySelectorAll("[data-zh]").forEach((el) => {
+        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
       });
-    }, { rootMargin: "-25% 0px -60% 0px" });
-    sections.forEach(([, el]) => io.observe(el));
+      document.querySelectorAll("[data-zh-html]").forEach((el) => {
+        el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-zh-html");
+      });
+      syncRwbCap();
+    }
 
-    applyLang(currentLang);
+    langBtn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
   })();
 </script>
 

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agent-shared-workspace v0.4.0 — 多 Coding Agent 共享纯文本记忆</title>
+  <meta name="description" content="agent-shared-workspace v0.4.0 互动展示页：纯文本 Markdown + 跨进程文件锁 + 两阶段收件箱 + 零缓存中英 BM25，网页端直接点按体验多 Agent 接力。" />
+  <meta property="og:title" content="agent-shared-workspace v0.4.0 — 多 Agent 共享纯文本记忆" />
+  <meta property="og:description" content="零外部依赖 Python 标准库，彻底告别多 Agent 重复踩坑与黑盒向量库。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mahonghao1.github.io/workspace/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../assets/studio.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="brand" href="../">
+      <span>MAHONGHAO</span>
+      <span class="brand-sub">/ Shared Workspace v0.4.0</span>
+    </a>
+    <nav class="nav-bar" aria-label="Shared Workspace 导航">
+      <a href="#sandbox" data-zh="点着玩" data-en="Sandbox">点着玩</a>
+      <a class="hide-sm" href="#why" data-zh="为什么不用向量库" data-en="Why plain text">为什么不用向量库</a>
+      <a class="hide-sm" href="#install" data-zh="一行接入" data-en="Install">一行接入</a>
+      <a class="hide-sm" href="../robodata/">RoboData</a>
+      <a href="https://github.com/MAHONGHAO1/agent-shared-workspace" target="_blank" rel="noopener">GitHub</a>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="切换中英文">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="tag-line" data-zh="agent-shared-workspace v0.4.0 / Python 标准库零依赖 / MIT 开源" data-en="agent-shared-workspace v0.4.0 / Python stdlib only / MIT open source">agent-shared-workspace v0.4.0 / Python 标准库零依赖 / MIT 开源</div>
+      <h1 class="hero-title" style="max-width:23ch;" data-zh="同时用几个 Coding Agent，别让同一个坑踩三遍。" data-en="Stop letting multiple coding agents repeat the exact same bug.">同时用几个 Coding Agent，别让同一个坑踩三遍。</h1>
+      <p class="hero-lead" style="max-width:68ch;"
+         data-zh="同一台电脑上混用 Codex、Claude Code、Antigravity、Cursor 或 DeepSeek Harness 时，它们各记各的，昨天刚查完的根因今天全忘；上向量数据库又像抽黑盒，错了改不动。这套工具选了最朴素透明的路：记忆就是本地仓库里人能直接看懂、直接改的几份 Markdown，所有 Agent 通过同一个带跨进程文件锁的零依赖 CLI / MCP 读写，Git 负责留痕与随时回滚。"
+         data-en="When you juggle Codex, Claude Code, Antigravity, Cursor, or DeepSeek Harness on the same projects, yesterday's root cause disappears today—and vector-DB memory turns into a black box you cannot edit. This tool takes the transparent route: plain Markdown files you read and edit yourself, one stdlib-only CLI/MCP behind a cross-process file lock, and Git for diffs and rollback.">
+        同一台电脑上混用 Codex、Claude Code、Antigravity、Cursor 或 DeepSeek Harness 时，它们各记各的，昨天刚查完的根因今天全忘；上向量数据库又像抽黑盒，错了改不动。这套工具选了最朴素透明的路：记忆就是本地仓库里人能直接看懂、直接改的几份 Markdown，所有 Agent 通过同一个带跨进程文件锁的零依赖 CLI / MCP 读写，Git 负责留痕与随时回滚。
+      </p>
+
+      <div class="cmd-strip" style="max-width:740px;">
+        <code><span class="cmd-prompt">$ </span>uv tool install agent-shared-workspace &amp;&amp; agent-workspace init --lang zh</code>
+        <button class="copy-btn" type="button" data-copy="uv tool install agent-shared-workspace && agent-workspace init --lang zh" data-zh="复制命令" data-en="Copy">复制命令</button>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <strong class="accent" data-zh="0 外部依赖" data-en="0 ext deps">0 外部依赖</strong>
+          <span data-zh="纯 Python 3.9+ 标准库，不装数据库、不配 embedding 服务" data-en="Pure Python 3.9+ stdlib—no DB server or embedding API">纯 Python 3.9+ 标准库，不装数据库、不配 embedding 服务</span>
+        </div>
+        <div class="stat-tile">
+          <strong data-zh="8 进程并发" data-en="8-proc lock">8 进程并发</strong>
+          <span data-zh="Windows msvcrt / Linux fcntl 排他锁实测零撞号" data-en="Windows msvcrt / Unix fcntl stress-tested with zero collisions">Windows msvcrt / Linux fcntl 排他锁实测零撞号</span>
+        </div>
+        <div class="stat-tile">
+          <strong data-zh="4 端一行连" data-en="4 channels">4 端一行连</strong>
+          <span data-zh="CLI、uvx MCP Server、npx skills、Claude Code / DSH 插件" data-en="CLI, uvx MCP server, npx skills, Claude Code &amp; DSH plugin">CLI、uvx MCP Server、npx skills、Claude Code / DSH 插件</span>
+        </div>
+        <div class="stat-tile">
+          <strong>47 + 4</strong>
+          <span data-zh="Python 端到端单测 + Node 插件校验，Win/Linux CI 双绿" data-en="Python E2E tests + Node checks passing on Win &amp; Ubuntu CI">Python 端到端单测 + Node 插件校验，Win/Linux CI 双绿</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01: INTERACTIVE MULTI-AGENT HANDOFF SANDBOX -->
+  <section class="section tint" id="sandbox">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">01 / 点着玩（多 Agent 接力与防污染沙盒）</div>
+          <h2 class="sec-title" data-zh="点一遍真实协作流程：看文件锁、两阶段收件箱和 BM25 怎么配合" data-en="Click through a multi-agent workflow: file locks, two-stage inbox &amp; BM25">点一遍真实协作流程：看文件锁、两阶段收件箱和 BM25 怎么配合</h2>
+          <p class="sec-desc"
+             data-zh="下面是在浏览器里对真实 CLI / MCP 机制的交互模拟（真实运行见上方一行命令本地试跑）。依次点击左侧 5 个典型场景，观察右侧终端输出、本地 Markdown 真相源和 Git Diff 如何实时联动。"
+             data-en="An interactive browser simulation of the real local CLI/MCP mechanics (run the one-liner above to try it for real). Click each of the 5 scenarios on the left and inspect the live terminal output, Markdown SSOT, and Git diff on the right.">
+            下面是在浏览器里对真实 CLI / MCP 机制的交互模拟（真实运行见上方一行命令本地试跑）。依次点击左侧 5 个典型场景，观察右侧终端输出、本地 Markdown 真相源和 Git Diff 如何实时联动。
+          </p>
+        </div>
+      </div>
+
+      <div class="sandbox">
+        <div class="sandbox-grid">
+          <div>
+            <button class="step-btn on" type="button" data-step="inbox">
+              <span>
+                <span class="step-kicker">01 · Codex</span>
+                <span class="step-name" data-zh="发现新坑先落收件箱，不直接污染主库" data-en="Stage a new pitfall in inbox without polluting main memory">发现新坑先落收件箱，不直接污染主库</span>
+                <span class="step-hint" data-zh="inbox add → 生成 INBOX-014 (pending)，正式踩坑库保持干净" data-en="inbox add → writes INBOX-014 (pending); formal log stays clean">inbox add → 生成 INBOX-014 (pending)，正式踩坑库保持干净</span>
+              </span>
+              <span class="badge warn">pending</span>
+            </button>
+
+            <button class="step-btn" type="button" data-step="lock">
+              <span>
+                <span class="step-kicker">02 · Codex + Claude Code</span>
+                <span class="step-name" data-zh="两个 Agent 同毫秒建项目：抢锁排队零撞号" data-en="Two agents create projects simultaneously: file lock serializes">两个 Agent 同毫秒建项目：抢锁排队零撞号</span>
+                <span class="step-hint" data-zh=".workspace.lock (msvcrt/fcntl) 顺序分配 Project134 与 Project135" data-en=".workspace.lock serializes into Project134 and Project135 cleanly">.workspace.lock (msvcrt/fcntl) 顺序分配 Project134 与 Project135</span>
+              </span>
+              <span class="badge info">locked</span>
+            </button>
+
+            <button class="step-btn" type="button" data-step="promote">
+              <span>
+                <span class="step-kicker">03 · Human Review</span>
+                <span class="step-name" data-zh="你扫一眼点头确认：原子提升为正式 EXP-044" data-en="You review and approve: atomically promote to EXP-044">你扫一眼点头确认：原子提升为正式 EXP-044</span>
+                <span class="step-hint" data-zh="inbox promote → 标题保人话、标签全小写收口正文，生成清晰 Git Diff" data-en="inbox promote → clean human title, lowercase tags in body, crisp Git diff">inbox promote → 标题保人话、标签全小写收口正文，生成清晰 Git Diff</span>
+              </span>
+              <span class="badge ok">EXP-044</span>
+            </button>
+
+            <button class="step-btn" type="button" data-step="recall">
+              <span>
+                <span class="step-kicker">04 · Antigravity</span>
+                <span class="step-name" data-zh="换 Agent 接力：省 Token 冷启动 + 中英 BM25 秒搜老坑" data-en="Next agent takes over: trimmed brief + bilingual BM25 recall">换 Agent 接力：省 Token 冷启动 + 中英 BM25 秒搜老坑</span>
+                <span class="step-hint" data-zh="搜「乱码」命中 EXP-044，同时严格屏蔽个人隐私档案" data-en="Query hits EXP-044 via synonyms while skipping private profile docs">搜「乱码」命中 EXP-044，同时严格屏蔽个人隐私档案</span>
+              </span>
+              <span class="badge ok">BM25 hit</span>
+            </button>
+
+            <button class="step-btn" type="button" data-step="guard">
+              <span>
+                <span class="step-kicker">05 · pre-commit Hook</span>
+                <span class="step-name" data-zh="红线拦截演练：误把 API Key 放进暂存区立刻拦下" data-en="Red-line pre-commit guard: blocks an accidental API key leak">红线拦截演练：误把 API Key 放进暂存区立刻拦下</span>
+                <span class="step-hint" data-zh="check-staged 无锁只读检查，拦截明文密钥与 EXP 结构损坏" data-en="Lock-free check-staged blocks secrets and corrupted EXP tables">check-staged 无锁只读检查，拦截明文密钥与 EXP 结构损坏</span>
+              </span>
+              <span class="badge bad">exit 1</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="term-panel">
+              <div class="term-tabs" role="tablist">
+                <button class="term-tab on" type="button" data-pane="cli" data-zh="终端流 (CLI / MCP)" data-en="CLI / MCP output">终端流 (CLI / MCP)</button>
+                <button class="term-tab" type="button" data-pane="md" data-zh="本地 Markdown (SSOT)" data-en="Local Markdown (SSOT)">本地 Markdown (SSOT)</button>
+                <button class="term-tab" type="button" data-pane="diff" data-zh="Git Diff 与锁状态" data-en="Git diff &amp; lock">Git Diff 与锁状态</button>
+              </div>
+              <pre class="term-pre" id="simOutput"></pre>
+            </div>
+            <div class="verdict-box ok" id="simSummary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: WHY NOT AGENTS.MD OR VECTOR DB -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">02 / 不可替代性</div>
+          <h2 class="sec-title" data-zh="为什么手写 AGENTS.md 和向量数据库都差一口气？" data-en="Why plain AGENTS.md and vector RAG both fall short">为什么手写 AGENTS.md 和向量数据库都差一口气？</h2>
+          <p class="sec-desc" data-zh="不是说向量检索不好，而是几十到几百条高频实战经验，最怕的是黑盒、并发撞车和静默脏数据——这三件事恰恰用纯文本 + 文件锁 + Git 治得最稳。" data-en="For dozens to hundreds of sharp engineering lessons across local agents, the real killers are black-box recall, concurrent edits, and silent memory rot. Plain Markdown + file lock + Git fixes all three cleanly.">不是说向量检索不好，而是几十到几百条高频实战经验，最怕的是黑盒、并发撞车和静默脏数据——这三件事恰恰用纯文本 + 文件锁 + Git 治得最稳。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-zh="对比维度" data-en="Dimension">对比维度</th>
+              <th data-zh="手写一份 AGENTS.md" data-en="Plain AGENTS.md">手写一份 AGENTS.md</th>
+              <th data-zh="向量数据库 / 云端 RAG" data-en="Vector DB / Cloud RAG">向量数据库 / 云端 RAG</th>
+              <th>agent-shared-workspace (MIT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-zh="人能不能直接读改" data-en="Human readable &amp; editable">人能不能直接读改</strong></td>
+              <td data-zh="能，但越写越长难维护" data-en="Yes, until it bloats">能，但越写越长难维护</td>
+              <td data-zh="召回碎片黑盒，改一句要重建索引" data-en="Opaque chunks; edits need re-indexing">召回碎片黑盒，改一句要重建索引</td>
+              <td class="val-ok" data-zh="纯文本 Markdown + Git Diff 随时回滚" data-en="Plain Markdown + Git diff &amp; revert">纯文本 Markdown + Git Diff 随时回滚</td>
+            </tr>
+            <tr>
+              <td><strong data-zh="多 Agent 并发写" data-en="Concurrent agents">多 Agent 并发写</strong></td>
+              <td data-zh="没锁，易撞编号、文件撕裂" data-en="No lock; ID collisions &amp; torn writes">没锁，易撞编号、文件撕裂</td>
+              <td data-zh="依赖独立后台服务" data-en="Needs external server">依赖独立后台服务</td>
+              <td class="val-ok" data-zh=".workspace.lock 跨进程排他锁（Win/Unix）" data-en=".workspace.lock cross-process lock (Win/Unix)">.workspace.lock 跨进程排他锁（Win/Unix）</td>
+            </tr>
+            <tr>
+              <td><strong data-zh="防垃圾经验污染" data-en="Anti-pollution guard">防垃圾经验污染</strong></td>
+              <td data-zh="纯靠自觉" data-en="Honor system">纯靠自觉</td>
+              <td data-zh="静默入库，越用越脏" data-en="Silent auto-ingest, rots over time">静默入库，越用越脏</td>
+              <td class="val-ok" data-zh="两阶段 inbox → 人确认后 promote 成正式 EXP" data-en="Two-stage inbox → human approves → promote">两阶段 inbox → 人确认后 promote 成正式 EXP</td>
+            </tr>
+            <tr>
+              <td><strong data-zh="冷启动 Token 成本" data-en="Cold-start tokens">冷启动 Token 成本</strong></td>
+              <td data-zh="整份塞进系统提示词白烧钱" data-en="Dumps entire doc every turn">整份塞进系统提示词白烧钱</td>
+              <td data-zh="额外配 embedding 模型/API" data-en="Requires embedding stack">额外配 embedding 模型/API</td>
+              <td class="val-ok" data-zh="brief 预算裁剪 + 零缓存内存 BM25 中英检索" data-en="Budget-trimmed brief + in-memory bilingual BM25">brief 预算裁剪 + 零缓存内存 BM25 中英检索</td>
+            </tr>
+            <tr>
+              <td><strong data-zh="失败是否透明" data-en="Failure mode">失败是否透明</strong></td>
+              <td data-zh="靠上下文截断静默丢信息" data-en="Quietly truncated by context">靠上下文截断静默丢信息</td>
+              <td data-zh="静默召回不相关段落" data-en="Silently retrieves irrelevant chunks">静默召回不相关段落</td>
+              <td class="val-ok" data-zh="查不到就是查不到，明明白白" data-en="Explicit miss—completely inspectable">查不到就是查不到，明明白白</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <div class="card-num">01 / 零依赖跨进程锁</div>
+            <h3 data-zh="8 个 Agent 同时写，编号照样严丝合缝" data-en="8 parallel processes, zero ID collisions">8 个 Agent 同时写，编号照样严丝合缝</h3>
+            <p data-zh="所有写命令统一抢占 .workspace.lock（Windows 用 msvcrt.locking，Linux/macOS 用 fcntl.flock），同进程嵌套可重入不死锁；配合临时文件 fsync + os.replace 原子落盘，绝不写坏半截 Markdown。" data-en="Every mutating command acquires .workspace.lock (msvcrt on Windows, fcntl on Unix, reentrant in-process) and writes atomically via fsync + os.replace so Markdown files never tear.">所有写命令统一抢占 .workspace.lock（Windows 用 msvcrt.locking，Linux/macOS 用 fcntl.flock），同进程嵌套可重入不死锁；配合临时文件 fsync + os.replace 原子落盘，绝不写坏半截 Markdown。</p>
+          </div>
+          <div class="card-foot">
+            <a href="https://github.com/MAHONGHAO1/agent-shared-workspace/blob/main/src/workspace_tool.py" target="_blank" rel="noopener">src/workspace_tool.py</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-num">02 / 两阶段防污染</div>
+            <h3 data-zh="先过收件箱再进正式库，定期归档瘦身" data-en="Two-stage inbox keeps core memory crisp">先过收件箱再进正式库，定期归档瘦身</h3>
+            <p data-zh="Agent 跑完任务把疑似教训先放进记忆收件箱（INBOX-XXX）。你点头后才 promote 进正式 EXP-XXX（支持多条合并、并入老条目或下沉到单个项目），不值钱的直接 dismiss，定期 archive 迁出已处理记录保持轻量。" data-en="Agents stage findings in INBOX-XXX first. Only confirmed lessons get promoted atomically into EXP-XXX (with merge, sink, dismiss, and archive), stopping long-term memory from turning into noise.">Agent 跑完任务把疑似教训先放进记忆收件箱（INBOX-XXX）。你点头后才 promote 进正式 EXP-XXX（支持多条合并、并入老条目或下沉到单个项目），不值钱的直接 dismiss，定期 archive 迁出已处理记录保持轻量。</p>
+          </div>
+          <div class="card-foot">
+            <a href="https://github.com/MAHONGHAO1/agent-shared-workspace/blob/main/tests/test_cli.py" target="_blank" rel="noopener">tests/test_cli.py</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-num">03 / 同源双视 + 中英 BM25</div>
+            <h3 data-zh="人看清爽总览，Agent 拿脱敏省 Token 冷启动包" data-en="Clean overview for humans, trimmed packet for agents">人看清爽总览，Agent 拿脱敏省 Token 冷启动包</h3>
+            <p data-zh="同一份本地文件，digest 给人生成按领域分组的清爽总览，不拖满屏 #tag 尾巴；brief 给 Agent 吐出按预算裁剪的冷启动上下文，且硬代码屏蔽个人隐私档案；内存 BM25 + 中英双向同义词让搜「黑屏」直接召回 webgl。" data-en="One source, two views: digest creates a clean topic-grouped human overview, while brief builds a token-budgeted agent packet that strictly excludes private profile docs—powered by pure-stdlib bilingual BM25.">同一份本地文件，digest 给人生成按领域分组的清爽总览，不拖满屏 #tag 尾巴；brief 给 Agent 吐出按预算裁剪的冷启动上下文，且硬代码屏蔽个人隐私档案；内存 BM25 + 中英双向同义词让搜「黑屏」直接召回 webgl。</p>
+          </div>
+          <div class="card-foot">
+            <a href="https://github.com/MAHONGHAO1/agent-shared-workspace/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md (v0.4.0)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-num">04 / 双帧 UTF-8 MCP + 红线守卫</div>
+            <h3 data-zh="Windows 不乱码，四端一行接入，防密钥误提交" data-en="UTF-8 binary MCP on Windows + pre-commit secret guard">Windows 不乱码，四端一行接入，防密钥误提交</h3>
+            <p data-zh="MCP Server 走二进制 UTF-8 流自动兼容 Content-Length 与 NDJSON 双帧格式，根治 Windows 管道 gbk 中文乱码；setup --hooks 一键预览并带 .bak 备份写配置；pre-commit 守卫只拦结构损坏、标签违规与明文密钥。" data-en="Binary UTF-8 MCP stdio handles both Content-Length and NDJSON framing without Windows gbk corruption; setup --hooks previews and writes configs safely with .bak backups; pre-commit blocks only real red lines.">MCP Server 走二进制 UTF-8 流自动兼容 Content-Length 与 NDJSON 双帧格式，根治 Windows 管道 gbk 中文乱码；setup --hooks 一键预览并带 .bak 备份写配置；pre-commit 守卫只拦结构损坏、标签违规与明文密钥。</p>
+          </div>
+          <div class="card-foot">
+            <a href="https://github.com/MAHONGHAO1/agent-shared-workspace/blob/main/src/agent_shared_workspace/mcp_server.py" target="_blank" rel="noopener">mcp_server.py</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03: REAL CLI + 4 INSTALL CHANNELS -->
+  <section class="section tint" id="install">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">03 / 真实运行与四端接入</div>
+          <h2 class="sec-title" data-zh="装上 30 秒就能跑通，4 种接入方式任选" data-en="Running in 30 seconds across 4 install channels">装上 30 秒就能跑通，4 种接入方式任选</h2>
+        </div>
+      </div>
+
+      <div class="feature-split">
+        <figure class="figure-box" style="margin:0;">
+          <img class="zoomable" src="../assets/asw/cli-demo.png" alt="agent-shared-workspace 真实终端运行输出" />
+          <figcaption class="figure-cap" data-zh="真实本地终端输出：init 初始化、project new 自动顺号、exp 检索、handoff 交接与 guard 巡检（点击可放大）。" data-en="Real terminal capture: init, sequential project new, exp search, handoff, and guard check (click to zoom).">真实本地终端输出：init 初始化、project new 自动顺号、exp 检索、handoff 交接与 guard 巡检（点击可放大）。</figcaption>
+        </figure>
+
+        <div>
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn on" type="button" data-inst="cli">CLI (uv / pip)</button>
+            <button class="tab-btn" type="button" data-inst="mcp">MCP (uvx)</button>
+            <button class="tab-btn" type="button" data-inst="skill">Agent Skill</button>
+            <button class="tab-btn" type="button" data-inst="plugin">Claude / DSH</button>
+          </div>
+
+          <div class="term-panel">
+            <pre class="term-pre" id="installCode" style="min-height:215px;"></pre>
+          </div>
+          <div class="cta-row" style="margin-top:14px;">
+            <button class="btn primary" id="copyInstallBtn" type="button" data-zh="复制当前配置/命令" data-en="Copy snippet">复制当前配置/命令</button>
+            <a class="btn" href="https://github.com/MAHONGHAO1/agent-shared-workspace" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn ghost" href="https://pypi.org/project/agent-shared-workspace/" target="_blank" rel="noopener">PyPI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: WHEN NOT TO USE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">04 / 坦诚说边界</div>
+          <h2 class="sec-title" data-zh="什么时候不该用它？" data-en="When not to use it">什么时候不该用它？</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-num">01</div>
+            <h3 data-zh="你只用一个 Agent" data-en="You only run one agent">你只用一个 Agent</h3>
+            <p data-zh="如果手写一份静态 AGENTS.md 已经很顺手、没有多端交接或并发写冲突，完全没必要多套一层 CLI 和文件锁。" data-en="If a single static AGENTS.md already works smoothly with no multi-agent handoffs or concurrent writes, skip the extra layer.">如果手写一份静态 AGENTS.md 已经很顺手、没有多端交接或并发写冲突，完全没必要多套一层 CLI 和文件锁。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-num">02</div>
+            <h3 data-zh="需要跨机器实时权限库" data-en="Need multi-machine live sync">需要跨机器实时权限库</h3>
+            <p data-zh="它面向单机本地多 Agent 协作，跨机器靠 Git push/pull 同步；如果要多人在线实时权限与云端审计，直接上数据库服务端。" data-en="Built for local single-machine workflows (cross-machine via Git push/pull). For live multi-user permissions and audit logs, use a real server.">它面向单机本地多 Agent 协作，跨机器靠 Git push/pull 同步；如果要多人在线实时权限与云端审计，直接上数据库服务端。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-num">03</div>
+            <h3 data-zh="要万篇文档的模糊语义联想" data-en="Need semantic search over 10k docs">要万篇文档的模糊语义联想</h3>
+            <p data-zh="它用内存 BM25 + 中英同义词 + 标签 + 编号检索，最擅长管好几十到几百条高密度实战坑点，不适合充当超大规模知识库搜索引擎。" data-en="Uses in-memory BM25 + bilingual synonyms + tags + IDs—ideal for dozens to hundreds of sharp engineering lessons, not massive enterprise corpora.">它用内存 BM25 + 中英同义词 + 标签 + 编号检索，最擅长管好几十到几百条高密度实战坑点，不适合充当超大规模知识库搜索引擎。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div>agent-shared-workspace v0.4.0 · MIT License</div>
+    <div class="foot-links">
+      <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
+      <a href="../robodata/">RoboData</a>
+      <a href="https://github.com/MAHONGHAO1/agent-shared-workspace" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://pypi.org/project/agent-shared-workspace/" target="_blank" rel="noopener">PyPI</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图片放大预览">
+  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="放大预览" />
+</div>
+
+<script>
+  (function () {
+    let lang = localStorage.getItem("mhh_lang") === "en" ? "en" : "zh";
+    let activeStep = "inbox";
+    let activePane = "cli";
+    let activeInst = "cli";
+    const langBtn = document.getElementById("langToggle");
+
+    const SCENARIOS = {
+      inbox: {
+        cls: "warn",
+        zh: {
+          summary: "状态：INBOX-014 已暂存（pending）· 核心踩坑库 0 污染，等你人工审核后再提升。",
+          cli: `$ agent-workspace inbox add \\\n  --title "Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流" \\\n  --tag "windows,mcp" --source "codex"\n\n[lock] .workspace.lock acquired (msvcrt, 0.4 ms)\n[ok]   staged INBOX-014 -> 00_全局工作台/记忆收件箱.md\n[lock] .workspace.lock released`,
+          md: `# 记忆收件箱 (00_全局工作台/记忆收件箱.md)\n\n| 编号 | 状态 | 标题 | 标签 | 来源 |\n| --- | --- | --- | --- | --- |\n| INBOX-014 | pending | Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流 | windows, mcp | codex |\n\n> 正式库 全局复利与踩坑日志.md 尚未被修改（防止 Agent 误写脏记忆）`,
+          diff: `# Lock status: IDLE (held 0.4 ms, 0 contention)\n--- a/00_全局工作台/记忆收件箱.md\n+++ b/00_全局工作台/记忆收件箱.md\n@@ -12,0 +13 @@\n+| INBOX-014 | pending | Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流 | windows, mcp | codex |`
+        },
+        en: {
+          summary: "Status: INBOX-014 staged (pending) · Core EXPERIENCES.md stays untouched until you approve.",
+          cli: `$ agent-workspace inbox add \\\n  --title "Use binary UTF-8 stdio streams for Windows MCP servers" \\\n  --tag "windows,mcp" --source "codex"\n\n[lock] .workspace.lock acquired (msvcrt, 0.4 ms)\n[ok]   staged INBOX-014 -> INBOX.md\n[lock] .workspace.lock released`,
+          md: `# Memory Inbox (INBOX.md)\n\n| ID | Status | Title | Tags | Source |\n| --- | --- | --- | --- | --- |\n| INBOX-014 | pending | Use binary UTF-8 stdio streams for Windows MCP servers | windows, mcp | codex |\n\n> EXPERIENCES.md is still untouched — no unverified notes leak into formal memory.`,
+          diff: `# Lock status: IDLE (held 0.4 ms, 0 contention)\n--- a/INBOX.md\n+++ b/INBOX.md\n@@ -12,0 +13 @@\n+| INBOX-014 | pending | Use binary UTF-8 stdio streams for Windows MCP servers | windows, mcp | codex |`
+        }
+      },
+      lock: {
+        cls: "info",
+        zh: {
+          summary: "状态：2 个 Agent 并发写自动排队串行 · 顺序分配 Project134 & Project135，零撞号、零撕裂。",
+          cli: `# t=0.0ms  [PID 4120 Codex]       agent-workspace project new "相机标定工具" --owner codex\n# t=0.1ms  [PID 8892 Claude Code] agent-workspace project new "语音字幕对齐" --owner claude-code\n\n[PID 4120] acquired .workspace.lock -> created Project134_相机标定工具 (11.2 ms)\n[PID 8892] waiting on .workspace.lock ... acquired at t=11.4 ms\n[PID 8892] scanned max ID=134 -> created Project135_语音字幕对齐 (9.8 ms)`,
+          md: `# 全局工作台.md (自动原子同步)\n\n| 编号 | 目录 | 负责人 | 当前状态 |\n| --- | --- | --- | --- |\n| 134 | Project134_相机标定工具 | codex | 进行中 |\n| 135 | Project135_语音字幕对齐 | claude-code | 进行中 |\n\n# 同步更新：工作空间项目索引.md (最大编号已更新为 Project135)`,
+          diff: `# Lock telemetry: 2 concurrent writers -> 0 collisions, 0 torn lines\n--- a/00_全局工作台/全局工作台.md\n+++ b/00_全局工作台/全局工作台.md\n@@ -34,0 +35,2 @@\n+| 134 | Project134_相机标定工具 | 进行中 | 00_项目说明/项目说明.md |\n+| 135 | Project135_语音字幕对齐 | 进行中 | 00_项目说明/项目说明.md |`
+        },
+        en: {
+          summary: "Status: 2 concurrent writers serialized cleanly · Assigned Project134 & Project135 with 0 collisions.",
+          cli: `# t=0.0ms  [PID 4120 Codex]       agent-workspace project new "CameraCalib" --owner codex\n# t=0.1ms  [PID 8892 Claude Code] agent-workspace project new "SubtitleSync" --owner claude-code\n\n[PID 4120] acquired .workspace.lock -> created Project_134_CameraCalib (11.2 ms)\n[PID 8892] waiting on .workspace.lock ... acquired at t=11.4 ms\n[PID 8892] scanned max ID=134 -> created Project_135_SubtitleSync (9.8 ms)`,
+          md: `# WORKSPACE.md (atomically synced)\n\n| ID | Directory | Owner | Status |\n| --- | --- | --- | --- |\n| 134 | Project_134_CameraCalib | codex | active |\n| 135 | Project_135_SubtitleSync | claude-code | active |`,
+          diff: `# Lock telemetry: 2 concurrent writers -> 0 collisions, 0 torn lines\n--- a/WORKSPACE.md\n+++ b/WORKSPACE.md\n@@ -34,0 +35,2 @@\n+| 134 | Project_134_CameraCalib | active | README.md |\n+| 135 | Project_135_SubtitleSync | active | README.md |`
+        }
+      },
+      promote: {
+        cls: "ok",
+        zh: {
+          summary: "状态：INBOX-014 已原子提升为 EXP-044 · 标题纯人话不拖 #tag 尾巴，全小写标签收口正文。",
+          cli: `$ agent-workspace inbox promote INBOX-014\n\n[lock] .workspace.lock acquired (reentrant-safe)\n[ok]   promoted INBOX-014 -> EXP-044 (tags normalized: #windows #mcp)\n[ok]   updated 全局复利与踩坑日志.md & 记忆收件箱.md via atomic os.replace`,
+          md: `### EXP-044 Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流\n- 标签：#windows #mcp\n- 现象：Windows 默认管道走 gbk 编码，中文工具返回被截断或乱码\n- 根因：直接读写文本模式 sys.stdin / sys.stdout\n- 方案：改用 sys.stdin.buffer / sys.stdout.buffer 显式 UTF-8 编解码\n- 验收：Windows 端实测中文工具响应零乱码`,
+          diff: `--- a/00_全局工作台/全局复利与踩坑日志.md\n+++ b/00_全局工作台/全局复利与踩坑日志.md\n@@ -45,0 +46 @@\n+| EXP-044 | Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流 | #windows #mcp |\n@@ -210,0 +212,6 @@\n+### EXP-044 Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流\n+- 标签：#windows #mcp\n+- 方案：改用 sys.stdin.buffer / sys.stdout.buffer 显式 UTF-8 编解码`
+        },
+        en: {
+          summary: "Status: INBOX-014 atomically promoted to EXP-044 · Clean human title, normalized lowercase tags in body.",
+          cli: `$ agent-workspace inbox promote INBOX-014\n\n[lock] .workspace.lock acquired (reentrant-safe)\n[ok]   promoted INBOX-014 -> EXP-044 (tags normalized: #windows #mcp)\n[ok]   updated EXPERIENCES.md & INBOX.md via atomic os.replace`,
+          md: `### EXP-044 Use binary UTF-8 stdio streams for Windows MCP servers\n- Tags: #windows #mcp\n- Symptom: Windows pipes default to gbk/cp1252 and corrupt Unicode payloads\n- Fix: Switch MCP stdio loop to sys.stdin.buffer / sys.stdout.buffer with explicit UTF-8\n- Verified: Zero garbled responses on Windows & Linux CI`,
+          diff: `--- a/EXPERIENCES.md\n+++ b/EXPERIENCES.md\n@@ -45,0 +46 @@\n+| EXP-044 | Use binary UTF-8 stdio streams for Windows MCP servers | #windows #mcp |\n@@ -210,0 +212,4 @@\n+### EXP-044 Use binary UTF-8 stdio streams for Windows MCP servers\n+- Tags: #windows #mcp\n+- Fix: Switch MCP stdio loop to binary UTF-8 streams`
+        }
+      },
+      recall: {
+        cls: "ok",
+        zh: {
+          summary: "状态：BM25 同义词直接命中 EXP-044（避免重复踩坑），且个人隐私文件 100% 隔离不进 Agent 上下文。",
+          cli: `$ agent-workspace exp search "乱码" --json\n$ agent-workspace brief --project 134 --budget 1800\n\n[bm25] expanded synonyms: 乱码 -> {utf8, gbk, encoding, 编码}\n[hit]  #1 EXP-044 (score=4.82) Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流\n[safe] privacy filter: skipped 用户个人背景档案.md (hard-blocked)\n[ok]   cold-start brief ready: 1,420 chars (within 1,800 budget)`,
+          md: `# Agent Cold-Start Brief (budget: 1,420 / 1,800 chars)\n\n## 当前项目：Project134_相机标定工具\n- 最新交接（codex）：已完成畸变参数读取，待接 MCP 工具\n\n## 高相关历史坑点（BM25 自动推荐）\n- EXP-044：Windows 下 MCP stdio 中文乱码需改用二进制 UTF-8 流\n\n## 隐私隔离：未包含个人隐私档案`,
+          diff: `# Read-only operation — 0 files modified, 0 lock wait\n# Token saved vs dumping full workspace docs: ~84% smaller cold-start context`
+        },
+        en: {
+          summary: "Status: Bilingual BM25 recalled EXP-044 immediately while keeping private profile docs strictly excluded.",
+          cli: `$ agent-workspace exp search "garbled" --json\n$ agent-workspace brief --project 134 --budget 1800\n\n[bm25] expanded synonyms: garbled -> {utf8, gbk, encoding, 乱码}\n[hit]  #1 EXP-044 (score=4.82) Use binary UTF-8 stdio streams for Windows MCP servers\n[safe] privacy filter: skipped private profile doc (hard-blocked)\n[ok]   cold-start brief ready: 1,380 chars (within 1,800 budget)`,
+          md: `# Agent Cold-Start Brief (budget: 1,380 / 1,800 chars)\n\n## Target Project: Project_134_CameraCalib\n- Latest handoff (codex): Distortion loader done; next wire MCP tool\n\n## Recommended Historical Pitfalls (BM25)\n- EXP-044: Use binary UTF-8 stdio streams for Windows MCP servers\n\n## Privacy boundary: private profile docs excluded`,
+          diff: `# Read-only operation — 0 files modified, 0 lock wait\n# Token saved vs pasting full workspace docs: ~84% smaller cold-start context`
+        }
+      },
+      guard: {
+        cls: "bad",
+        zh: {
+          summary: "状态：pre-commit 红线守卫已拦下提交（退出码 1）· 防止明文 API Key 误进 Git，无锁执行绝不死锁。",
+          cli: `$ git commit -m "docs: 记录调试笔记"\n[pre-commit] running agent-workspace check-staged (lock-free read-only)...\n\n[BLOCK] 检测到疑似明文密钥：Project134_相机标定工具/04_复盘沉淀/当前状态与交接.md:19\n        匹配规则：sk-***REDACTED***\n[EXIT 1] 提交已中止。请脱敏后重试（历史遗留警告不会阻断提交）。`,
+          md: `# 拦截详情（仅检查本次 git diff --cached 新增行）\n- [PASS] EXP 索引与正文一一对应\n- [PASS] 新增标签全部符合 ascii-lower 规范\n- [FAIL] 第 19 行检测到明文密钥格式 -> 已阻断入库`,
+          diff: `# Pre-commit check-staged (lock-free, never deadlocks on .workspace.lock)\n+ 调试临时 token: sk-live-xxxxxxxxxxxx   <-- BLOCKED BY RED-LINE GUARD`
+        },
+        en: {
+          summary: "Status: pre-commit red-line guard blocked commit (exit 1) · Caught secret leak with zero lock contention.",
+          cli: `$ git commit -m "docs: save debug notes"\n[pre-commit] running agent-workspace check-staged (lock-free read-only)...\n\n[BLOCK] Potential plaintext secret in Project_134_CameraCalib/docs/handoff.md:19\n        pattern matched: sk-***REDACTED***\n[EXIT 1] Commit aborted. Redact the secret and retry (historical warnings never block).`,
+          md: `# Staged Check Summary (inspects newly added lines only)\n- [PASS] EXP index & body integrity verified\n- [PASS] Newly added tags match ascii-lower policy\n- [FAIL] Line 19 contains plaintext secret pattern -> blocked`,
+          diff: `# Pre-commit check-staged (lock-free, never deadlocks on .workspace.lock)\n+ debug token: sk-live-xxxxxxxxxxxx   <-- BLOCKED BY RED-LINE GUARD`
+        }
+      }
+    };
+
+    const INSTALLS = {
+      cli: `# 仅依赖 Python 3.9+ 标准库，零第三方包\nuv tool install agent-shared-workspace\n# 或 pip install agent-shared-workspace\n\nexport AGENT_WORKSPACE_ROOT=~/agent-workspace\nagent-workspace init --lang zh\nagent-workspace doctor --strict`,
+      mcp: `// 无需 clone，直接通过 uvx 拉起零依赖 MCP Server\n{\n  "mcpServers": {\n    "agent-shared-workspace": {\n      "command": "uvx",\n      "args": ["agent-shared-workspace"],\n      "env": {\n        "AGENT_WORKSPACE_ROOT": "/path/to/your-workspace"\n      }\n    }\n  }\n}`,
+      skill: `# 给 Codex / Claude Code / Antigravity / Cursor 一行装入 Skill\nnpx skills add MAHONGHAO1/agent-shared-workspace\n\n# 也可运行本地向导预览各端配置（--write 带 .bak 备份幂等写入）\nagent-workspace setup --client all --hooks`,
+      plugin: `# Claude Code 插件市场（同时装入 Skill + MCP）\n/plugin marketplace add MAHONGHAO1/agent-shared-workspace\n/plugin install agent-shared-workspace\n\n# DeepSeek Harness (DSH) 插件包\n# 仓库内已附带 integrations/deepseek-harness/ (dsh-agent-shared-workspace)`
+    };
+
+    function renderSim() {
+      const sc = SCENARIOS[activeStep];
+      const pack = sc[lang];
+      document.getElementById("simOutput").textContent = pack[activePane];
+      const sum = document.getElementById("simSummary");
+      sum.textContent = pack.summary;
+      sum.className = "verdict-box " + sc.cls;
+    }
+
+    function renderInst() {
+      document.getElementById("installCode").textContent = INSTALLS[activeInst];
+    }
+
+    document.querySelectorAll("[data-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeStep = btn.getAttribute("data-step");
+        document.querySelectorAll("[data-step]").forEach((b) => b.classList.toggle("on", b === btn));
+        renderSim();
+      });
+    });
+
+    document.querySelectorAll("[data-pane]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePane = btn.getAttribute("data-pane");
+        document.querySelectorAll("[data-pane]").forEach((b) => b.classList.toggle("on", b === btn));
+        renderSim();
+      });
+    });
+
+    document.querySelectorAll("[data-inst]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeInst = btn.getAttribute("data-inst");
+        document.querySelectorAll("[data-inst]").forEach((b) => b.classList.toggle("on", b === btn));
+        renderInst();
+      });
+    });
+
+    document.getElementById("copyInstallBtn").addEventListener("click", function () {
+      const btn = this;
+      navigator.clipboard.writeText(INSTALLS[activeInst]).then(() => {
+        btn.textContent = lang === "en" ? "Copied" : "已复制";
+        setTimeout(() => {
+          btn.textContent = lang === "en" ? "Copy snippet" : "复制当前配置/命令";
+        }, 1500);
+      }).catch(() => {});
+    });
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard.writeText(btn.getAttribute("data-copy") || "").then(() => {
+          btn.textContent = lang === "en" ? "Copied" : "已复制";
+          setTimeout(() => {
+            btn.textContent = lang === "en" ? "Copy" : "复制命令";
+          }, 1500);
+        }).catch(() => {});
+      });
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightboxImg");
+    document.querySelectorAll(".zoomable").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lb.classList.remove("open");
+    });
+
+    function applyLang(next) {
+      lang = next;
+      localStorage.setItem("mhh_lang", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      document.title = lang === "en"
+        ? "agent-shared-workspace v0.4.0 — Plain-Text Shared Memory for Coding Agents"
+        : "agent-shared-workspace v0.4.0 — 多 Coding Agent 共享纯文本记忆";
+      langBtn.textContent = lang === "en" ? "中文" : "EN";
+      document.querySelectorAll("[data-zh]").forEach((el) => {
+        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
+      });
+      document.querySelectorAll("[data-zh-html]").forEach((el) => {
+        el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-zh-html");
+      });
+      renderSim();
+      renderInst();
+    }
+
+    langBtn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+  })();
+</script>
+
+</body>
+</html>
