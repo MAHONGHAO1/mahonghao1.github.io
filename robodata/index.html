@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RoboData v2.4.0 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
-  <meta name="description" content="RoboData v2.4.0 互动展示页：CLI 与网页统一 6 格式 23 项具身物理与视觉质检、&gt;6-DoF 关节分页波形、可逆毛刺修复与控制滞后校准、3D ALOHA 与真机 SO-101 实测。" />
-  <meta property="og:title" content="RoboData v2.4.0 — 具身智能本地数据质检与修复工作台" />
+  <title>RoboData v2.4.1 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
+  <meta name="description" content="RoboData v2.4.1 互动展示页：5,000 条多机位大集 1.94 秒只读秒开、CLI 与网页统一 6 格式 23 项具身物理与视觉质检、&gt;6-DoF 关节分页波形、可逆毛刺修复与 3D ALOHA 实测。" />
+  <meta property="og:title" content="RoboData v2.4.1 — 具身智能本地数据质检与修复工作台" />
   <meta property="og:description" content="不改原文件、不碰训练环境，3D ALOHA 3 种子实测比直接全删稳高 +6 pp。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/robodata/" />
@@ -18,7 +18,7 @@
   <div class="wrap mast-inner">
     <a class="brand" href="../">
       <span>MAHONGHAO</span>
-      <span class="brand-sub" data-zh="/ RoboData v2.4.0" data-en="/ RoboData v2.4.0">/ RoboData v2.4.0</span>
+      <span class="brand-sub" data-zh="/ RoboData v2.4.1" data-en="/ RoboData v2.4.1">/ RoboData v2.4.1</span>
     </a>
     <nav class="nav-bar" aria-label="RoboData 导航">
       <a class="hide-sm" href="#benchmarks" data-zh="真有用吗" data-en="Benchmarks">真有用吗</a>
@@ -36,7 +36,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="tag-line" data-zh="RoboData v2.4.0 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.0 / MIT open source / Local read-only workbench">RoboData v2.4.0 / MIT 开源 / 本地只读工作台</div>
+      <div class="tag-line" data-zh="RoboData v2.4.1 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.1 / MIT open source / Local read-only workbench">RoboData v2.4.1 / MIT 开源 / 本地只读工作台</div>
       <h1 class="hero-title" style="max-width:22ch;" data-zh="别等显卡跑了一整晚，才发现数据里混了坏片。" data-en="Don't burn a night of GPU time only to find bad demos in your folder.">别等显卡跑了一整晚，才发现数据里混了坏片。</h1>
       <p class="hero-lead" style="max-width:68ch;"
          data-zh="这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能直接用。"
@@ -63,8 +63,8 @@
           <span data-zh="物理/视觉/动作冲突全覆盖，6 项新检出器 100% F1 零误报" data-en="Physics, vision &amp; conflict checks; 6 new detectors 100% F1 / 0 FP">物理/视觉/动作冲突全覆盖，6 项新检出器 100% F1 零误报</span>
         </div>
         <div class="stat-tile">
-          <strong>4.1 ms</strong>
-          <span data-zh="递归扫出嵌套总目录全部子集；6 种格式免装 ROS/TF 直开" data-en="Scans nested root folders; opens 6 formats without ROS or TF">递归扫出嵌套总目录全部子集；6 种格式免装 ROS/TF 直开</span>
+          <strong>1.94 s</strong>
+          <span data-zh="5,000 条双摄 14-DoF 大集只读秒开（22.9 MB 零拷贝数组）；6 种格式免装 ROS/TF" data-en="Opens 5,000 dual-cam 14-DoF episodes read-only (22.9 MB arrays); 6 formats without ROS/TF">5,000 条双摄 14-DoF 大集只读秒开（22.9 MB 零拷贝数组）；6 种格式免装 ROS/TF</span>
         </div>
       </div>
     </div>
@@ -243,6 +243,7 @@
               </tr>
             </thead>
             <tbody>
+              <tr class="hi"><td><strong data-zh="5,000 条双摄 14-DoF 大集秒开（20 万帧）" data-en="5,000-episode dual-cam 14-DoF open (200k frames)">5,000 条双摄 14-DoF 大集秒开（20 万帧）</strong></td><td class="val-ok">1.94 s（提速 25.8×）</td><td data-zh="零拷贝内存视图仅 22.9 MB；40 次批量推送 + 前端矩阵虚拟化" data-en="22.9 MB zero-copy float32 views; 40 batched SSE updates + virtualized UI">零拷贝内存视图仅 22.9 MB；40 次批量推送 + 前端矩阵虚拟化</td></tr>
               <tr class="hi"><td><strong data-zh="6 项新质检器（滞后/卡停/限位/模糊/曝光/遮挡）" data-en="6 new QC detectors (lag/stall/limit/blur/exposure/occlusion)">6 项新质检器（滞后/卡停/限位/模糊/曝光/遮挡）</strong></td><td class="val-ok">100.0% P / R / F1 (0 FP)</td><td data-zh="含 0–1 帧伺服与 Delta 动作负对照；20/20 滞后一键对齐回 0" data-en="Includes normal servo &amp; Delta controls; 20/20 lags realigned to 0">含 0–1 帧伺服与 Delta 动作负对照；20/20 滞后一键对齐回 0</td></tr>
               <tr><td><strong data-zh="几何保真平滑（SPARC 改善）" data-en="Geometry-preserving smoothing (SPARC)">几何保真平滑（SPARC 改善）</strong></td><td class="val-ok">-3.151 → -2.439 (+0.713)</td><td data-zh="四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动" data-en="Unit quaternions 1.0 ± 1e-4; binary grippers untouched">四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动</td></tr>
               <tr><td><strong data-zh="16 核多格式并行导出提速" data-en="16-core multi-format export speedup">16 核多格式并行导出提速</strong></td><td class="val-ok">HDF5 3.12× / v2.1 2.22×</td><td data-zh="LeRobot v3.0 硬链接逻辑导出仅需 ~0.2 s" data-en="Logical LeRobot v3.0 hardlink export finishes in ~0.2 s">LeRobot v3.0 硬链接逻辑导出仅需 ~0.2 s</td></tr>
@@ -262,12 +263,12 @@
     </div>
   </section>
 
-  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.0) -->
+  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.1) -->
   <section class="section tint" id="lab">
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="sec-index" data-zh="02 / 点着玩（v2.4.0 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.0)">02 / 点着玩（v2.4.0 波形沙盒）</div>
+          <div class="sec-index" data-zh="02 / 点着玩（v2.4.1 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.1)">02 / 点着玩（v2.4.1 波形沙盒）</div>
           <h2 class="sec-title" data-zh="自己勾几个毛病，看看曲线、修复叠图和打分怎么变" data-en="Toggle real teleop glitches and watch the curve &amp; repair react">自己勾几个毛病，看看曲线、修复叠图和打分怎么变</h2>
           <p class="sec-desc"
              data-zh="下面是一条浏览器端模拟的 200 帧机械臂轨迹（真实软件本地跑在你的目录上）。试着勾选「单帧窜飞」，再点「一键修好并叠出对比曲线」，或者感受一下 v2.3 新增的「机型固有 3 帧微延迟蓝标不误扣分」。"
@@ -361,7 +362,7 @@
       <div class="sec-header">
         <div>
           <div class="sec-index" data-zh="03 / 踩过的坑" data-en="03 / Engineering Field Notes">03 / 踩过的坑</div>
-          <h2 class="sec-title" data-zh="写到 v2.4.0，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.0">写到 v2.4.0，最值得拿出来讲的 6 个工程取舍</h2>
+          <h2 class="sec-title" data-zh="写到 v2.4.1，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.1">写到 v2.4.1，最值得拿出来讲的 6 个工程取舍</h2>
           <p class="sec-desc" data-zh="很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。" data-en="Every interesting part came from the naive version breaking on real robot logs. Each card links straight to the source file.">很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。</p>
         </div>
       </div>
@@ -500,13 +501,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><code>lerobot/pusht</code> (7628202a)</td><td class="num">206 / 25,650</td><td class="num">470 ms</td><td class="num val-ok">100.0</td><td class="num">0.2%</td><td>—</td></tr>
-            <tr><td><code>lerobot/svla_so101_pickplace</code> (f641879e)</td><td class="num">50 / 11,939</td><td class="num">171 ms</td><td class="num val-ok">90.2</td><td class="num val-warn">13.8%</td><td><code>head_tail_idle</code> ×50, <code>signal_step_spike</code> ×3</td></tr>
-            <tr><td><code>lerobot/aloha_sim_transfer_cube_human</code> (6a43d500)</td><td class="num">50 / 20,000</td><td class="num">478 ms</td><td class="num val-ok">99.5</td><td class="num">0.1%</td><td><code>high_action_jerk</code> ×2</td></tr>
-            <tr><td><code>Lemon139143/so101-task001</code> (843caf43)</td><td class="num">5 / 897</td><td class="num">35 ms</td><td class="num val-warn">81.8</td><td class="num val-hit">47.6%</td><td><code>head_tail_idle</code> ×5</td></tr>
-            <tr><td><code>geonmin-kim/rebot-5shot-train-noaruco</code> (90e6e8b7)</td><td class="num">5 / 2,692</td><td class="num">92 ms</td><td class="num val-warn">80.8</td><td class="num">4.2%</td><td class="val-hit"><code>camera_blackout_or_freeze</code> ×3, <code>head_tail_idle</code> ×5</td></tr>
-            <tr><td><code>TAPTIC / NOHAPTIC</code> <span data-zh="(60 eps · 触觉双集)" data-en="(60 eps · haptic pair)">(60 eps · 触觉双集)</span></td><td class="num">60 / 12,880</td><td class="num">162 ms</td><td class="num val-hit">47–49</td><td class="num">0.0%</td><td><code>signal_step_spike</code> ×54, <code>gripper_chatter</code> ×42</td></tr>
-            <tr><td><code>ArnavG07 / Hrishikesh332</code> <span data-zh="(13 eps · 社区臂)" data-en="(13 eps · community arms)">(13 eps · 社区臂)</span></td><td class="num">13 / 10,508</td><td class="num">50 ms</td><td class="num val-ok">95.9</td><td class="num">2.7%</td><td><code>head_tail_idle</code> ×9</td></tr>
+            <tr><td><code>lerobot/pusht</code> (7628202a)</td><td class="num">206 / 25,650</td><td class="num">265 ms</td><td class="num val-ok">89.9</td><td class="num">0.2%</td><td><code>visual_exposure</code> ×206 <span data-zh="(2D 纯白画布背景)" data-en="(2D white canvas)">(2D 纯白画布背景)</span>, <code>camera_blackout_or_freeze</code> ×1</td></tr>
+            <tr><td><code>lerobot/svla_so101_pickplace</code> (f641879e)</td><td class="num">50 / 11,939</td><td class="num">282 ms</td><td class="num val-ok">90.2</td><td class="num val-warn">13.8%</td><td><code>head_tail_idle</code> ×50, <code>signal_step_spike</code> ×3 <span data-zh="(~3f 固有延迟蓝标免扣分)" data-en="(~3f cohort lag info)">(~3f 固有延迟蓝标免扣分)</span></td></tr>
+            <tr><td><code>lerobot/aloha_sim_transfer_cube_human</code> (6a43d500)</td><td class="num">50 / 20,000</td><td class="num">344 ms</td><td class="num val-ok">98.0</td><td class="num">0.1%</td><td><code>action_tracking_stall</code> ×5, <code>high_action_jerk</code> ×2</td></tr>
+            <tr><td><code>Lemon139143/so101-task001</code> (843caf43)</td><td class="num">5 / 897</td><td class="num">65 ms</td><td class="num val-warn">59.6</td><td class="num val-hit">47.6%</td><td><code>head_tail_idle</code> ×5, <code>action_tracking_stall</code> ×5, <code>joint_limit_saturation</code> ×3</td></tr>
+            <tr><td><code>geonmin-kim/rebot-5shot-train-noaruco</code> (90e6e8b7)</td><td class="num">5 / 2,692</td><td class="num">169 ms</td><td class="num val-warn">61.0</td><td class="num">4.2%</td><td class="val-hit"><code>camera_blackout_or_freeze</code> ×3, <code>action_tracking_stall</code> ×5, <code>joint_limit_saturation</code> ×2</td></tr>
+            <tr><td><code>TAPTIC / NOHAPTIC</code> <span data-zh="(60 eps · 触觉双集)" data-en="(60 eps · haptic pair)">(60 eps · 触觉双集)</span></td><td class="num">60 / 12,880</td><td class="num">351–450 ms</td><td class="num val-hit">52.4–55.0</td><td class="num">0.0%</td><td><code>signal_step_spike</code> ×54, <code>high_action_jerk</code> ×46, <code>gripper_chatter</code> ×23</td></tr>
+            <tr><td><code>ArnavG07 / Hrishikesh332</code> <span data-zh="(13 eps · 社区臂)" data-en="(13 eps · community arms)">(13 eps · 社区臂)</span></td><td class="num">13 / 10,508</td><td class="num">76–126 ms</td><td class="num val-ok">95.8–96.0</td><td class="num">2.7%</td><td><code>head_tail_idle</code> ×9</td></tr>
           </tbody>
         </table>
       </div>
@@ -522,7 +523,7 @@
 
 <footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>RoboData v2.4.0 · MIT License</div>
+    <div>RoboData v2.4.1 · MIT License</div>
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../workspace/">Shared Workspace</a>
@@ -595,7 +596,7 @@
       if (e.key === "Escape") lb.classList.remove("open");
     });
 
-    // Interactive v2.4.0 waveform + fix overlay lab
+    // Interactive v2.4.1 waveform + fix overlay lab
     const N = 200;
     const W = 560, H = 360;
     const canvas = document.getElementById("trajCanvas");
@@ -853,8 +854,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData v2.4.0 — Catch bad robot demos before training"
-        : "RoboData v2.4.0 — 别等显卡跑了一整晚，才发现数据里混了坏片";
+        ? "RoboData v2.4.1 — Catch bad robot demos before training"
+        : "RoboData v2.4.1 — 别等显卡跑了一整晚，才发现数据里混了坏片";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
