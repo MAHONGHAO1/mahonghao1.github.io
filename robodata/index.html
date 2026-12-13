@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RoboData v2.4.1 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
-  <meta name="description" content="RoboData v2.4.1 互动展示页：5,000 条多机位大集 1.94 秒只读秒开、CLI 与网页统一 6 格式 23 项具身物理与视觉质检、&gt;6-DoF 关节分页波形、可逆毛刺修复与 3D ALOHA 实测。" />
+  <title>RoboData v2.4.2 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
+  <meta name="description" content="RoboData v2.4.2 互动展示页：双击无黑框独立桌面软件窗口、5,000 条多机位大集 1.94 秒只读秒开、CLI 与网页统一 6 格式 23 项具身物理与视觉质检、可逆毛刺修复与 3D ALOHA 实测。" />
   <meta property="og:title" content="RoboData v2.4.1 — 具身智能本地数据质检与修复工作台" />
   <meta property="og:description" content="不改原文件、不碰训练环境，3D ALOHA 3 种子实测比直接全删稳高 +6 pp。" />
   <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
   <div class="wrap mast-inner">
     <a class="brand" href="../">
       <span>MAHONGHAO</span>
-      <span class="brand-sub" data-zh="/ RoboData v2.4.1" data-en="/ RoboData v2.4.1">/ RoboData v2.4.1</span>
+      <span class="brand-sub" data-zh="/ RoboData v2.4.2" data-en="/ RoboData v2.4.2">/ RoboData v2.4.2</span>
     </a>
     <nav class="nav-bar" aria-label="RoboData 导航">
       <a class="hide-sm" href="#benchmarks" data-zh="真有用吗" data-en="Benchmarks">真有用吗</a>
@@ -36,12 +36,12 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="tag-line" data-zh="RoboData v2.4.1 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.1 / MIT open source / Local read-only workbench">RoboData v2.4.1 / MIT 开源 / 本地只读工作台</div>
+      <div class="tag-line" data-zh="RoboData v2.4.2 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.2 / MIT open source / Local read-only workbench">RoboData v2.4.2 / MIT 开源 / 本地只读工作台</div>
       <h1 class="hero-title" style="max-width:22ch;" data-zh="别等显卡跑了一整晚，才发现数据里混了坏片。" data-en="Don't burn a night of GPU time only to find bad demos in your folder.">别等显卡跑了一整晚，才发现数据里混了坏片。</h1>
       <p class="hero-lead" style="max-width:68ch;"
-         data-zh="这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能直接用。"
-         data-en="I built RoboData after losing too many training runs to quiet teleop bugs—frozen cameras, blurry wrist frames, 1-frame sensor spikes, control lag, dead lead-in/out, or MP4 timestamp crashes when merging two days of logs. It opens strictly read-only, ranks bad runs first, rescues what physical math can fix, and even ships double-click desktop launchers for non-CLI operators.">
-        这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能直接用。
+         data-zh="这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能无黑框弹出独立软件窗口直接用。"
+         data-en="I built RoboData after losing too many training runs to quiet teleop bugs—frozen cameras, blurry wrist frames, 1-frame sensor spikes, control lag, dead lead-in/out, or MP4 timestamp crashes when merging two days of logs. It opens strictly read-only, ranks bad runs first, rescues what physical math can fix, and launches as a clean standalone desktop app window on double-click.">
+        这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能无黑框弹出独立软件窗口直接用。
       </p>
 
       <div class="cmd-strip" style="max-width:740px;">
@@ -263,12 +263,12 @@
     </div>
   </section>
 
-  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.1) -->
+  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.2) -->
   <section class="section tint" id="lab">
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="sec-index" data-zh="02 / 点着玩（v2.4.1 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.1)">02 / 点着玩（v2.4.1 波形沙盒）</div>
+          <div class="sec-index" data-zh="02 / 点着玩（v2.4.2 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.2)">02 / 点着玩（v2.4.2 波形沙盒）</div>
           <h2 class="sec-title" data-zh="自己勾几个毛病，看看曲线、修复叠图和打分怎么变" data-en="Toggle real teleop glitches and watch the curve &amp; repair react">自己勾几个毛病，看看曲线、修复叠图和打分怎么变</h2>
           <p class="sec-desc"
              data-zh="下面是一条浏览器端模拟的 200 帧机械臂轨迹（真实软件本地跑在你的目录上）。试着勾选「单帧窜飞」，再点「一键修好并叠出对比曲线」，或者感受一下 v2.3 新增的「机型固有 3 帧微延迟蓝标不误扣分」。"
@@ -362,7 +362,7 @@
       <div class="sec-header">
         <div>
           <div class="sec-index" data-zh="03 / 踩过的坑" data-en="03 / Engineering Field Notes">03 / 踩过的坑</div>
-          <h2 class="sec-title" data-zh="写到 v2.4.1，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.1">写到 v2.4.1，最值得拿出来讲的 6 个工程取舍</h2>
+          <h2 class="sec-title" data-zh="写到 v2.4.2，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.2">写到 v2.4.2，最值得拿出来讲的 6 个工程取舍</h2>
           <p class="sec-desc" data-zh="很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。" data-en="Every interesting part came from the naive version breaking on real robot logs. Each card links straight to the source file.">很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。</p>
         </div>
       </div>
@@ -523,7 +523,7 @@
 
 <footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>RoboData v2.4.1 · MIT License</div>
+    <div>RoboData v2.4.2 · MIT License</div>
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../workspace/">Shared Workspace</a>
@@ -596,7 +596,7 @@
       if (e.key === "Escape") lb.classList.remove("open");
     });
 
-    // Interactive v2.4.1 waveform + fix overlay lab
+    // Interactive v2.4.2 waveform + fix overlay lab
     const N = 200;
     const W = 560, H = 360;
     const canvas = document.getElementById("trajCanvas");
@@ -854,8 +854,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData v2.4.1 — Catch bad robot demos before training"
-        : "RoboData v2.4.1 — 别等显卡跑了一整晚，才发现数据里混了坏片";
+        ? "RoboData v2.4.2 — Catch bad robot demos before training"
+        : "RoboData v2.4.2 — 别等显卡跑了一整晚，才发现数据里混了坏片";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
