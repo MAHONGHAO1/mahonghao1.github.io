@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MAHONGHAO — 本地开源工具 · 具身数据与多 Agent 协作</title>
-  <meta name="description" content="MAHONGHAO 开源工具主页：RoboData 具身数据本地质检与修复工作台（v2.4.3，MIT），以及 agent-shared-workspace 多 Coding Agent 纯文本共享记忆（v0.4.0，MIT）。" />
+  <meta name="description" content="MAHONGHAO 开源工具主页：RoboData 具身数据本地质检与修复工作台（v2.4.4，MIT），以及 agent-shared-workspace 多 Coding Agent 纯文本共享记忆（v0.4.0，MIT）。" />
   <meta property="og:title" content="MAHONGHAO — 本地开源工具" />
-  <meta property="og:description" content="把一线踩过的坑，做成跑在本地、开箱能用的小工具：RoboData（v2.4.3）与 agent-shared-workspace（v0.4.0）。" />
+  <meta property="og:description" content="把一线踩过的坑，做成跑在本地、开箱能用的小工具：RoboData（v2.4.4）与 agent-shared-workspace（v0.4.0）。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
@@ -52,23 +52,23 @@
       <div class="stage-card" aria-label="主力开源工具实时预览">
         <div class="stage-tabs" role="tablist">
           <button class="stage-tab on" type="button" role="tab" aria-selected="true" data-hero-tab="robodata"
-                  data-zh="RoboData v2.4.3" data-en="RoboData v2.4.3">RoboData v2.4.3</button>
+                  data-zh="RoboData v2.4.4" data-en="RoboData v2.4.4">RoboData v2.4.4</button>
           <button class="stage-tab" type="button" role="tab" aria-selected="false" data-hero-tab="workspace"
                   data-zh="Shared Workspace v0.4.0" data-en="Shared Workspace v0.4.0">Shared Workspace v0.4.0</button>
         </div>
 
         <div class="stage-body" id="heroPaneRobodata">
           <div class="stage-media">
-            <img class="zoomable" src="assets/rwb/aloha-3d-2x2-eval1042.gif" alt="3D 双臂 ALOHA 四组同台闭环对比" />
+            <img class="zoomable" src="assets/rwb/aloha-3d-2x2-v244.gif" alt="v2.4.4 3D 双臂 ALOHA 同位姿四组闭环对比" />
           </div>
           <div class="stage-metrics">
             <div class="mini-stat">
-              <strong class="accent">20% → 48%</strong>
-              <span data-zh="3D ALOHA 三种子实测，比直接全删高 +6 pp" data-en="3D ALOHA 3-seed peak (+6 pp over drop-only)">3D ALOHA 三种子实测，比直接全删高 +6 pp</span>
+              <strong class="accent">31.3% → 40.7%</strong>
+              <span data-zh="3D ALOHA 5 组×3 种子实测，抖动较老 17 规则 -22.8%" data-en="3D ALOHA 5×3 @20k (-22.8% jitter vs old 17 rules)">3D ALOHA 5 组×3 种子实测，抖动较老 17 规则 -22.8%</span>
             </div>
             <div class="mini-stat">
-              <strong data-zh="23 项检查" data-en="23 checks">23 项检查</strong>
-              <span data-zh="6 种格式纯 Python 直开，4.1 ms 扫总目录" data-en="6 formats in pure Python, 4.1 ms root scan">6 种格式纯 Python 直开，4.1 ms 扫总目录</span>
+              <strong>100% vs 50% F1</strong>
+              <span data-zh="23 项检查零误报；4 格式导出 92–112 img/s" data-en="23-rule zero-FP QC; 92–112 img/s 4-format export">23 项检查零误报；4 格式导出 92–112 img/s</span>
             </div>
           </div>
           <div class="cmd-strip">
@@ -108,15 +108,15 @@
           <div class="sec-index">01 / RoboData</div>
           <h2 class="sec-title" data-zh="别等显卡跑了一整晚，才发现机器人数据里混了坏片。" data-en="Catch and repair bad robot demos locally before training.">别等显卡跑了一整晚，才发现机器人数据里混了坏片。</h2>
         </div>
-        <span class="sec-meta">robodata-workbench v2.4.3 · MIT</span>
+        <span class="sec-meta">robodata-workbench v2.4.4 · MIT</span>
       </div>
 
       <div class="feature-split">
         <div>
           <div class="pill-row">
-            <span class="pill ok">PyPI v2.4.3</span>
+            <span class="pill ok">PyPI v2.4.4</span>
             <span class="pill">MIT</span>
-            <span class="pill accent" data-zh="3D ALOHA 20% → 48%" data-en="3D ALOHA 20% → 48%">3D ALOHA 20% → 48%</span>
+            <span class="pill accent" data-zh="ALOHA 31.3% → 40.7%" data-en="ALOHA 31.3% → 40.7%">ALOHA 31.3% → 40.7%</span>
             <span class="pill" data-zh="6 种格式只读" data-en="6 formats read-only">6 种格式只读</span>
             <span class="pill" data-zh="Win / macOS / Ubuntu" data-en="Win / macOS / Ubuntu">Win / macOS / Ubuntu</span>
           </div>
@@ -128,9 +128,9 @@
           </p>
 
           <ul class="point-list">
-            <li data-zh-html="<strong>真测过，能修比全删强</strong>：在 3D 双臂 ALOHA 上拿官方 LeRobot <code>ACTPolicy</code> 换 3 个种子重训，自动修好留下来每次都比「有问题直接全删」高 6 个百分点（全程均值 39.2% vs 30.8%），4 份 Colab 笔记本全部公开复现。"
-                data-en-html="<strong>Proven to beat dropping bad runs</strong>: Across 3 seeds of official LeRobot <code>ACTPolicy</code> on 3D ALOHA, auto-rescue finished +6 pp ahead of fair drop-only on every seed (39.2% vs 30.8% avg), with 4 reproducible Colab notebooks.">
-              <strong>真测过，能修比全删强</strong>：在 3D 双臂 ALOHA 上拿官方 LeRobot <code>ACTPolicy</code> 换 3 个种子重训，自动修好留下来每次都比「有问题直接全删」高 6 个百分点（全程均值 39.2% vs 30.8%），4 份 Colab 笔记本全部公开复现。
+            <li data-zh-html="<strong>真测过，23 规则比老 17 规则和全删都更稳</strong>：在 3D ALOHA 5 组×3 种子实测中，<code>v2.4.4</code> 零答案 100% 拦下全部 22 条坏片（老 17 规则仅 50% F1），@20k 成功率达 40.7%（较脏数据 +9.3 pp、较全删 +8.0 pp）且关节抖动比老规则直降 -22.8%；真机 SO-101 与触觉灵巧手 TAPTIC 实测的正反面数字也全部公开。"
+                data-en-html="<strong>Proven on 3D ALOHA, real SO-101 &amp; tactile TAPTIC</strong>: Across 5-arm × 3-seed ALOHA runs, <code>v2.4.4</code> hit 100% zero-label F1 (vs 50% on old 17 rules), reached 40.7% at 20k (+9.3 pp vs dirty, +8.0 pp vs drop-only), and cut jitter -22.8%—with real SO-101 &amp; TAPTIC wins and trade-offs published verbatim.">
+              <strong>真测过，23 规则比老 17 规则和全删都更稳</strong>：在 3D ALOHA 5 组×3 种子实测中，<code>v2.4.4</code> 零答案 100% 拦下全部 22 条坏片（老 17 规则仅 50% F1），@20k 成功率达 40.7%（较脏数据 +9.3 pp、较全删 +8.0 pp）且关节抖动比老规则直降 -22.8%；真机 SO-101 与触觉灵巧手 TAPTIC 实测的正反面数字也全部公开。
             </li>
             <li data-zh-html="<strong>不碰你娇贵的训练环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（免装 TensorFlow）、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>（免装 ROS 1，残包可救）；多天合并默认硬链接分片，绕开 <code>lerobot#5576</code> 时间戳炸裂。"
                 data-en-html="<strong>Never wrecks your training box</strong>: Pure-Python readers for LeRobot v2/v3, HuggingFace, HDF5, RLDS (no TensorFlow), ROS 2 <code>.mcap</code>, and ROS 1 <code>.bag</code> (recovers crashed bags), plus hardlinked shard merging that avoids <code>lerobot#5576</code>.">
@@ -143,7 +143,7 @@
           </ul>
 
           <div class="action-links">
-            <a class="btn primary" href="robodata/" data-zh="看 4 赛道实测与波形沙盒" data-en="Open benchmarks &amp; waveform lab">看 4 赛道实测与波形沙盒</a>
+            <a class="btn primary" href="robodata/" data-zh="看 6 赛道实测与波形沙盒" data-en="Open 6-track benchmarks &amp; lab">看 6 赛道实测与波形沙盒</a>
             <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a>
             <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a>
           </div>
@@ -288,7 +288,7 @@ Day 4 (上向量库):   搜出来一堆过时碎片，想删一句还得重建�
           <div>
             <div class="card-num">02</div>
             <h3 data-zh="敢把边界和反面数据摆桌面" data-en="Show the trade-offs up front">敢把边界和反面数据摆桌面</h3>
-            <p data-zh="每个仓库都会单开一节写「什么时候别用我」。连零注噪真机 SO-101 裁剪后整段含静止窗口的小幅回退，也原样标上 p 值摊开给同行自己判断。" data-en="Every repo has an explicit 'When not to use this' section—and even unfavorable side-by-side numbers like untrimmed idle borders on real SO-101 are published with exact p-values.">每个仓库都会单开一节写「什么时候别用我」。连零注噪真机 SO-101 裁剪后整段含静止窗口的小幅回退，也原样标上 p 值摊开给同行自己判断。</p>
+            <p data-zh="每个仓库都会单开一节写「什么时候别用我」。连零注噪真机 SO-101 静止边界回退、批量滞后对齐相位差、触觉灵巧手平滑权衡，以及 SG 滤波器的 37.1% 高频残余震荡，也全部带 p 值原样摆桌面。" data-en="Every repo has an explicit 'When not to use this' section—and unfavorable numbers like SO-101 idle borders, offline lag phase offset, TAPTIC finger smoothing, and SG Nyquist residual are all published with exact p-values.">每个仓库都会单开一节写「什么时候别用我」。连零注噪真机 SO-101 静止边界回退、批量滞后对齐相位差、触觉灵巧手平滑权衡，以及 SG 滤波器的 37.1% 高频残余震荡，也全部带 p 值原样摆桌面。</p>
           </div>
         </article>
 

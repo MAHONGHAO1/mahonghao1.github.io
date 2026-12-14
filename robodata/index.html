@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RoboData v2.4.3 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
-  <meta name="description" content="RoboData v2.4.3 互动展示页：双击无黑框独立桌面软件窗口、5,000 条多机位大集 1.94 秒只读秒开、CLI 与网页统一 6 格式 23 项具身物理与视觉质检、可逆毛刺修复与 3D ALOHA 实测。" />
-  <meta property="og:title" content="RoboData v2.4.3 — 具身智能本地数据质检与修复工作台" />
-  <meta property="og:description" content="不改原文件、不碰训练环境，3D ALOHA 3 种子实测比直接全删稳高 +6 pp。" />
+  <title>RoboData v2.4.4 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
+  <meta name="description" content="RoboData v2.4.4 互动展示页：双击无黑框独立桌面软件窗口、5,000 条多机位大集 1.94 秒只读秒开、23 项物理与视觉质检、4 格式 92–112 img/s 导出，以及 3D ALOHA / SO-101 / TAPTIC 三种子云端实测。" />
+  <meta property="og:title" content="RoboData v2.4.4 — 具身智能本地数据质检与修复工作台" />
+  <meta property="og:description" content="不改原文件、不碰训练环境，v2.4.4 23 项规则零答案坏片检出 100% F1，3D ALOHA 三种子比脏数据高 +9.3 pp、比老 17 规则抖动降 22.8%。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/robodata/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
@@ -18,7 +18,7 @@
   <div class="wrap mast-inner">
     <a class="brand" href="../">
       <span>MAHONGHAO</span>
-      <span class="brand-sub" data-zh="/ RoboData v2.4.3" data-en="/ RoboData v2.4.3">/ RoboData v2.4.3</span>
+      <span class="brand-sub" data-zh="/ RoboData v2.4.4" data-en="/ RoboData v2.4.4">/ RoboData v2.4.4</span>
     </a>
     <nav class="nav-bar" aria-label="RoboData 导航">
       <a class="hide-sm" href="#benchmarks" data-zh="真有用吗" data-en="Benchmarks">真有用吗</a>
@@ -36,7 +36,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="tag-line" data-zh="RoboData v2.4.3 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.3 / MIT open source / Local read-only workbench">RoboData v2.4.3 / MIT 开源 / 本地只读工作台</div>
+      <div class="tag-line" data-zh="RoboData v2.4.4 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.4 / MIT open source / Local read-only workbench">RoboData v2.4.4 / MIT 开源 / 本地只读工作台</div>
       <h1 class="hero-title" style="max-width:22ch;" data-zh="别等显卡跑了一整晚，才发现数据里混了坏片。" data-en="Don't burn a night of GPU time only to find bad demos in your folder.">别等显卡跑了一整晚，才发现数据里混了坏片。</h1>
       <p class="hero-lead" style="max-width:68ch;"
          data-zh="这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能无黑框弹出独立软件窗口直接用。"
@@ -51,16 +51,16 @@
 
       <div class="stat-strip">
         <div class="stat-tile">
-          <strong class="accent">20% → 48%</strong>
-          <span data-zh="3D 双臂 ALOHA 三种子实测，洗完再训成功率翻倍不止" data-en="3D ALOHA 3-seed peak success after auto-rescue">3D 双臂 ALOHA 三种子实测，洗完再训成功率翻倍不止</span>
+          <strong class="accent">31.3% → 40.7%</strong>
+          <span data-zh="3D 双臂 ALOHA 5 组×3 种子 @20k，较脏数据 +9.3 pp、较全删 +8.0 pp" data-en="3D ALOHA 5-arm × 3-seed @20k (+9.3 pp vs dirty, +8.0 pp vs drop-only)">3D 双臂 ALOHA 5 组×3 种子 @20k，较脏数据 +9.3 pp、较全删 +8.0 pp</span>
         </div>
         <div class="stat-tile">
-          <strong>+8.3 pp</strong>
-          <span data-zh="全过程均值显著高于「有问题直接全删」（p = 4.64e-4）" data-en="Higher overall avg than fair drop-only (p = 4.64e-4)">全过程均值显著高于「有问题直接全删」（p = 4.64e-4）</span>
+          <strong>100% vs 50% F1</strong>
+          <span data-zh="23 项规则零答案拦下全部 22 条坏片，较老 17 规则动作抖动降 -22.8%" data-en="23 rules catch 22/22 bad runs (0 FP) &amp; cut jitter -22.8% vs old 17 rules">23 项规则零答案拦下全部 22 条坏片，较老 17 规则动作抖动降 -22.8%</span>
         </div>
         <div class="stat-tile">
-          <strong data-zh="23 项检查" data-en="23 checks">23 项检查</strong>
-          <span data-zh="物理/视觉/动作冲突全覆盖，6 项新检出器 100% F1 零误报" data-en="Physics, vision &amp; conflict checks; 6 new detectors 100% F1 / 0 FP">物理/视觉/动作冲突全覆盖，6 项新检出器 100% F1 零误报</span>
+          <strong>92–112 img/s</strong>
+          <span data-zh="4 种格式转 LeRobot v3.0（T4 NVENC 零漂移，提速 1.7–2.1×）" data-en="4 source formats → LeRobot v3.0 (T4 NVENC, 0.000 s drift, 1.7–2.1× faster)">4 种格式转 LeRobot v3.0（T4 NVENC 零漂移，提速 1.7–2.1×）</span>
         </div>
         <div class="stat-tile">
           <strong>1.94 s</strong>
@@ -86,21 +86,22 @@
       </div>
 
       <div class="tab-bar" role="tablist">
-        <button class="tab-btn on" type="button" data-track="aloha" data-zh="双臂抓方块（3D ALOHA）" data-en="Bimanual ALOHA (3D)">双臂抓方块（3D ALOHA）</button>
+        <button class="tab-btn on" type="button" data-track="aloha" data-zh="双臂抓方块（ALOHA 5×3）" data-en="Bimanual ALOHA (5×3)">双臂抓方块（ALOHA 5×3）</button>
         <button class="tab-btn" type="button" data-track="pusht" data-zh="推 T 块（2D PushT）" data-en="PushT (2D)">推 T 块（2D PushT）</button>
-        <button class="tab-btn" type="button" data-track="so101" data-zh="真机抓取（注噪对照）" data-en="Real SO-101 (injected)">真机抓取（注噪对照）</button>
-        <button class="tab-btn" type="button" data-track="native" data-zh="真机零注噪（3 种子）" data-en="Native Real (3 seeds)">真机零注噪（3 种子）</button>
-        <button class="tab-btn" type="button" data-track="speed" data-zh="转换速度与 23 项精度" data-en="Export speed &amp; QC F1">转换速度与 23 项精度</button>
+        <button class="tab-btn" type="button" data-track="so101" data-zh="真机 SO-101（混合 5×3）" data-en="Real SO-101 (mixed 5×3)">真机 SO-101（混合 5×3）</button>
+        <button class="tab-btn" type="button" data-track="native" data-zh="真机 SO-101（零注噪）" data-en="Native SO-101 (2×3)">真机 SO-101（零注噪）</button>
+        <button class="tab-btn" type="button" data-track="taptic" data-zh="真机触觉手（TAPTIC）" data-en="Real Tactile (TAPTIC)">真机触觉手（TAPTIC）</button>
+        <button class="tab-btn" type="button" data-track="speed" data-zh="导出速度与 23 项精度" data-en="Export speed &amp; QC F1">导出速度与 23 项精度</button>
       </div>
 
-      <!-- Track 1: 3D ALOHA -->
+      <!-- Track 1: 3D ALOHA (v2.4.4 5-Arm × 3-Seed A100) -->
       <div class="tab-panel on" id="panel-aloha">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/aloha-3d-2x2-eval1042.gif" alt="同一个方块位置下四组模型的双臂表现对比" />
+          <img class="zoomable" src="../assets/rwb/aloha-3d-2x2-v244.gif" alt="v2.4.4 同位姿 #1034 四组双臂 ALOHA 同台闭环对比" />
           <figcaption class="figure-cap"
-                      data-zh-html="<strong>同一个保留场景（#1042）四组同台对比：</strong>上面两格，脏数据硬训和「有问题直接删」都没把方块交接过去；下面两格，<strong>RoboData 修好救回来的模型</strong>和全纯净数据一样，稳稳完成了交接。"
-                      data-en-html="<strong>Same held-out scene (#1042), side by side:</strong> Top row raw dirty and drop-only both fail. Bottom row <strong>RoboData auto-rescue</strong> and the clean ceiling both complete the handover.">
-            <strong>同一个保留场景（#1042）四组同台对比：</strong>上面两格，脏数据硬训和「有问题直接删」都没把方块交接过去；下面两格，<strong>RoboData 修好救回来的模型</strong>和全纯净数据一样，稳稳完成了交接。
+                      data-zh-html="<strong>同一个未见方块位姿（#1034）四组同台对比（A100 bf16 · Seed 42 @20k）：</strong>上面两格，脏数据硬训（r=1）和漏掉 12 条模糊/卡死坏片的老 17 规则（r=1）都没能把方块交接过去；下面两格，<strong>RoboData v2.4.4（r=4）</strong>和全纯净上限（r=4）稳稳完成了双臂交接。"
+                      data-en-html="<strong>Same held-out cube pose (#1034), side by side (A100 bf16 · Seed 42 @20k):</strong> Top row raw dirty (r=1) and old 17-rule baseline (r=1, leaked 12 blur/stall clips) both fail handover. Bottom row <strong>RoboData v2.4.4 (r=4)</strong> and clean oracle (r=4) both complete full transfer.">
+            <strong>同一个未见方块位姿（#1034）四组同台对比（A100 bf16 · Seed 42 @20k）：</strong>上面两格，脏数据硬训（r=1）和漏掉 12 条模糊/卡死坏片的老 17 规则（r=1）都没能把方块交接过去；下面两格，<strong>RoboData v2.4.4（r=4）</strong>和全纯净上限（r=4）稳稳完成了双臂交接。
           </figcaption>
         </figure>
 
@@ -108,37 +109,43 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="怎么处理这批数据（同样训 2 万步 × 3 种子）" data-en="How training data was prepared (20k steps × 3 seeds)">怎么处理这批数据（同样训 2 万步 × 3 种子）</th>
-                <th class="num" data-zh="留下轨迹" data-en="Kept">留下轨迹</th>
-                <th class="num" data-zh="最好成功率" data-en="Peak">最好成功率</th>
-                <th class="num" data-zh="三次分别" data-en="3 seeds">三次分别</th>
-                <th class="num" data-zh="全程平均" data-en="Avg">全程平均</th>
-                <th class="num" data-zh="训到一半" data-en="At 10k">训到一半</th>
-                <th class="num" data-zh="抖动 ↓" data-en="Jitter ↓">抖动 ↓</th>
+                <th data-zh="v2.4.4 五组对照（A100 bf16 · 2 万步 × 3 种子）" data-en="v2.4.4 5-arm protocol (A100 bf16 · 20k × 3 seeds)">v2.4.4 五组对照（A100 bf16 · 2 万步 × 3 种子）</th>
+                <th class="num" data-zh="留轨迹" data-en="Kept">留轨迹</th>
+                <th class="num" data-zh="坏片检出 F1" data-en="Bad F1">坏片检出 F1</th>
+                <th class="num" data-zh="@20k 成功率" data-en="@20k Transfer">@20k 成功率</th>
+                <th class="num" data-zh="三颗种子" data-en="3 seeds">三颗种子</th>
+                <th class="num" data-zh="@15k 均值" data-en="@15k Avg">@15k 均值</th>
+                <th class="num" data-zh="动作抖动 ↓" data-en="Accel ↓">动作抖动 ↓</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong data-zh="原始脏数据" data-en="Raw dirty">原始脏数据</strong></td><td class="num">56</td><td class="num val-hit">20.0%</td><td class="num">22 / 22 / 16%</td><td class="num">11.8%</td><td class="num">12.0%</td><td class="num">45.1</td></tr>
-              <tr><td><strong data-zh="有问题直接全删" data-en="Fair drop-only">有问题直接全删</strong></td><td class="num">26</td><td class="num">42.0%</td><td class="num">42 / 32 / 52%</td><td class="num">30.8%</td><td class="num">28.7%</td><td class="num">37.3</td></tr>
-              <tr class="hi"><td><strong data-zh="RoboData 自动修好留下来" data-en="RoboData auto-rescue">RoboData 自动修好留下来</strong></td><td class="num">40</td><td class="num val-ok">48.0%</td><td class="num val-ok">48 / 38 / 58%</td><td class="num val-ok">39.2%</td><td class="num val-ok">42.0%</td><td class="num val-ok">37.9</td></tr>
-              <tr><td><strong data-zh="全纯净数据（参考上限）" data-en="Clean data (ceiling)">全纯净数据（参考上限）</strong></td><td class="num">40</td><td class="num">56.0%</td><td class="num">56 / 44 / 68%</td><td class="num">48.7%</td><td class="num">51.3%</td><td class="num">35.5</td></tr>
+              <tr><td><strong data-zh="原始脏数据（含 22 坏片 + 34 可修）" data-en="Raw dirty (22 bad + 34 fixable)">原始脏数据（含 22 坏片 + 34 可修）</strong></td><td class="num">62</td><td class="num">—</td><td class="num val-hit">31.3% ± 4.2%</td><td class="num">36 / 30 / 28%</td><td class="num">40.7%</td><td class="num">34.2</td></tr>
+              <tr><td><strong data-zh="有问题直接全删（Drop-Only）" data-en="Fair drop-only">有问题直接全删（Drop-Only）</strong></td><td class="num">14</td><td class="num">—</td><td class="num">32.7% ± 8.3%</td><td class="num">30 / 42 / 26%</td><td class="num">40.0%</td><td class="num">35.8</td></tr>
+              <tr><td><strong data-zh="老 17 规则（漏 12 坏片 + 误删 8 手抖）" data-en="Old 17 rules (leaked 12 + 8 FP)">老 17 规则（漏 12 坏片 + 误删 8 手抖）</strong></td><td class="num">44</td><td class="num val-hit">50.0%</td><td class="num">40.0% ± 10.0%</td><td class="num">30 / 50 / 40%</td><td class="num">38.7%</td><td class="num val-hit">41.1</td></tr>
+              <tr class="hi"><td><strong data-zh="RoboData v2.4.4（23 规则零答案自救）" data-en="RoboData v2.4.4 (23-rule auto-rescue)">RoboData v2.4.4（23 规则零答案自救）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">40.7% ± 6.1%</td><td class="num val-ok">34 / 42 / 46%</td><td class="num val-ok">44.7%</td><td class="num val-ok">31.7</td></tr>
+              <tr><td><strong data-zh="全纯净数据（参考上限）" data-en="Clean oracle (ceiling)">全纯净数据（参考上限）</strong></td><td class="num">40</td><td class="num">—</td><td class="num">52.0% ± 15.9%</td><td class="num">46 / 40 / 70%</td><td class="num">44.7%</td><td class="num">29.4</td></tr>
             </tbody>
           </table>
         </div>
 
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/aloha-3d-3seed-benchmark.png" alt="双臂 ALOHA 三次实验的学习曲线和成功率对比" />
+          <img class="zoomable" src="../assets/rwb/aloha-3d-3seed-benchmark.png" alt="v2.4.4 双臂 ALOHA 五组三种子云端评测图" />
         </figure>
 
         <div class="callout"
-             data-zh-html="<strong>说白了就是：</strong>脏数据硬训基本废了（全程平均才 <strong>11.8%</strong>）；直接全删能好一大截，但一口气扔掉了 14 条本来能救的轨迹，手里只剩 26 条。RoboData 花 <strong>36.8 秒</strong>把 8 处毛刺和 6 处尾差修好留下来，三次重训里<strong>每一次最好成绩都刚好比「直接删」高 6 个百分点</strong>，追回纯净上限的 <strong>85.7%</strong>。<div class='callout-foot'>复核口径：官方 ACTPolicy (480×640, L4 bf16)；3 种子 (42/102/202) × 50 固定场景 = 150 次/节点（5k–20k 共 600 次）；零答案坏片检出 F1 100%。双侧 Wilcoxon：vs 脏数据 p=9.61e-8 (峰值) / 3.54e-28 (全节点)；vs 直接删 p=4.64e-4 (全节点) / 0.0039 (10k)。</div>"
-             data-en-html="<strong>In plain terms:</strong> raw dirty data barely learns (<strong>11.8%</strong> avg). Dropping every flawed episode helps, yet loses 14 fixable runs. RoboData rescued those 8 spikes and 6 tail shortfalls in <strong>36.8 s</strong>, finishing <strong>+6 pp ahead of drop-only on all three seeds</strong> and recovering <strong>85.7%</strong> of clean peak performance.<div class='callout-foot'>Official ACTPolicy (480×640, L4 bf16); 3 seeds × 50 fixed poses = 150 rollouts/ckpt (600 across 5k–20k); zero-label F1 100%. Two-sided Wilcoxon: vs. dirty p=9.61e-8 (peak) / 3.54e-28 (all); vs. drop-only p=4.64e-4 (all) / 0.0039 (10k).</div>">
-          <strong>说白了就是：</strong>脏数据硬训基本废了（全程平均才 <strong>11.8%</strong>）；直接全删能好一大截，但一口气扔掉了 14 条本来能救的轨迹，手里只剩 26 条。RoboData 花 <strong>36.8 秒</strong>把 8 处毛刺和 6 处尾差修好留下来，三次重训里<strong>每一次最好成绩都刚好比「直接删」高 6 个百分点</strong>，追回纯净上限的 <strong>85.7%</strong>。<div class="callout-foot">复核口径：官方 ACTPolicy (480×640, L4 bf16)；3 种子 (42/102/202) × 50 固定场景 = 150 次/节点（5k–20k 共 600 次）；零答案坏片检出 F1 100%。双侧 Wilcoxon：vs 脏数据 p=9.61e-8 (峰值) / 3.54e-28 (全节点)；vs 直接删 p=4.64e-4 (全节点) / 0.0039 (10k)。</div>
+             data-zh-html="<strong>说白了，这轮新增了 6 类真实坏片（镜头糊/遮挡、关节顶死/卡停、控制滞后、手抖等）之后，老 17 规则直接露了怯：</strong>它漏掉了全部 12 条模糊/遮挡/卡停坏片、还误删 8 条本来能修的手抖轨迹（坏片检出 F1 跌到 <strong>50%</strong>），训出来的策略虽然靠 44 条样本勉强凑到 40.0%，动作抖动却飙到全场最差的 <strong>41.1</strong>。RoboData v2.4.4 在 <strong>22.3 秒</strong>内零答案做到 <strong>100% F1</strong>（22/22 坏片全拦、40/40 有效轨全留），@20k 达到 <strong>40.7% ± 6.1%</strong>（较脏数据 <strong>+9.3 pp</strong>，较直接全删 <strong>+8.0 pp</strong>，种子方差最小），并把关节抖动比老 17 规则直接压低 <strong>-22.8%</strong>（31.7 vs 41.1）。<br /><strong>同时老实交代一个顺手挖出来的工程真问题：</strong>为什么还没追上纯净上限（52.0%）？翻出 Parquet 逐帧核算发现，<code>v2.4.4</code> 默认平滑器 <code>Savitzky-Golay (window=5, poly=2)</code> 在面对逐帧正负翻转的极高频 <code>(-1)^t</code> 震荡时，会保留 <strong>37.1%</strong> 的残余抖动（8/40 条轨迹加速度仍偏高）——这直接成了下一版 <code>v2.4.5</code> 升级自适应平滑与平滑后二次复核的明确靶子。<div class='callout-foot'>复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；5 组 × 3 种子 (42/102/202) × 50 固定位姿 = 150 次/节点；@20k 配对自助法 95% CI：vs 脏数据 +9.33 pp [0.00, +18.67]（双侧精确 McNemar p=0.0759）；vs 全删 +8.00 pp [-0.67, +16.67]（p=0.1038）；vs 纯净 -11.33 pp（p=0.0331）。</div>"
+             data-en-html="<strong>The hard stress test exposed where the old 17 rules break:</strong> once real-world blur/occlusion, tracking stalls, lag, and tremor were mixed in, the old 17-rule baseline dropped to <strong>50% F1</strong> (leaking all 12 blur/stall clips and falsely dropping 8 fixable tremors), pushing policy accel jitter to a worst-in-class <strong>41.1</strong>. RoboData v2.4.4 hit <strong>100% zero-label F1</strong> in <strong>22.3 s</strong> (22/22 bad dropped, 40/40 valid kept), reaching <strong>40.7% ± 6.1%</strong> at 20k (<strong>+9.3 pp</strong> vs raw dirty, <strong>+8.0 pp</strong> vs drop-only) while cutting jitter <strong>-22.8%</strong> vs old 17 rules (31.7 vs 41.1).<br /><strong>Honest gap to clean (52.0%):</strong> a frame-level parquet audit found that <code>v2.4.4</code>'s default <code>Savitzky-Golay (w=5, p=2)</code> leaves <strong>37.1%</strong> Nyquist residual on alternating <code>(-1)^t</code> tremor (8/40 eps)—already logged as the exact target for <code>v2.4.5</code>.<div class='callout-foot'>Official ACTPolicy (480×640, A100 bf16, bs=32); 5 arms × 3 seeds × 50 fixed poses = 150 rollouts/ckpt; @20k paired bootstrap 95% CI: vs dirty +9.33 pp [0.00, +18.67] (exact McNemar p=0.0759); vs drop-only +8.00 pp [-0.67, +16.67] (p=0.1038); vs clean -11.33 pp (p=0.0331).</div>">
+          <strong>说白了，这轮新增了 6 类真实坏片（镜头糊/遮挡、关节顶死/卡停、控制滞后、手抖等）之后，老 17 规则直接露了怯：</strong>它漏掉了全部 12 条模糊/遮挡/卡停坏片、还误删 8 条本来能修的手抖轨迹（坏片检出 F1 跌到 <strong>50%</strong>），训出来的策略虽然靠 44 条样本勉强凑到 40.0%，动作抖动却飙到全场最差的 <strong>41.1</strong>。RoboData v2.4.4 在 <strong>22.3 秒</strong>内零答案做到 <strong>100% F1</strong>（22/22 坏片全拦、40/40 有效轨全留），@20k 达到 <strong>40.7% ± 6.1%</strong>（较脏数据 <strong>+9.3 pp</strong>，较直接全删 <strong>+8.0 pp</strong>，种子方差最小），并把关节抖动比老 17 规则直接压低 <strong>-22.8%</strong>（31.7 vs 41.1）。<br /><strong>同时老实交代一个顺手挖出来的工程真问题：</strong>为什么还没追上纯净上限（52.0%）？翻出 Parquet 逐帧核算发现，<code>v2.4.4</code> 默认平滑器 <code>Savitzky-Golay (window=5, poly=2)</code> 在面对逐帧正负翻转的极高频 <code>(-1)^t</code> 震荡时，会保留 <strong>37.1%</strong> 的残余抖动（8/40 条轨迹加速度仍偏高）——这直接成了下一版 <code>v2.4.5</code> 升级自适应平滑与平滑后二次复核的明确靶子。<div class="callout-foot">复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；5 组 × 3 种子 (42/102/202) × 50 固定位姿 = 150 次/节点；@20k 配对自助法 95% CI：vs 脏数据 +9.33 pp [0.00, +18.67]（双侧精确 McNemar p=0.0759）；vs 全删 +8.00 pp [-0.67, +16.67]（p=0.1038）；vs 纯净 -11.33 pp（p=0.0331）。</div>
         </div>
       </div>
 
-      <!-- Track 2: 2D PushT -->
+      <!-- Track 2: 2D PushT (v1.6.1 published; v2.4.4 5x3 finishing on L4) -->
       <div class="tab-panel" id="panel-pusht">
+        <div class="callout" style="margin-bottom:18px;"
+             data-zh-html="<strong>实测进度说明：</strong><code>v2.4.4</code> 的 5 组 × 3 种子 2D PushT <code>DiffusionPolicy</code> 补测正在云端 NVIDIA L4 收尾（已完成 9/15 次训练），这里暂保留已验证的 <code>v1.6.1</code> 历史基线，待全部 15/15 跑完后第一时间原位替换成三颗种子完整表与新图。"
+             data-en-html="<strong>Live status:</strong> the <code>v2.4.4</code> 5-arm × 3-seed 2D PushT <code>DiffusionPolicy</code> suite is finishing its final runs on NVIDIA L4 (9/15 done). Verified <code>v1.6.1</code> baseline shown below until all 15 runs land.">
+          <strong>实测进度说明：</strong><code>v2.4.4</code> 的 5 组 × 3 种子 2D PushT <code>DiffusionPolicy</code> 补测正在云端 NVIDIA L4 收尾（已完成 9/15 次训练），这里暂保留已验证的 <code>v1.6.1</code> 历史基线，待全部 15/15 跑完后第一时间原位替换成三颗种子完整表与新图。
+        </div>
         <figure class="figure-box">
           <img class="zoomable" src="../assets/rwb/pusht-2d-benchmark.png" alt="2D PushT 四组模型对比图" loading="lazy" />
         </figure>
@@ -146,7 +153,7 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="处理方式（DiffusionPolicy · 50 场景）" data-en="Training data (DiffusionPolicy · 50 seeds)">处理方式（DiffusionPolicy · 50 场景）</th>
+                <th data-zh="处理方式（v1.6.1 历史基线 · DiffusionPolicy · 50 场景）" data-en="Training data (v1.6.1 baseline · DiffusionPolicy · 50 seeds)">处理方式（v1.6.1 历史基线 · DiffusionPolicy · 50 场景）</th>
                 <th class="num" data-zh="轨迹数" data-en="Eps">轨迹数</th>
                 <th class="num">15k IoU</th>
                 <th class="num">20k IoU</th>
@@ -163,91 +170,123 @@
             </tbody>
           </table>
         </div>
-        <div class="callout" data-zh="换到扩散策略也是一样的趋势：零误删救回 45 条毛刺和 24 条尾差，推块重合度最高到 69.3%（追回纯净上限 88.4%），动作比直接删更稳。" data-en="Same story on DiffusionPolicy: zero good demos dropped, 45 spikes and 24 tail shortfalls rescued, reaching 69.3% peak coverage (88.4% of clean) with lower jitter.">换到扩散策略也是一样的趋势：零误删救回 45 条毛刺和 24 条尾差，推块重合度最高到 69.3%（追回纯净上限 88.4%），动作比直接删更稳。</div>
+        <div class="callout" data-zh="扩散策略下的趋势同样清晰：零误删救回 45 条毛刺和 24 条尾差，推块重合度最高到 69.3%（追回纯净上限 88.4%），动作比直接删更稳。" data-en="Same story on DiffusionPolicy: zero good demos dropped, 45 spikes and 24 tail shortfalls rescued, reaching 69.3% peak coverage (88.4% of clean) with lower jitter.">扩散策略下的趋势同样清晰：零误删救回 45 条毛刺和 24 条尾差，推块重合度最高到 69.3%（追回纯净上限 88.4%），动作比直接删更稳。</div>
       </div>
 
-      <!-- Track 3: Real SO-101 Injected -->
+      <!-- Track 3: Real SO-101 Mixed Faults (v2.4.4 5×3 Blackwell G4 Dual-Rollout) -->
       <div class="tab-panel" id="panel-so101">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/so101-real-benchmark.png" alt="真机 SO-101 四组模型误差对比图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/so101-mixed-3seed-benchmark.png" alt="v2.4.4 真机 SO-101 五组三种子混合故障双窗口对比图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="处理方式（10 条未见真机轨迹）" data-en="Training data (10 held-out real episodes)">处理方式（10 条未见真机轨迹）</th>
-                <th class="num" data-zh="轨迹数" data-en="Eps">轨迹数</th>
-                <th class="num">L1 (°) ↓</th>
-                <th class="num">RMSE (°) ↓</th>
-                <th class="num">p99 (°) ↓</th>
-                <th class="num" data-zh="抖动 ↓" data-en="Jitter ↓">抖动 ↓</th>
+                <th data-zh="v2.4.4 真机 6-DoF 混合故障（Blackwell G4 · 8k × 3 种子）" data-en="v2.4.4 Real 6-DoF mixed faults (Blackwell G4 · 8k × 3 seeds)">v2.4.4 真机 6-DoF 混合故障（Blackwell G4 · 8k × 3 种子）</th>
+                <th class="num" data-zh="留轨迹" data-en="Kept">留轨迹</th>
+                <th class="num" data-zh="整段 L1 (°) ↓" data-en="Full L1 (°) ↓">整段 L1 (°) ↓</th>
+                <th class="num" data-zh="整段抖动 ↓" data-en="Full Acc ↓">整段抖动 ↓</th>
+                <th class="num" data-zh="动作区 L1 (°) ↓" data-en="Active L1 ↓">动作区 L1 (°) ↓</th>
+                <th class="num" data-zh="动作区 p99 ↓" data-en="Active p99 ↓">动作区 p99 ↓</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong data-zh="原始脏数据" data-en="Raw dirty">原始脏数据</strong></td><td class="num">56</td><td class="num">4.40</td><td class="num">7.81</td><td class="num">30.58</td><td class="num">465.1</td></tr>
-              <tr><td><strong data-zh="有问题直接全删" data-en="Drop-only">有问题直接全删</strong></td><td class="num">26</td><td class="num">4.80</td><td class="num">8.09</td><td class="num">31.27</td><td class="num">504.2</td></tr>
-              <tr class="hi"><td><strong data-zh="RoboData 自动修好" data-en="RoboData auto-rescue">RoboData 自动修好</strong></td><td class="num">40</td><td class="num val-ok">4.59</td><td class="num val-ok">7.67</td><td class="num val-ok">29.17</td><td class="num val-ok">492.6</td></tr>
-              <tr><td><strong data-zh="全纯净数据" data-en="Clean data">全纯净数据</strong></td><td class="num">40</td><td class="num">4.32</td><td class="num">7.36</td><td class="num">28.32</td><td class="num">499.0</td></tr>
+              <tr><td><strong data-zh="原始脏数据（62 条）" data-en="Raw dirty (62 eps)">原始脏数据（62 条）</strong></td><td class="num">62</td><td class="num">4.78 ± 0.11</td><td class="num">2,317</td><td class="num">4.93 ± 0.09</td><td class="num">28.5°</td></tr>
+              <tr><td><strong data-zh="有问题直接全删（Drop-Only）" data-en="Drop-only">有问题直接全删（Drop-Only）</strong></td><td class="num">16</td><td class="num">5.35 ± 0.13</td><td class="num">3,106</td><td class="num">5.12 ± 0.10</td><td class="num">32.5°</td></tr>
+              <tr><td><strong data-zh="老 17 规则（漏 12 坏片 + 误删 8）" data-en="Old 17 rules (leaked 12 + 8 FP)">老 17 规则（漏 12 坏片 + 误删 8）</strong></td><td class="num">44</td><td class="num val-hit">5.74 ± 0.30</td><td class="num val-hit">3,130</td><td class="num">5.22 ± 0.14</td><td class="num">30.7°</td></tr>
+              <tr class="hi"><td><strong data-zh="RoboData v2.4.4（100% F1）" data-en="RoboData v2.4.4 (100% F1)">RoboData v2.4.4（100% F1）</strong></td><td class="num">40</td><td class="num val-ok">5.23 ± 0.07</td><td class="num val-ok">2,710</td><td class="num">5.21 ± 0.19</td><td class="num">33.2°</td></tr>
+              <tr><td><strong data-zh="全纯净真机（参考上限）" data-en="Clean real (ceiling)">全纯净真机（参考上限）</strong></td><td class="num">40</td><td class="num">4.61 ± 0.04</td><td class="num">2,312</td><td class="num">4.65 ± 0.05</td><td class="num">26.6°</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout"
-             data-zh-html="<strong>一个很坑人的发现：</strong>只看平均误差（L1）时，脏数据（4.40°）看着居然和纯净数据（4.32°）差不多——像平时考 90 分偶尔交白卷，看中位数根本看不出来。一看真机最怕的<strong>极端大跳变（RMSE 和最差 1%）</strong>，毛刺立刻露馅。对比「直接全删」，RoboData 4 项指标全赢。"
-             data-en-html="<strong>A sneaky takeaway:</strong> open-loop mean L1 alone makes dirty data (4.40°) look close to clean (4.32°). Check tail spikes (<strong>RMSE and worst-1% p99</strong>) and the glitches jump straight out. Against drop-only, RoboData wins all four metrics.">
-          <strong>一个很坑人的发现：</strong>只看平均误差（L1）时，脏数据（4.40°）看着居然和纯净数据（4.32°）差不多——像平时考 90 分偶尔交白卷，看中位数根本看不出来。一看真机最怕的<strong>极端大跳变（RMSE 和最差 1%）</strong>，毛刺立刻露馅。对比「直接全删」，RoboData 4 项指标全赢。
+             data-zh-html="<strong>这组真机实验把一个平时很难察觉的坑测出来了：</strong><code>v2.4.4</code> 用 <strong>5.48 秒</strong>零答案把 22 条真机坏片 <strong>100% 拦下</strong>（评分 55.3 → 97.8），在完整回放（<code>full_span</code>）上<strong>显著击败老 17 规则</strong>（误差低 <strong>-0.52°</strong>、配对 <code>p=0.0023</code>，抖动低 <strong>-13.4%</strong>、<code>p=0.0055</code>），抖动也显著低于直接全删（<strong>-12.7%</strong>，<code>p=0.0075</code>）。<br /><strong>那为什么动作区 L1（5.21°）反而略高于未处理的原盘（4.93°）？</strong>查明原因很有工程价值：这次离线批量脚本对整批 32 条开启了强制滞后对齐，把训练动作提前了 ~3 帧，可离线评测集里的真机标签仍带着 Feetech 舵机原生的 ~3 帧硬件滞后，等于拿「提前 3 帧的预测」去对「滞后 3 帧的标签」，自然产生 +0.25° 表面相位差——反过来实锤了为什么 <code>v2.3+</code> 默认对整批一致的固有微延迟只标蓝标提示、绝不自动平移。<div class='callout-foot'>评测口径：真实双摄 SO-101 (480×640, Blackwell RTX PRO 6000 bf16, 15 次独立训练)，10 条未见真机轨迹双窗口独立重放（active_span 从动作起点重置 / full_span 从第 0 帧重置）。</div>"
+             data-en-html="<strong>A valuable real-hardware finding:</strong> <code>v2.4.4</code> achieved <strong>100% zero-label F1</strong> in <strong>5.48 s</strong> (score 55.3 → 97.8) and significantly beat old 17 rules on full-span rollout (<strong>-0.52°</strong> L1, <code>p=0.0023</code>; <strong>-13.4%</strong> accel, <code>p=0.0055</code>) and drop-only on smoothness (<strong>-12.7%</strong>, <code>p=0.0075</code>).<br /><strong>Why did active-span L1 (5.21°) sit slightly above raw (4.93°)?</strong> Batch-forcing lag alignment shifted 32 training episodes ahead of the ~3-frame native Feetech servo lag still present in un-shifted offline test labels (+0.25° phase offset)—validating why <code>v2.3+</code> cohort calibration flags uniform hardware lag as blue info instead of shifting it.<div class='callout-foot'>Dual-cam real SO-101 (480×640, Blackwell RTX PRO 6000 bf16, 15 runs), independent dual-rollout on 10 held-out real episodes.</div>">
+          <strong>这组真机实验把一个平时很难察觉的坑测出来了：</strong><code>v2.4.4</code> 用 <strong>5.48 秒</strong>零答案把 22 条真机坏片 <strong>100% 拦下</strong>（评分 55.3 → 97.8），在完整回放（<code>full_span</code>）上<strong>显著击败老 17 规则</strong>（误差低 <strong>-0.52°</strong>、配对 <code>p=0.0023</code>，抖动低 <strong>-13.4%</strong>、<code>p=0.0055</code>），抖动也显著低于直接全删（<strong>-12.7%</strong>，<code>p=0.0075</code>）。<br /><strong>那为什么动作区 L1（5.21°）反而略高于未处理的原盘（4.93°）？</strong>查明原因很有工程价值：这次离线批量脚本对整批 32 条开启了强制滞后对齐，把训练动作提前了 ~3 帧，可离线评测集里的真机标签仍带着 Feetech 舵机原生的 ~3 帧硬件滞后，等于拿「提前 3 帧的预测」去对「滞后 3 帧的标签」，自然产生 +0.25° 表面相位差——反过来实锤了为什么 <code>v2.3+</code> 默认对整批一致的固有微延迟只标蓝标提示、绝不自动平移。<div class="callout-foot">评测口径：真实双摄 SO-101 (480×640, Blackwell RTX PRO 6000 bf16, 15 次独立训练)，10 条未见真机轨迹双窗口独立重放（active_span 从动作起点重置 / full_span 从第 0 帧重置）。</div>
         </div>
       </div>
 
-      <!-- Track 4: Native Real SO-101 -->
+      <!-- Track 4: Native Real SO-101 (v2.4.4 Zero-Injection 2×3 Blackwell G4 Dual-Rollout) -->
       <div class="tab-panel" id="panel-native">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/so101-native-3seed-benchmark.png" alt="零注噪真机 SO-101 三种子双窗口对比图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/so101-native-3seed-benchmark.png" alt="v2.4.4 零注噪真机 SO-101 三种子双窗口对比图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="评测窗口（零人工注噪 · 8k 步 × 3 种子）" data-en="Window (zero synthetic faults · 8k × 3 seeds)">评测窗口（零人工注噪 · 8k 步 × 3 种子）</th>
+                <th data-zh="零注噪真机双窗口（Blackwell G4 · 3 种子 × 10 条未见轨）" data-en="Zero-injection real SO-101 (Blackwell G4 · 3 seeds × 10 eps)">零注噪真机双窗口（Blackwell G4 · 3 种子 × 10 条未见轨）</th>
                 <th class="num" data-zh="原盘直接训" data-en="Native raw">原盘直接训</th>
-                <th class="num" data-zh="RoboData 洗完" data-en="Cleaned">RoboData 洗完</th>
-                <th class="num" data-zh="变化 ↓" data-en="Delta ↓">变化 ↓</th>
-                <th class="num" data-zh="3 次赢几次" data-en="Seeds won">3 次赢几次</th>
+                <th class="num" data-zh="v2.4.4 洗完" data-en="v2.4.4 cleaned">v2.4.4 洗完</th>
+                <th class="num" data-zh="配对变化 ↓" data-en="Paired delta ↓">配对变化 ↓</th>
+                <th class="num" data-zh="配对胜率 / p 值" data-en="Win rate / p">配对胜率 / p 值</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="hi"><td><strong data-zh="动作区间 · 平均误差 L1 (°)" data-en="Active span · Mean L1 (°)">动作区间 · 平均误差 L1 (°)</strong></td><td class="num">4.67 ± 0.10</td><td class="num val-ok">4.58 ± 0.03</td><td class="num val-ok">-0.09° (p=0.080)</td><td class="num val-ok">3 / 3</td></tr>
-              <tr class="hi"><td><strong data-zh="动作区间 · 均方根 RMSE (°)" data-en="Active span · RMSE (°)">动作区间 · 均方根 RMSE (°)</strong></td><td class="num">7.43 ± 0.16</td><td class="num val-ok">7.31 ± 0.19</td><td class="num val-ok">-0.12° (p=0.045)</td><td class="num val-ok">3 / 3</td></tr>
-              <tr class="hi"><td><strong data-zh="动作区间 · 最差 1% 跳变 (°)" data-en="Active span · Global p99 (°)">动作区间 · 最差 1% 跳变 (°)</strong></td><td class="num">27.34 ± 0.73</td><td class="num val-ok">26.59 ± 0.64</td><td class="num val-ok">-0.75°</td><td class="num val-ok">3 / 3</td></tr>
-              <tr class="hi"><td><strong data-zh="动作区间 · 抖动 Accel RMS" data-en="Active span · Accel RMS">动作区间 · 抖动 Accel RMS</strong></td><td class="num">912.7 ± 95.6</td><td class="num val-ok">881.0 ± 108.6</td><td class="num val-ok">-3.5% (p=0.017)</td><td class="num val-ok">3 / 3</td></tr>
-              <tr><td><strong data-zh="整段含静止 · 平均误差 L1 (°)" data-en="Full untrimmed · Mean L1 (°)">整段含静止 · 平均误差 L1 (°)</strong></td><td class="num">4.36 ± 0.09</td><td class="num">4.55 ± 0.03</td><td class="num val-hit">+0.19° (p=0.0017)</td><td class="num">0 / 3</td></tr>
-              <tr><td><strong data-zh="整段含静止 · 抖动 Accel RMS" data-en="Full untrimmed · Accel RMS">整段含静止 · 抖动 Accel RMS</strong></td><td class="num">839.4 ± 67.4</td><td class="num val-ok">800.3 ± 96.2</td><td class="num val-ok">-4.7% (p=0.0071)</td><td class="num val-ok">3 / 3</td></tr>
+              <tr><td><strong data-zh="@4k 动作区间 · 平均误差 L1 / p99 (°)" data-en="@4k Active span · L1 / p99 (°)">@4k 动作区间 · 平均误差 L1 / p99 (°)</strong></td><td class="num">4.84 / 28.9</td><td class="num val-ok">4.77 / 27.4</td><td class="num val-ok">-0.07° / -1.5°</td><td class="num">15/30 (p=0.56)</td></tr>
+              <tr class="hi"><td><strong data-zh="@4k 动作区间 · 抖动 Accel RMS" data-en="@4k Active span · Accel RMS">@4k 动作区间 · 抖动 Accel RMS</strong></td><td class="num">2,179</td><td class="num val-ok">1,912</td><td class="num val-ok">-12.3% (-267)</td><td class="num val-ok">22/30 (p=0.0020)</td></tr>
+              <tr><td><strong data-zh="@8k 动作区间 · 平均误差 L1 (°)" data-en="@8k Active span · Mean L1 (°)">@8k 动作区间 · 平均误差 L1 (°)</strong></td><td class="num">4.55</td><td class="num">4.70</td><td class="num">+0.16°</td><td class="num">15/30 (p=0.37 NS)</td></tr>
+              <tr><td><strong data-zh="@8k 动作区间 · 抖动 Accel RMS" data-en="@8k Active span · Accel RMS">@8k 动作区间 · 抖动 Accel RMS</strong></td><td class="num">1,913</td><td class="num">2,074</td><td class="num">+8.4%</td><td class="num">13/30 (p=0.24 NS)</td></tr>
+              <tr><td><strong data-zh="@8k 整段含静止 · 平均误差 L1 (°)" data-en="@8k Full untrimmed · Mean L1 (°)">@8k 整段含静止 · 平均误差 L1 (°)</strong></td><td class="num">4.49</td><td class="num">5.07</td><td class="num val-hit">+0.59°</td><td class="num">6/30 (p=5.5e-5)</td></tr>
+              <tr><td><strong data-zh="@8k 整段含静止 · 抖动 Accel RMS" data-en="@8k Full untrimmed · Accel RMS">@8k 整段含静止 · 抖动 Accel RMS</strong></td><td class="num">2,219</td><td class="num">2,848</td><td class="num val-hit">+28.4%</td><td class="num">7/30 (p=0.0003)</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout"
-             data-zh-html="<strong>正反面都摆出来：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，40 条全留，只修掉 <strong>3 处原生毛刺</strong>、裁掉 <strong>1,320 帧头尾发呆</strong>（-13.7%）。看机械臂真正在干活的那一段，3 颗种子全部误差更低、更稳；但如果把 ~13% 静止发呆一起打分，没裁剪的原盘更擅长「开头乖乖坐着不动」。实用经验：如果真机部署需要先静止等触发，裁剪时留 5 帧缓冲边就行。<div class='callout-foot'>另附只读扫 30 条真实触觉集 TAPTIC：2.5 秒找出 27/30 条里的 98 处孤立单帧毛刺（均分 55.0 → 80.7，5 条连续多帧异常保守不动）。</div>"
-             data-en-html="<strong>Both sides in the open:</strong> on unmodified official <code>lerobot/svla_so101_pickplace</code> (40/40 kept, 3 real spikes fixed, 1,320 idle border frames trimmed), cleaned policies beat raw on all 3/3 seeds inside the active motion window. On untrimmed full clips, raw sits slightly tighter along the ~13% motionless borders, though cleaned stays smoother (-4.7%). Tip: keep a ~5-frame margin if your arm waits motionless for a trigger.<div class='callout-foot'>Bonus read-only TAPTIC haptic audit (30 real eps): 98 isolated single-frame spikes flagged in 2.5 s (score 55.0 → 80.7; 5 multi-frame anomalies left untouched).</div>">
-          <strong>正反面都摆出来：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，40 条全留，只修掉 <strong>3 处原生毛刺</strong>、裁掉 <strong>1,320 帧头尾发呆</strong>（-13.7%）。看机械臂真正在干活的那一段，3 颗种子全部误差更低、更稳；但如果把 ~13% 静止发呆一起打分，没裁剪的原盘更擅长「开头乖乖坐着不动」。实用经验：如果真机部署需要先静止等触发，裁剪时留 5 帧缓冲边就行。<div class="callout-foot">另附只读扫 30 条真实触觉集 TAPTIC：2.5 秒找出 27/30 条里的 98 处孤立单帧毛刺（均分 55.0 → 80.7，5 条连续多帧异常保守不动）。</div>
+             data-zh-html="<strong>正反两面全摆桌面：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，<code>v2.4.4</code> 用 <strong>4.84 秒</strong>（首屏 49.8 ms）群体校准后 40/40 全留、评分 <strong>89.8 → 100.0</strong>、修掉 3 处原生毛刺、裁掉 <strong>-13.7%</strong> 头尾发呆帧（9,664 → 8,344）。训练前半程（<strong>@4k</strong>），洗完的数据在真正干活的动作区更稳，抖动显著压低 <strong>-12.3%</strong>（双侧 Wilcoxon <code>p=0.0020</code>，22/30 轨胜出），L1 与 p99 也同步更低；训满到 <strong>@8k</strong> 时，原盘在动作区追成统计打平（<code>p=0.37</code>），而在「带 ~13% 静止头尾」的整段评分里，没裁剪的原盘明显更擅长开头静坐不动（<code>+0.59°</code>）。实用建议很直接：<strong>如果真机部署需要先静止等触发，裁剪时留 5 帧缓冲边，别切太紧。</strong>"
+             data-en-html="<strong>Both sides in the open:</strong> on unmodified official <code>lerobot/svla_so101_pickplace</code>, <code>v2.4.4</code> cohort calibration kept 40/40 (score <strong>89.8 → 100.0</strong> in <strong>4.84 s</strong>), fixed 3 real spikes, and trimmed <strong>-13.7%</strong> idle borders. At <strong>@4k</strong>, cleaned policies converged significantly smoother inside the active motion window (<strong>-12.3%</strong> accel, two-sided Wilcoxon <code>p=0.0020</code>, 22/30 wins) with lower L1 and p99. By <strong>@8k</strong>, raw catches up to a statistical tie on active span (<code>p=0.37</code>) and stays tighter along the ~13% motionless borders (<code>+0.59°</code>). Practical rule: <strong>keep a ~5-frame margin if your arm waits motionless for a trigger.</strong>">
+          <strong>正反两面全摆桌面：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，<code>v2.4.4</code> 用 <strong>4.84 秒</strong>（首屏 49.8 ms）群体校准后 40/40 全留、评分 <strong>89.8 → 100.0</strong>、修掉 3 处原生毛刺、裁掉 <strong>-13.7%</strong> 头尾发呆帧（9,664 → 8,344）。训练前半程（<strong>@4k</strong>），洗完的数据在真正干活的动作区更稳，抖动显著压低 <strong>-12.3%</strong>（双侧 Wilcoxon <code>p=0.0020</code>，22/30 轨胜出），L1 与 p99 也同步更低；训满到 <strong>@8k</strong> 时，原盘在动作区追成统计打平（<code>p=0.37</code>），而在「带 ~13% 静止头尾」的整段评分里，没裁剪的原盘明显更擅长开头静坐不动（<code>+0.59°</code>）。实用建议很直接：<strong>如果真机部署需要先静止等触发，裁剪时留 5 帧缓冲边，别切太紧。</strong>
         </div>
       </div>
 
-      <!-- Track 5: Export Speed & v2.2+ QC F1 -->
+      <!-- Track 5 (NEW): Native Real Tactile Dexterous TAPTIC (v2.4.4 2×3 T4) -->
+      <div class="tab-panel" id="panel-taptic">
+        <figure class="figure-box">
+          <img class="zoomable" src="../assets/rwb/taptic-native-3seed-benchmark.png" alt="v2.4.4 零注噪真实触觉灵巧手 TAPTIC 三种子对比图" loading="lazy" />
+        </figure>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-zh="零注噪真实触觉灵巧手 TAPTIC（Franka 6D + xHand 12D · 6k × 3 种子）" data-en="Zero-injection real tactile TAPTIC (Franka 6D + xHand 12D · 6k × 3 seeds)">零注噪真实触觉灵巧手 TAPTIC（Franka 6D + xHand 12D · 6k × 3 种子）</th>
+                <th class="num" data-zh="原盘 Raw" data-en="Native Raw">原盘 Raw</th>
+                <th class="num" data-zh="v2.4.4 修复" data-en="v2.4.4 Cleaned">v2.4.4 修复</th>
+                <th class="num" data-zh="差值" data-en="Delta">差值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hi"><td><strong data-zh="无损体检与修复（24 条训练轨 · 27.7 s）" data-en="Read-only QC &amp; repair (24 train eps · 27.7 s)">无损体检与修复（24 条训练轨 · 27.7 s）</strong></td><td class="num">53.9 分 (22 硬错)</td><td class="num val-ok">88.1 分 (4 硬错)</td><td class="num val-ok">修回 87 处真实触觉毛刺</td></tr>
+              <tr><td><strong data-zh="@6k 原始测试集 · 全 18 维平均 L1 ↓" data-en="@6k Raw test · All 18D L1 ↓">@6k 原始测试集 · 全 18 维平均 L1 ↓</strong></td><td class="num">0.0583</td><td class="num">0.0591</td><td class="num">+0.0008（统计打平）</td></tr>
+              <tr><td><strong data-zh="@6k 去毛刺状态测试集 · 全 18 维平均 L1 ↓" data-en="@6k Clean-state test · All 18D L1 ↓">@6k 去毛刺状态测试集 · 全 18 维平均 L1 ↓</strong></td><td class="num">0.0572</td><td class="num">0.0581</td><td class="num">+0.0009（Seed 202 胜）</td></tr>
+              <tr><td><strong data-zh="拆分 · Franka 6-DoF 机械臂末端 L1 ↓" data-en="Breakdown · Franka 6-DoF EE L1 ↓">拆分 · Franka 6-DoF 机械臂末端 L1 ↓</strong></td><td class="num">0.0286</td><td class="num val-ok">0.0287</td><td class="num val-ok">+0.0001（零代价）</td></tr>
+              <tr><td><strong data-zh="拆分 · xHand 12-DoF 灵巧手指 L1 ↓" data-en="Breakdown · xHand 12-DoF fingers L1 ↓">拆分 · xHand 12-DoF 灵巧手指 L1 ↓</strong></td><td class="num">0.0715</td><td class="num">0.0728</td><td class="num">+0.0013</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"
+             data-zh-html="<strong>给触觉灵巧手数据做一次完全不注噪的真机压力测试：</strong>直接拉公开的 <code>TAPTIC</code> 真实 10 Hz 灵巧手夹取数据集（6 维臂端 + 12 维灵巧手 + 15 维指尖触觉力，24 条训 / 6 条未见测）。<code>v2.4.4</code> 在 <strong>27.7 秒</strong>（首屏 231 ms）内 24/24 全留，从 22/24 条里自动修掉 <strong>87 处真实触觉传感器单帧突刺</strong>（均分 53.9 → 88.1）。下游 3 颗种子训完两边基本打平（Seed 202 下 <code>v2.4.4</code> 0.0549 小胜原盘 0.0552）：拆分维度看得很明白——<strong>修触觉毛刺对 Franka 臂端几乎零代价（0.0287 vs 0.0286）</strong>，但批量自动平滑会把 10 Hz 灵巧指尖的利落捏合磨软一点点（手指 L1 +0.0013）。所以给灵巧手玩家的实操结论很省心：<strong>放心开毛刺修复，平滑默认留给手动按需勾选。</strong>"
+             data-en-html="<strong>Zero-injection stress test on real tactile dexterous demos (<code>TAPTIC</code>, 10 Hz, 24 train / 6 held-out):</strong> <code>v2.4.4</code> kept 24/24 in <strong>27.7 s</strong> (Stage-1 231 ms) and repaired <strong>87 real tactile force spikes</strong> across 22/24 episodes (score 53.9 → 88.1). Across 3 seeds at 6k, both arms tie statistically (Seed 202: <code>v2.4.4</code> 0.0549 edges raw 0.0552): repairing spikes is zero-cost on the Franka 6-DoF arm (0.0287 vs 0.0286), while indiscriminate batch smoothing slightly softens crisp 10 Hz finger pinches (+0.0013 on xHand). Practical rule: <strong>fix tactile spikes freely; keep smoothing opt-in for dexterous hands.</strong>">
+          <strong>给触觉灵巧手数据做一次完全不注噪的真机压力测试：</strong>直接拉公开的 <code>TAPTIC</code> 真实 10 Hz 灵巧手夹取数据集（6 维臂端 + 12 维灵巧手 + 15 维指尖触觉力，24 条训 / 6 条未见测）。<code>v2.4.4</code> 在 <strong>27.7 秒</strong>（首屏 231 ms）内 24/24 全留，从 22/24 条里自动修掉 <strong>87 处真实触觉传感器单帧突刺</strong>（均分 53.9 → 88.1）。下游 3 颗种子训完两边基本打平（Seed 202 下 <code>v2.4.4</code> 0.0549 小胜原盘 0.0552）：拆分维度看得很明白——<strong>修触觉毛刺对 Franka 臂端几乎零代价（0.0287 vs 0.0286）</strong>，但批量自动平滑会把 10 Hz 灵巧指尖的利落捏合磨软一点点（手指 L1 +0.0013）。所以给灵巧手玩家的实操结论很省心：<strong>放心开毛刺修复，平滑默认留给手动按需勾选。</strong>
+        </div>
+      </div>
+
+      <!-- Track 6: Export Speed & v2.4.4 QC F1 -->
       <div class="tab-panel" id="panel-speed">
         <div class="table-wrap" style="margin-bottom:18px;">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="v2.2+ 实测项（12 秒本地脚本可一键复现）" data-en="v2.2+ measured check (12s local benchmark)">v2.2+ 实测项（12 秒本地脚本可一键复现）</th>
+                <th data-zh="v2.4.4 实测项（云端 + 本地全公开复现）" data-en="v2.4.4 measured check (cloud + local reproducible)">v2.4.4 实测项（云端 + 本地全公开复现）</th>
                 <th data-zh="实测结果" data-en="Measured">实测结果</th>
                 <th data-zh="备注" data-en="Notes">备注</th>
               </tr>
             </thead>
             <tbody>
+              <tr class="hi"><td><strong data-zh="4 种格式转 LeRobot v3.0（T4 NVENC · 640×480）" data-en="4 formats → LeRobot v3.0 (T4 NVENC · 640×480)">4 种格式转 LeRobot v3.0（T4 NVENC · 640×480）</strong></td><td class="val-ok">92.4–111.9 img/s · 0.000 s 漂移</td><td data-zh="HDF5 98.8 / RLDS 104.0 / MCAP 92.4 / ROS1 bag 111.9（较 v1.6.1 提速 1.7–2.1×），官方回读 400 帧全过" data-en="HDF5 98.8 / RLDS 104.0 / MCAP 92.4 / ROS1 bag 111.9 (1.7–2.1× faster than v1.6.1); official readback PASS">HDF5 98.8 / RLDS 104.0 / MCAP 92.4 / ROS1 bag 111.9（较 v1.6.1 提速 1.7–2.1×），官方回读 400 帧全过</td></tr>
+              <tr><td><strong data-zh="同 4 格式纯 CPU 导出 + 深度扫描（A100 12 vCPU）" data-en="Same 4 formats CPU export + deep scan (A100 12 vCPU)">同 4 格式纯 CPU 导出 + 深度扫描（A100 12 vCPU）</strong></td><td class="val-ok">68.8–102.9 img/s · 111–291 ms</td><td data-zh="HDF5 68.8 / RLDS 76.9 / MCAP 96.1 / ROS1 102.9；四格式均实测零时间漂移" data-en="HDF5 68.8 / RLDS 76.9 / MCAP 96.1 / ROS1 102.9; 0.000 s PTS drift across all four">HDF5 68.8 / RLDS 76.9 / MCAP 96.1 / ROS1 102.9；四格式均实测零时间漂移</td></tr>
               <tr class="hi"><td><strong data-zh="5,000 条双摄 14-DoF 大集秒开（20 万帧）" data-en="5,000-episode dual-cam 14-DoF open (200k frames)">5,000 条双摄 14-DoF 大集秒开（20 万帧）</strong></td><td class="val-ok">1.94 s（提速 25.8×）</td><td data-zh="零拷贝内存视图仅 22.9 MB；40 次批量推送 + 前端矩阵虚拟化" data-en="22.9 MB zero-copy float32 views; 40 batched SSE updates + virtualized UI">零拷贝内存视图仅 22.9 MB；40 次批量推送 + 前端矩阵虚拟化</td></tr>
-              <tr class="hi"><td><strong data-zh="6 项新质检器（滞后/卡停/限位/模糊/曝光/遮挡）" data-en="6 new QC detectors (lag/stall/limit/blur/exposure/occlusion)">6 项新质检器（滞后/卡停/限位/模糊/曝光/遮挡）</strong></td><td class="val-ok">100.0% P / R / F1 (0 FP)</td><td data-zh="含 0–1 帧伺服与 Delta 动作负对照；20/20 滞后一键对齐回 0" data-en="Includes normal servo &amp; Delta controls; 20/20 lags realigned to 0">含 0–1 帧伺服与 Delta 动作负对照；20/20 滞后一键对齐回 0</td></tr>
-              <tr><td><strong data-zh="几何保真平滑（SPARC 改善）" data-en="Geometry-preserving smoothing (SPARC)">几何保真平滑（SPARC 改善）</strong></td><td class="val-ok">-3.151 → -2.439 (+0.713)</td><td data-zh="四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动" data-en="Unit quaternions 1.0 ± 1e-4; binary grippers untouched">四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动</td></tr>
-              <tr><td><strong data-zh="16 核多格式并行导出提速" data-en="16-core multi-format export speedup">16 核多格式并行导出提速</strong></td><td class="val-ok">HDF5 3.12× / v2.1 2.22×</td><td data-zh="LeRobot v3.0 硬链接逻辑导出仅需 ~0.2 s" data-en="Logical LeRobot v3.0 hardlink export finishes in ~0.2 s">LeRobot v3.0 硬链接逻辑导出仅需 ~0.2 s</td></tr>
-              <tr><td><strong data-zh="4 种格式转 LeRobot v3.0（640×480）" data-en="4 source formats → LeRobot v3.0">4 种格式转 LeRobot v3.0（640×480）</strong></td><td class="val-ok">48.6–62.1 img/s · 0.000 s 漂移</td><td data-zh="ALOHA HDF5 / RLDS / ROS 2 MCAP / ROS 1 bag 官方库回读全过" data-en="HDF5, RLDS, MCAP &amp; ROS 1 bag all pass official readback">ALOHA HDF5 / RLDS / ROS 2 MCAP / ROS 1 bag 官方库回读全过</td></tr>
+              <tr class="hi"><td><strong data-zh="23 项规则零答案坏片检出（ALOHA + SO-101）" data-en="23-rule zero-label bad-demo detection (ALOHA + SO-101)">23 项规则零答案坏片检出（ALOHA + SO-101）</strong></td><td class="val-ok">100.0% F1 (TP=22, FP=0, FN=0)</td><td data-zh="同步对比老 17 规则仅 50.0% F1（漏 12 坏片、误删 8 手抖）" data-en="Old 17-rule baseline scored 50.0% F1 on the exact same mixed batch">同步对比老 17 规则仅 50.0% F1（漏 12 坏片、误删 8 手抖）</td></tr>
+              <tr><td><strong data-zh="几何保真平滑（SPARC 改善）与 16 核导出" data-en="Geometry-preserving smoothing &amp; 16-core export">几何保真平滑（SPARC 改善）与 16 核导出</strong></td><td class="val-ok">-3.151 → -2.439 / HDF5 3.12×</td><td data-zh="四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动；LeRobot v3.0 硬链接仅 ~0.2 s" data-en="Unit quaternions 1.0 ± 1e-4; binary grippers untouched; v3.0 hardlink export ~0.2 s">四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动；LeRobot v3.0 硬链接仅 ~0.2 s</td></tr>
             </tbody>
           </table>
         </div>
@@ -263,12 +302,12 @@
     </div>
   </section>
 
-  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.3) -->
+  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.4) -->
   <section class="section tint" id="lab">
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="sec-index" data-zh="02 / 点着玩（v2.4.3 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.3)">02 / 点着玩（v2.4.3 波形沙盒）</div>
+          <div class="sec-index" data-zh="02 / 点着玩（v2.4.4 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.4)">02 / 点着玩（v2.4.4 波形沙盒）</div>
           <h2 class="sec-title" data-zh="自己勾几个毛病，看看曲线、修复叠图和打分怎么变" data-en="Toggle real teleop glitches and watch the curve &amp; repair react">自己勾几个毛病，看看曲线、修复叠图和打分怎么变</h2>
           <p class="sec-desc"
              data-zh="下面是一条浏览器端模拟的 200 帧机械臂轨迹（真实软件本地跑在你的目录上）。试着勾选「单帧窜飞」，再点「一键修好并叠出对比曲线」，或者感受一下 v2.3 新增的「机型固有 3 帧微延迟蓝标不误扣分」。"
@@ -362,7 +401,7 @@
       <div class="sec-header">
         <div>
           <div class="sec-index" data-zh="03 / 踩过的坑" data-en="03 / Engineering Field Notes">03 / 踩过的坑</div>
-          <h2 class="sec-title" data-zh="写到 v2.4.3，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.3">写到 v2.4.3，最值得拿出来讲的 6 个工程取舍</h2>
+          <h2 class="sec-title" data-zh="写到 v2.4.4，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.4">写到 v2.4.4，最值得拿出来讲的 6 个工程取舍</h2>
           <p class="sec-desc" data-zh="很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。" data-en="Every interesting part came from the naive version breaking on real robot logs. Each card links straight to the source file.">很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。</p>
         </div>
       </div>
@@ -523,7 +562,7 @@
 
 <footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>RoboData v2.4.3 · MIT License</div>
+    <div>RoboData v2.4.4 · MIT License</div>
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../workspace/">Shared Workspace</a>
@@ -596,7 +635,7 @@
       if (e.key === "Escape") lb.classList.remove("open");
     });
 
-    // Interactive v2.4.3 waveform + fix overlay lab
+    // Interactive v2.4.4 waveform + fix overlay lab
     const N = 200;
     const W = 560, H = 360;
     const canvas = document.getElementById("trajCanvas");
@@ -854,8 +893,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData v2.4.3 — Catch bad robot demos before training"
-        : "RoboData v2.4.3 — 别等显卡跑了一整晚，才发现数据里混了坏片";
+        ? "RoboData v2.4.4 — Catch bad robot demos before training"
+        : "RoboData v2.4.4 — 别等显卡跑了一整晚，才发现数据里混了坏片";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
