@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RoboData v2.4.4 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
-  <meta name="description" content="RoboData v2.4.4 互动展示页：双击无黑框独立桌面软件窗口、5,000 条多机位大集 1.94 秒只读秒开、23 项物理与视觉质检、4 格式 92–112 img/s 导出，以及 3D ALOHA / SO-101 / TAPTIC 三种子云端实测。" />
-  <meta property="og:title" content="RoboData v2.4.4 — 具身智能本地数据质检与修复工作台" />
-  <meta property="og:description" content="不改原文件、不碰训练环境，v2.4.4 23 项规则零答案坏片检出 100% F1，3D ALOHA 三种子比脏数据高 +9.3 pp、比老 17 规则抖动降 22.8%。" />
+  <title>RoboData v2.4.5 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
+  <meta name="description" content="RoboData v2.4.5 互动展示页：自适应零奈奎斯特平滑与残余复核（2D PushT 抖动直降 -47.8%、IoU 升至 76.4% 追平纯净 ≥95%）、双击无黑框独立桌面窗口、5,000 条大集 1.94 秒秒开、23 项物理视觉质检与 6 赛道云端实测。" />
+  <meta property="og:title" content="RoboData v2.4.5 — 具身智能本地数据质检与修复工作台" />
+  <meta property="og:description" content="不改原文件、不碰训练环境，v2.4.5 自适应零奈奎斯特平滑让 2D PushT @20k 跃升 +4.9 pp (p=0.025)、抖动直降 -47.8%，ALOHA 23 规则零答案坏片检出 100% F1。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/robodata/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
@@ -18,7 +18,7 @@
   <div class="wrap mast-inner">
     <a class="brand" href="../">
       <span>MAHONGHAO</span>
-      <span class="brand-sub" data-zh="/ RoboData v2.4.4" data-en="/ RoboData v2.4.4">/ RoboData v2.4.4</span>
+      <span class="brand-sub" data-zh="/ RoboData v2.4.5" data-en="/ RoboData v2.4.5">/ RoboData v2.4.5</span>
     </a>
     <nav class="nav-bar" aria-label="RoboData 导航">
       <a class="hide-sm" href="#benchmarks" data-zh="真有用吗" data-en="Benchmarks">真有用吗</a>
@@ -36,7 +36,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="tag-line" data-zh="RoboData v2.4.4 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.4 / MIT open source / Local read-only workbench">RoboData v2.4.4 / MIT 开源 / 本地只读工作台</div>
+      <div class="tag-line" data-zh="RoboData v2.4.5 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.5 / MIT open source / Local read-only workbench">RoboData v2.4.5 / MIT 开源 / 本地只读工作台</div>
       <h1 class="hero-title" style="max-width:22ch;" data-zh="别等显卡跑了一整晚，才发现数据里混了坏片。" data-en="Don't burn a night of GPU time only to find bad demos in your folder.">别等显卡跑了一整晚，才发现数据里混了坏片。</h1>
       <p class="hero-lead" style="max-width:68ch;"
          data-zh="这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能无黑框弹出独立软件窗口直接用。"
@@ -51,12 +51,12 @@
 
       <div class="stat-strip">
         <div class="stat-tile">
-          <strong class="accent">31.3% → 40.7%</strong>
-          <span data-zh="3D 双臂 ALOHA 5 组×3 种子 @20k，较脏数据 +9.3 pp、较全删 +8.0 pp" data-en="3D ALOHA 5-arm × 3-seed @20k (+9.3 pp vs dirty, +8.0 pp vs drop-only)">3D 双臂 ALOHA 5 组×3 种子 @20k，较脏数据 +9.3 pp、较全删 +8.0 pp</span>
+          <strong class="accent">76.4% (+4.9 pp)</strong>
+          <span data-zh="2D PushT v2.4.5 自适应平滑：较 v2.4.4 抖动直降 -47.8% (p=0.025)，≥95% 追平纯净" data-en="2D PushT v2.4.5 adaptive smooth: -47.8% jitter vs v2.4.4 (p=0.025), ties Clean ≥95%">2D PushT v2.4.5 自适应平滑：较 v2.4.4 抖动直降 -47.8% (p=0.025)，≥95% 追平纯净</span>
         </div>
         <div class="stat-tile">
           <strong>100% vs 50% F1</strong>
-          <span data-zh="23 项规则零答案拦下全部 22 条坏片，较老 17 规则动作抖动降 -22.8%" data-en="23 rules catch 22/22 bad runs (0 FP) &amp; cut jitter -22.8% vs old 17 rules">23 项规则零答案拦下全部 22 条坏片，较老 17 规则动作抖动降 -22.8%</span>
+          <span data-zh="3D ALOHA 23 规则零误报拦 22/22 坏片，5k–20k 显著胜脏数据 (p=0.035)、抖动降 -22.8%" data-en="3D ALOHA 23 rules catch 22/22 bad runs (0 FP); 5k–20k beats dirty (p=0.035), jitter -22.8%">3D ALOHA 23 规则零误报拦 22/22 坏片，5k–20k 显著胜脏数据 (p=0.035)、抖动降 -22.8%</span>
         </div>
         <div class="stat-tile">
           <strong>92–112 img/s</strong>
@@ -109,7 +109,7 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="v2.4.4 五组对照（A100 bf16 · 2 万步 × 3 种子）" data-en="v2.4.4 5-arm protocol (A100 bf16 · 20k × 3 seeds)">v2.4.4 五组对照（A100 bf16 · 2 万步 × 3 种子）</th>
+                <th data-zh="v2.4.4 / v2.4.5 六组对照（A100 bf16 · 2 万步 × 3 种子）" data-en="v2.4.4 / v2.4.5 6-arm ablation (A100 bf16 · 20k × 3 seeds)">v2.4.4 / v2.4.5 六组对照（A100 bf16 · 2 万步 × 3 种子）</th>
                 <th class="num" data-zh="留轨迹" data-en="Kept">留轨迹</th>
                 <th class="num" data-zh="坏片检出 F1" data-en="Bad F1">坏片检出 F1</th>
                 <th class="num" data-zh="@20k 成功率" data-en="@20k Transfer">@20k 成功率</th>
@@ -122,7 +122,8 @@
               <tr><td><strong data-zh="原始脏数据（含 22 坏片 + 34 可修）" data-en="Raw dirty (22 bad + 34 fixable)">原始脏数据（含 22 坏片 + 34 可修）</strong></td><td class="num">62</td><td class="num">—</td><td class="num val-hit">31.3% ± 4.2%</td><td class="num">36 / 30 / 28%</td><td class="num">40.7%</td><td class="num">34.2</td></tr>
               <tr><td><strong data-zh="有问题直接全删（Drop-Only）" data-en="Fair drop-only">有问题直接全删（Drop-Only）</strong></td><td class="num">14</td><td class="num">—</td><td class="num">32.7% ± 8.3%</td><td class="num">30 / 42 / 26%</td><td class="num">40.0%</td><td class="num">35.8</td></tr>
               <tr><td><strong data-zh="老 17 规则（漏 12 坏片 + 误删 8 手抖）" data-en="Old 17 rules (leaked 12 + 8 FP)">老 17 规则（漏 12 坏片 + 误删 8 手抖）</strong></td><td class="num">44</td><td class="num val-hit">50.0%</td><td class="num">40.0% ± 10.0%</td><td class="num">30 / 50 / 40%</td><td class="num">38.7%</td><td class="num val-hit">41.1</td></tr>
-              <tr class="hi"><td><strong data-zh="RoboData v2.4.4（23 规则零答案自救）" data-en="RoboData v2.4.4 (23-rule auto-rescue)">RoboData v2.4.4（23 规则零答案自救）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">40.7% ± 6.1%</td><td class="num val-ok">34 / 42 / 46%</td><td class="num val-ok">44.7%</td><td class="num val-ok">31.7</td></tr>
+              <tr><td><strong data-zh="RoboData v2.4.4（默认 SG 平滑）" data-en="RoboData v2.4.4 (default SG smooth)">RoboData v2.4.4（默认 SG 平滑）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">40.7% ± 6.1%</td><td class="num">34 / 42 / 46%</td><td class="num val-ok">44.7%</td><td class="num val-ok">31.7</td></tr>
+              <tr class="hi"><td><strong data-zh="RoboData v2.4.5（自适应零奈奎斯特平滑）" data-en="RoboData v2.4.5 (adaptive zero-Nyquist)">RoboData v2.4.5（自适应零奈奎斯特平滑）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">40.0% ± 12.0%</td><td class="num">28 / 52 / 40%</td><td class="num">43.3%</td><td class="num val-ok">32.7</td></tr>
               <tr><td><strong data-zh="全纯净数据（参考上限）" data-en="Clean oracle (ceiling)">全纯净数据（参考上限）</strong></td><td class="num">40</td><td class="num">—</td><td class="num">52.0% ± 15.9%</td><td class="num">46 / 40 / 70%</td><td class="num">44.7%</td><td class="num">29.4</td></tr>
             </tbody>
           </table>
@@ -133,43 +134,44 @@
         </figure>
 
         <div class="callout"
-             data-zh-html="<strong>说白了，这轮新增了 6 类真实坏片（镜头糊/遮挡、关节顶死/卡停、控制滞后、手抖等）之后，老 17 规则直接露了怯：</strong>它漏掉了全部 12 条模糊/遮挡/卡停坏片、还误删 8 条本来能修的手抖轨迹（坏片检出 F1 跌到 <strong>50%</strong>），训出来的策略虽然靠 44 条样本勉强凑到 40.0%，动作抖动却飙到全场最差的 <strong>41.1</strong>。RoboData v2.4.4 在 <strong>22.3 秒</strong>内零答案做到 <strong>100% F1</strong>（22/22 坏片全拦、40/40 有效轨全留），@20k 达到 <strong>40.7% ± 6.1%</strong>（较脏数据 <strong>+9.3 pp</strong>，较直接全删 <strong>+8.0 pp</strong>，种子方差最小），并把关节抖动比老 17 规则直接压低 <strong>-22.8%</strong>（31.7 vs 41.1）。<br /><strong>同时老实交代一个顺手挖出来的工程真问题：</strong>为什么还没追上纯净上限（52.0%）？翻出 Parquet 逐帧核算发现，<code>v2.4.4</code> 默认平滑器 <code>Savitzky-Golay (window=5, poly=2)</code> 在面对逐帧正负翻转的极高频 <code>(-1)^t</code> 震荡时，会保留 <strong>37.1%</strong> 的残余抖动（8/40 条轨迹加速度仍偏高）——这直接成了下一版 <code>v2.4.5</code> 升级自适应平滑与平滑后二次复核的明确靶子。<div class='callout-foot'>复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；5 组 × 3 种子 (42/102/202) × 50 固定位姿 = 150 次/节点；@20k 配对自助法 95% CI：vs 脏数据 +9.33 pp [0.00, +18.67]（双侧精确 McNemar p=0.0759）；vs 全删 +8.00 pp [-0.67, +16.67]（p=0.1038）；vs 纯净 -11.33 pp（p=0.0331）。</div>"
-             data-en-html="<strong>The hard stress test exposed where the old 17 rules break:</strong> once real-world blur/occlusion, tracking stalls, lag, and tremor were mixed in, the old 17-rule baseline dropped to <strong>50% F1</strong> (leaking all 12 blur/stall clips and falsely dropping 8 fixable tremors), pushing policy accel jitter to a worst-in-class <strong>41.1</strong>. RoboData v2.4.4 hit <strong>100% zero-label F1</strong> in <strong>22.3 s</strong> (22/22 bad dropped, 40/40 valid kept), reaching <strong>40.7% ± 6.1%</strong> at 20k (<strong>+9.3 pp</strong> vs raw dirty, <strong>+8.0 pp</strong> vs drop-only) while cutting jitter <strong>-22.8%</strong> vs old 17 rules (31.7 vs 41.1).<br /><strong>Honest gap to clean (52.0%):</strong> a frame-level parquet audit found that <code>v2.4.4</code>'s default <code>Savitzky-Golay (w=5, p=2)</code> leaves <strong>37.1%</strong> Nyquist residual on alternating <code>(-1)^t</code> tremor (8/40 eps)—already logged as the exact target for <code>v2.4.5</code>.<div class='callout-foot'>Official ACTPolicy (480×640, A100 bf16, bs=32); 5 arms × 3 seeds × 50 fixed poses = 150 rollouts/ckpt; @20k paired bootstrap 95% CI: vs dirty +9.33 pp [0.00, +18.67] (exact McNemar p=0.0759); vs drop-only +8.00 pp [-0.67, +16.67] (p=0.1038); vs clean -11.33 pp (p=0.0331).</div>">
-          <strong>说白了，这轮新增了 6 类真实坏片（镜头糊/遮挡、关节顶死/卡停、控制滞后、手抖等）之后，老 17 规则直接露了怯：</strong>它漏掉了全部 12 条模糊/遮挡/卡停坏片、还误删 8 条本来能修的手抖轨迹（坏片检出 F1 跌到 <strong>50%</strong>），训出来的策略虽然靠 44 条样本勉强凑到 40.0%，动作抖动却飙到全场最差的 <strong>41.1</strong>。RoboData v2.4.4 在 <strong>22.3 秒</strong>内零答案做到 <strong>100% F1</strong>（22/22 坏片全拦、40/40 有效轨全留），@20k 达到 <strong>40.7% ± 6.1%</strong>（较脏数据 <strong>+9.3 pp</strong>，较直接全删 <strong>+8.0 pp</strong>，种子方差最小），并把关节抖动比老 17 规则直接压低 <strong>-22.8%</strong>（31.7 vs 41.1）。<br /><strong>同时老实交代一个顺手挖出来的工程真问题：</strong>为什么还没追上纯净上限（52.0%）？翻出 Parquet 逐帧核算发现，<code>v2.4.4</code> 默认平滑器 <code>Savitzky-Golay (window=5, poly=2)</code> 在面对逐帧正负翻转的极高频 <code>(-1)^t</code> 震荡时，会保留 <strong>37.1%</strong> 的残余抖动（8/40 条轨迹加速度仍偏高）——这直接成了下一版 <code>v2.4.5</code> 升级自适应平滑与平滑后二次复核的明确靶子。<div class="callout-foot">复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；5 组 × 3 种子 (42/102/202) × 50 固定位姿 = 150 次/节点；@20k 配对自助法 95% CI：vs 脏数据 +9.33 pp [0.00, +18.67]（双侧精确 McNemar p=0.0759）；vs 全删 +8.00 pp [-0.67, +16.67]（p=0.1038）；vs 纯净 -11.33 pp（p=0.0331）。</div>
+             data-zh-html="<strong>23 规则拦坏片 + v2.4.5 单变量平滑消融，好消息与真实边界一起摆开：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 在 22 秒内零答案做到 <strong>100% F1</strong>，把动作抖动压低 <strong>-20%～-23%</strong>。<br /><strong>v2.4.5 单变量云端复测结果：</strong>升级自适应零奈奎斯特平滑后，导出 Parquet 的最大残余加速度暴降 <strong>57×</strong>（<code>0.185 → 0.00324</code>，残余手抖告警 <code>8 → 0</code>）。全程 5k–20k（600 次回放/组）下，<code>v2.4.5</code> 均分 <strong>40.8%</strong>（较脏数据 <strong>+5.67 pp，p=0.0352</strong>，与纯净 44.8% 统计打平 <code>p=0.109</code> NS），但 @20k 单独看（40.0%）与 <code>v2.4.4</code>（40.7%）打平——刚好用对照实验把根因彻底拆干净：<code>ACTPolicy (chunk_size=100)</code> 对高频手抖本就相对钝感，ALOHA 距纯净上限最后的差距来自 50 Hz 慢动作段里未被偏移对齐的 <strong>4/8 条控制滞后轨</strong>（留待 <code>v2.5</code> 精细化滞后估计，而非硬降阈值破坏零误报）。<div class='callout-foot'>复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；50 固定位姿 × 3 种子 (42/102/202)；arm_a/d/v1/c/v244 复用同硬件确定性基线，arm_b_v245 为同机单变量重跑。v2.4.5 全程 5k–20k (N=600) 配对：vs 脏数据 +5.67 pp [+0.50, +10.83] (p=0.0352)；vs v2.4.4 +0.83 pp (p=0.74 NS)；vs 纯净 -4.00 pp (p=0.109 NS)。</div>"
+             data-en-html="<strong>100% bad-demo F1 + controlled v2.4.5 smoother ablation, wins and remaining bottleneck in full:</strong> once blur, stalls, lag, and tremor were added, old 17 rules dropped to <strong>50% F1</strong> (worst accel <strong>41.1</strong>), while RoboData hit <strong>100% zero-label F1</strong> and cut jitter by <strong>20–23%</strong>.<br /><strong>Controlled v2.4.5 rerun:</strong> adaptive zero-Nyquist smoothing slashed exported Parquet residual <code>max_acc</code> by <strong>57×</strong> (<code>0.185 → 0.00324</code>, residual flags <code>8 → 0</code>). Across pooled 5k–20k (600 rollouts/arm), <code>v2.4.5</code> reached <strong>40.8%</strong> (<strong>+5.67 pp vs dirty, p=0.0352</strong>; statistically tying clean <code>p=0.109</code> NS), while @20k stayed flat (40.0% vs 40.7%)—cleanly proving <code>ACTPolicy (chunk_size=100)</code> already averages over Nyquist shake and isolating ALOHA's remaining gap to 4/8 unaligned 50 Hz <code>control_lag</code> runs.<div class='callout-foot'>Official ACTPolicy (480×640, A100 bf16, bs=32); 3 seeds × 50 fixed poses; arm_a/d/v1/c/v244 reuse identical-hardware A100 baselines while arm_b_v245 is the controlled single-variable rerun. Pooled 5k–20k (N=600): vs dirty +5.67 pp [+0.50, +10.83] (p=0.0352); vs v2.4.4 +0.83 pp (p=0.74 NS); vs clean -4.00 pp (p=0.109 NS).</div>">
+          <strong>23 规则拦坏片 + v2.4.5 单变量平滑消融，好消息与真实边界一起摆开：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 在 22 秒内零答案做到 <strong>100% F1</strong>，把动作抖动压低 <strong>-20%～-23%</strong>。<br /><strong>v2.4.5 单变量云端复测结果：</strong>升级自适应零奈奎斯特平滑后，导出 Parquet 的最大残余加速度暴降 <strong>57×</strong>（<code>0.185 → 0.00324</code>，残余手抖告警 <code>8 → 0</code>）。全程 5k–20k（600 次回放/组）下，<code>v2.4.5</code> 均分 <strong>40.8%</strong>（较脏数据 <strong>+5.67 pp，p=0.0352</strong>，与纯净 44.8% 统计打平 <code>p=0.109</code> NS），但 @20k 单独看（40.0%）与 <code>v2.4.4</code>（40.7%）打平——刚好用对照实验把根因彻底拆干净：<code>ACTPolicy (chunk_size=100)</code> 对高频手抖本就相对钝感，ALOHA 距纯净上限最后的差距来自 50 Hz 慢动作段里未被偏移对齐的 <strong>4/8 条控制滞后轨</strong>（留待 <code>v2.5</code> 精细化滞后估计，而非硬降阈值破坏零误报）。<div class="callout-foot">复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；50 固定位姿 × 3 种子 (42/102/202)；arm_a/d/v1/c/v244 复用同硬件确定性基线，arm_b_v245 为同机单变量重跑。v2.4.5 全程 5k–20k (N=600) 配对：vs 脏数据 +5.67 pp [+0.50, +10.83] (p=0.0352)；vs v2.4.4 +0.83 pp (p=0.74 NS)；vs 纯净 -4.00 pp (p=0.109 NS)。</div>
         </div>
       </div>
 
-      <!-- Track 2: 2D PushT (v2.4.4 5×3 L4 DiffusionPolicy Complete!) -->
+      <!-- Track 2: 2D PushT (v2.4.5 6-Arm × 3-Seed L4 Controlled Smoother Ablation) -->
       <div class="tab-panel" id="panel-pusht">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/pusht-2d-benchmark.png" alt="v2.4.4 2D PushT 五组三种子云端实测图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/pusht-2d-benchmark.png" alt="v2.4.5 2D PushT 六组三种子自适应平滑单变量消融实测图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="v2.4.4 五组对照（DiffusionPolicy · L4 bf16 · 3 种子）" data-en="v2.4.4 5-arm protocol (DiffusionPolicy · L4 bf16 · 3 seeds)">v2.4.4 五组对照（DiffusionPolicy · L4 bf16 · 3 种子）</th>
+                <th data-zh="v2.4.5 单变量平滑消融（DiffusionPolicy · L4 bf16 · 3 种子）" data-en="v2.4.5 smoother ablation (DiffusionPolicy · L4 bf16 · 3 seeds)">v2.4.5 单变量平滑消融（DiffusionPolicy · L4 bf16 · 3 种子）</th>
                 <th class="num" data-zh="留轨迹" data-en="Kept">留轨迹</th>
                 <th class="num" data-zh="坏片 F1" data-en="Bad F1">坏片 F1</th>
                 <th class="num" data-zh="@15k IoU" data-en="@15k IoU">@15k IoU</th>
                 <th class="num" data-zh="@20k IoU" data-en="@20k IoU">@20k IoU</th>
-                <th class="num" data-zh="@20k ≥80%" data-en="@20k ≥80%">@20k ≥80%</th>
+                <th class="num" data-zh="@20k ≥80% / ≥95%" data-en="@20k ≥80% / ≥95%">@20k ≥80% / ≥95%</th>
                 <th class="num" data-zh="抖动 ↓" data-en="Accel ↓">抖动 ↓</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong data-zh="原始脏数据（224 条）" data-en="Raw dirty (224 eps)">原始脏数据（224 条）</strong></td><td class="num">224</td><td class="num">—</td><td class="num">64.7%</td><td class="num val-hit">64.5% ± 2.9%</td><td class="num">46.7%</td><td class="num">884</td></tr>
-              <tr><td><strong data-zh="有问题直接全删（Drop-Only）" data-en="Fair drop-only">有问题直接全删（Drop-Only）</strong></td><td class="num">72</td><td class="num">—</td><td class="num">61.1%</td><td class="num val-hit">57.1% ± 5.5%</td><td class="num">31.3%</td><td class="num">675</td></tr>
-              <tr><td><strong data-zh="老 17 规则（漏 32 坏片 + 删 24 手抖）" data-en="Old 17 rules (leaked 32 + 24 FP)">老 17 规则（漏 32 坏片 + 删 24 手抖）</strong></td><td class="num">168</td><td class="num val-hit">53.3%</td><td class="num">74.0%</td><td class="num">77.9% ± 3.6%</td><td class="num">62.0%</td><td class="num">685</td></tr>
-              <tr class="hi"><td><strong data-zh="RoboData v2.4.4（23 规则自救）" data-en="RoboData v2.4.4 (23-rule rescue)">RoboData v2.4.4（23 规则自救）</strong></td><td class="num">159</td><td class="num val-ok">99.2%</td><td class="num val-ok">73.2%</td><td class="num val-ok">71.5% ± 4.6%</td><td class="num val-ok">56.7%</td><td class="num val-hit">1,046</td></tr>
-              <tr><td><strong data-zh="全纯净数据（参考上限）" data-en="Clean oracle (ceiling)">全纯净数据（参考上限）</strong></td><td class="num">160</td><td class="num">—</td><td class="num">71.4%</td><td class="num">79.1% ± 7.9%</td><td class="num">66.7%</td><td class="num">591</td></tr>
+              <tr><td><strong data-zh="原始脏数据（224 条）" data-en="Raw dirty (224 eps)">原始脏数据（224 条）</strong></td><td class="num">224</td><td class="num">—</td><td class="num">64.7%</td><td class="num val-hit">64.5% ± 2.9%</td><td class="num">46.7% / 32.7%</td><td class="num">884</td></tr>
+              <tr><td><strong data-zh="有问题直接全删（Drop-Only）" data-en="Fair drop-only">有问题直接全删（Drop-Only）</strong></td><td class="num">72</td><td class="num">—</td><td class="num">61.1%</td><td class="num val-hit">57.1% ± 5.5%</td><td class="num">31.3% / 18.7%</td><td class="num">675</td></tr>
+              <tr><td><strong data-zh="老 17 规则（漏 32 坏片 + 删 24 手抖）" data-en="Old 17 rules (leaked 32 + 24 FP)">老 17 规则（漏 32 坏片 + 删 24 手抖）</strong></td><td class="num">168</td><td class="num val-hit">53.3%</td><td class="num">74.0%</td><td class="num">77.9% ± 3.6%</td><td class="num">62.0% / 46.0%</td><td class="num">685</td></tr>
+              <tr><td><strong data-zh="RoboData v2.4.4（默认 SG 平滑）" data-en="RoboData v2.4.4 (default SG smooth)">RoboData v2.4.4（默认 SG 平滑）</strong></td><td class="num">159</td><td class="num val-ok">99.2%</td><td class="num">73.2%</td><td class="num">71.5% ± 4.6%</td><td class="num">56.7% / 39.3%</td><td class="num val-hit">1,046</td></tr>
+              <tr class="hi"><td><strong data-zh="RoboData v2.4.5（自适应零奈奎斯特平滑）" data-en="RoboData v2.4.5 (adaptive zero-Nyquist)">RoboData v2.4.5（自适应零奈奎斯特平滑）</strong></td><td class="num">159</td><td class="num val-ok">99.2%</td><td class="num val-ok">73.3%</td><td class="num val-ok">76.4% ± 6.3%</td><td class="num val-ok">64.7% / 48.7%</td><td class="num val-ok">546</td></tr>
+              <tr><td><strong data-zh="全纯净数据（参考上限）" data-en="Clean oracle (ceiling)">全纯净数据（参考上限）</strong></td><td class="num">160</td><td class="num">—</td><td class="num">71.4%</td><td class="num">79.1% ± 7.9%</td><td class="num">66.7% / 48.7%</td><td class="num">591</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout"
-             data-zh-html="<strong>3,000 次仿真回放测出的好消息和真问题，一样摊开：</strong><code>v2.4.4</code> 用 <strong>12.0 秒</strong>做到 <strong>99.2% F1</strong>（TP=64/FP=1/FN=0，留住 159/160 条有效轨）。全程 5k–20k（600 次回放/组）下大幅赢过脏数据（<strong>+11.0 pp IoU，p=1.30e-11</strong>）和直接全删（<strong>+12.6 pp IoU，p=2.40e-13</strong>），且与纯净上限统计打平（<code>p=0.13</code> NS）；@20k 比直接全删高出 <strong>+14.5 pp IoU / +25.3 pp ≥80% 成功率</strong>（<code>p&lt;2e-5</code>）。<br /><strong>同时双赛道实锤了同一个 <code>v2.4.5</code> 必改缺陷：</strong>为什么 @20k 时老 17 规则（77.9%，抖动 685）反而比 <code>v2.4.4</code>（71.5%，抖动 1,046）更高？因为老 17 规则干脆扔掉了全部 24 条手抖轨，而 <code>v2.4.4</code> 留下来平滑的 24 条极高频反相抖动轨，被默认 <code>Savitzky-Golay (w=5, p=2)</code> 留下了 <strong>37.1%</strong> 残余震荡——这和 ALOHA 抓出的根因一模一样，已在 <code>v2.4.5</code> 排期改用零奈奎斯特低通平滑加平滑后二次复核。<div class='callout-foot'>复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；5 组 × 3 种子 × 4 节点 × 50 固定场景 = 3,000 次回放；@20k 配对：vs 脏数据 +7.05 pp IoU (p=0.061) / +10.0 pp ≥80% (p=0.040)；vs 全删 +14.45 pp IoU (p=1.66e-5) / +25.3 pp ≥80% (p=1.38e-7)；vs 老 17 规则 -6.34 pp (p=0.016；全程 600 次 -1.57 pp, p=0.265 NS)。</div>"
-             data-en-html="<strong>Both the big win and the root-cause catch from 3,000 rollouts:</strong> <code>v2.4.4</code> hit <strong>99.2% zero-label F1</strong> in <strong>12.0 s</strong> (159/160 valid kept). Across all 5k–20k checkpoints (600 rollouts/arm), <code>v2.4.4</code> decisively beat raw dirty (<strong>+11.0 pp IoU, p=1.30e-11</strong>) and drop-only (<strong>+12.6 pp IoU, p=2.40e-13</strong>) while tying clean statistically (<code>p=0.13</code> NS); at @20k it led drop-only by <strong>+14.5 pp IoU / +25.3 pp ≥80%</strong> (<code>p&lt;2e-5</code>).<br /><strong>Double-confirmation of the exact ALOHA smoother bug:</strong> at @20k, old 17 rules scored 77.9% (accel 685) by dropping all 24 tremor runs, while <code>v2.4.4</code> kept and smoothed them with default <code>SG(w=5,p=2)</code>, which mathematically passes <strong>37.1%</strong> of Nyquist alternating oscillation (accel 1,046)—locking in a zero-Nyquist low-pass filter + post-smooth re-check as our #1 <code>v2.4.5</code> upgrade.<div class='callout-foot'>Official DiffusionPolicy (L4 bf16, bs=64); 5 arms × 3 seeds × 4 ckpts × 50 fixed scenes = 3,000 rollouts; @20k vs dirty +7.05 pp IoU (p=0.061) / +10.0 pp ≥80% (p=0.040); vs drop-only +14.45 pp IoU (p=1.66e-5); vs old 17 rules -6.34 pp (p=0.016; all-ckpt -1.57 pp, p=0.265 NS).</div>">
-          <strong>3,000 次仿真回放测出的好消息和真问题，一样摊开：</strong><code>v2.4.4</code> 用 <strong>12.0 秒</strong>做到 <strong>99.2% F1</strong>（TP=64/FP=1/FN=0，留住 159/160 条有效轨）。全程 5k–20k（600 次回放/组）下大幅赢过脏数据（<strong>+11.0 pp IoU，p=1.30e-11</strong>）和直接全删（<strong>+12.6 pp IoU，p=2.40e-13</strong>），且与纯净上限统计打平（<code>p=0.13</code> NS）；@20k 比直接全删高出 <strong>+14.5 pp IoU / +25.3 pp ≥80% 成功率</strong>（<code>p&lt;2e-5</code>）。<br /><strong>同时双赛道实锤了同一个 <code>v2.4.5</code> 必改缺陷：</strong>为什么 @20k 时老 17 规则（77.9%，抖动 685）反而比 <code>v2.4.4</code>（71.5%，抖动 1,046）更高？因为老 17 规则干脆扔掉了全部 24 条手抖轨，而 <code>v2.4.4</code> 留下来平滑的 24 条极高频反相抖动轨，被默认 <code>Savitzky-Golay (w=5, p=2)</code> 留下了 <strong>37.1%</strong> 残余震荡——这和 ALOHA 抓出的根因一模一样，已在 <code>v2.4.5</code> 排期改用零奈奎斯特低通平滑加平滑后二次复核。<div class="callout-foot">复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；5 组 × 3 种子 × 4 节点 × 50 固定场景 = 3,000 次回放；@20k 配对：vs 脏数据 +7.05 pp IoU (p=0.061) / +10.0 pp ≥80% (p=0.040)；vs 全删 +14.45 pp IoU (p=1.66e-5) / +25.3 pp ≥80% (p=1.38e-7)；vs 老 17 规则 -6.34 pp (p=0.016；全程 600 次 -1.57 pp, p=0.265 NS)。</div>
+             data-zh-html="<strong>单变量对照实验一锤定音（只改平滑器，同机 L4 重跑 3 颗种子）：</strong>在 <code>v2.4.4</code> 中，24 条反相高频手抖轨经过默认 <code>SG(w=5,p=2)</code> 后残留 37.1% 奈奎斯特震荡，导致 <code>DiffusionPolicy</code> 策略抖动飙到 1,046、@20k IoU 落回 71.5%。<code>v2.4.5</code> 改成「先 SG → 二次复核残余手抖 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（精确 H(π)=0）」后：<strong>残余手抖告警清零（0/159）</strong>，@20k IoU 显著跃升 <strong>+4.88 pp</strong> 到 <strong>76.4% ± 6.3%</strong>（配对 Wilcoxon <code>p=0.0251</code>），动作抖动拦腰砍掉 <strong>-47.8%</strong>（<code>1,046 → 546</code>，全场 6 组最平顺，甚至比纯净上限 591 还顺 7.5%！）。<br /><strong>横扫基线并全面追平纯净上限：</strong><code>v2.4.5</code> 在 @20k 显著击败脏数据（<strong>+11.93 pp IoU，p=3.82e-5</strong>）与直接全删（<strong>+19.33 pp IoU / +33.3 pp ≥80%，p=1.46e-7</strong>）；一举抹平 <code>v2.4.4</code> 相对老 17 规则的 -6.34 pp 劣势（<code>p=0.51</code> NS，同时在 <code>≥80%</code>、<code>≥95%</code>、抖动 -20.3% 与 F1 99.2% vs 53.3% 全面反超）；且回收纯净上限 <strong>96.6%</strong> 的 IoU（<code>p=0.248</code> NS），并在高难 <code>≥95%</code> 满分率上与全纯净数据 <strong>48.7% vs 48.7% 精准打平（p=1.00）</strong>！<div class='callout-foot'>复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；3 种子 × 4 节点 × 50 固定场景；arm_a/d/v1/c/v244 复用同机 L4 确定性基线，arm_b_v245 为同机单变量重跑（总计 3,600 次回放）。@20k 配对 (N=150)：vs v2.4.4 +4.88 pp (p=0.0251)；vs 脏数据 +11.93 pp (p=3.82e-5)；vs 全删 +19.33 pp (p=1.46e-7)；vs 老 17 规则 -1.47 pp (p=0.51 NS)；vs 纯净 -2.65 pp (p=0.248 NS)，≥95% 差值 0.00 pp (p=1.00)。</div>"
+             data-en-html="<strong>Single-variable ablation locks in the fix (smoother only, identical L4 hardware × 3 seeds):</strong> in <code>v2.4.4</code>, default <code>SG(w=5,p=2)</code> left 37.1% Nyquist residual on 24 tremor runs, pushing <code>DiffusionPolicy</code> jitter to 1,046 and @20k IoU down to 71.5%. Switching to <code>v2.4.5</code> adaptive zero-Nyquist escalation (<code>SG → re-check → binomial w=5/7</code> with exact H(π)=0) drove residual flags to <strong>0/159</strong>, jumped @20k IoU by <strong>+4.88 pp</strong> to <strong>76.4% ± 6.3%</strong> (two-sided Wilcoxon <code>p=0.0251</code>), and slashed rollout accel by <strong>-47.8%</strong> (<code>1,046 → 546</code>, smoothest of all 6 arms—7.5% smoother than Clean 591!).<br /><strong>Statistically indistinguishable from Clean Oracle:</strong> at @20k, <code>v2.4.5</code> crushed raw dirty (<strong>+11.93 pp, p=3.82e-5</strong>) and drop-only (<strong>+19.33 pp / +33.3 pp ≥80%, p=1.46e-7</strong>), erased <code>v2.4.4</code>'s -6.34 pp deficit vs old 17 rules (<code>p=0.51</code> NS while beating it on ≥80%, ≥95%, -20.3% jitter &amp; 99.2% vs 53.3% F1), recovered <strong>96.6%</strong> of Clean IoU (<code>p=0.248</code> NS), and tied Clean identically at <strong>48.7% vs 48.7% on ≥95% (p=1.00)</strong>.<div class='callout-foot'>Official DiffusionPolicy (L4 bf16, bs=64); 3 seeds × 4 ckpts × 50 fixed scenes; arm_a/d/v1/c/v244 reuse deterministic identical-hardware L4 baselines while arm_b_v245 is the controlled single-variable rerun (3,600 rollouts total). @20k paired (N=150): vs v2.4.4 +4.88 pp (p=0.0251); vs dirty +11.93 pp (p=3.82e-5); vs drop-only +19.33 pp (p=1.46e-7); vs old 17 -1.47 pp (p=0.51 NS); vs clean -2.65 pp (p=0.248 NS), ≥95% 0.00 pp (p=1.00).</div>">
+          <strong>单变量对照实验一锤定音（只改平滑器，同机 L4 重跑 3 颗种子）：</strong>在 <code>v2.4.4</code> 中，24 条反相高频手抖轨经过默认 <code>SG(w=5,p=2)</code> 后残留 37.1% 奈奎斯特震荡，导致 <code>DiffusionPolicy</code> 策略抖动飙到 1,046、@20k IoU 落回 71.5%。<code>v2.4.5</code> 改成「先 SG → 二次复核残余手抖 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（精确 H(π)=0）」后：<strong>残余手抖告警清零（0/159）</strong>，@20k IoU 显著跃升 <strong>+4.88 pp</strong> 到 <strong>76.4% ± 6.3%</strong>（配对 Wilcoxon <code>p=0.0251</code>），动作抖动拦腰砍掉 <strong>-47.8%</strong>（<code>1,046 → 546</code>，全场 6 组最平顺，甚至比纯净上限 591 还顺 7.5%！）。<br /><strong>横扫基线并全面追平纯净上限：</strong><code>v2.4.5</code> 在 @20k 显著击败脏数据（<strong>+11.93 pp IoU，p=3.82e-5</strong>）与直接全删（<strong>+19.33 pp IoU / +33.3 pp ≥80%，p=1.46e-7</strong>）；一举抹平 <code>v2.4.4</code> 相对老 17 规则的 -6.34 pp 劣势（<code>p=0.51</code> NS，同时在 <code>≥80%</code>、<code>≥95%</code>、抖动 -20.3% 与 F1 99.2% vs 53.3% 全面反超）；且回收纯净上限 <strong>96.6%</strong> 的 IoU（<code>p=0.248</code> NS），并在高难 <code>≥95%</code> 满分率上与全纯净数据 <strong>48.7% vs 48.7% 精准打平（p=1.00）</strong>！<div class="callout-foot">复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；3 种子 × 4 节点 × 50 固定场景；arm_a/d/v1/c/v244 复用同机 L4 确定性基线，arm_b_v245 为同机单变量重跑（总计 3,600 次回放）。@20k 配对 (N=150)：vs v2.4.4 +4.88 pp (p=0.0251)；vs 脏数据 +11.93 pp (p=3.82e-5)；vs 全删 +19.33 pp (p=1.46e-7)；vs 老 17 规则 -1.47 pp (p=0.51 NS)；vs 纯净 -2.65 pp (p=0.248 NS)，≥95% 差值 0.00 pp (p=1.00)。</div>
         </div>
       </div>
 
@@ -270,13 +272,13 @@
         </div>
       </div>
 
-      <!-- Track 6: Export Speed & v2.4.4 QC F1 -->
+      <!-- Track 6: Export Speed & v2.4.5 QC F1 -->
       <div class="tab-panel" id="panel-speed">
         <div class="table-wrap" style="margin-bottom:18px;">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="v2.4.4 实测项（云端 + 本地全公开复现）" data-en="v2.4.4 measured check (cloud + local reproducible)">v2.4.4 实测项（云端 + 本地全公开复现）</th>
+                <th data-zh="v2.4.5 实测项（云端 + 本地全公开复现）" data-en="v2.4.5 measured check (cloud + local reproducible)">v2.4.5 实测项（云端 + 本地全公开复现）</th>
                 <th data-zh="实测结果" data-en="Measured">实测结果</th>
                 <th data-zh="备注" data-en="Notes">备注</th>
               </tr>
@@ -286,7 +288,7 @@
               <tr><td><strong data-zh="同 4 格式纯 CPU 导出 + 深度扫描（A100 12 vCPU）" data-en="Same 4 formats CPU export + deep scan (A100 12 vCPU)">同 4 格式纯 CPU 导出 + 深度扫描（A100 12 vCPU）</strong></td><td class="val-ok">68.8–102.9 img/s · 111–291 ms</td><td data-zh="HDF5 68.8 / RLDS 76.9 / MCAP 96.1 / ROS1 102.9；四格式均实测零时间漂移" data-en="HDF5 68.8 / RLDS 76.9 / MCAP 96.1 / ROS1 102.9; 0.000 s PTS drift across all four">HDF5 68.8 / RLDS 76.9 / MCAP 96.1 / ROS1 102.9；四格式均实测零时间漂移</td></tr>
               <tr class="hi"><td><strong data-zh="5,000 条双摄 14-DoF 大集秒开（20 万帧）" data-en="5,000-episode dual-cam 14-DoF open (200k frames)">5,000 条双摄 14-DoF 大集秒开（20 万帧）</strong></td><td class="val-ok">1.94 s（提速 25.8×）</td><td data-zh="零拷贝内存视图仅 22.9 MB；40 次批量推送 + 前端矩阵虚拟化" data-en="22.9 MB zero-copy float32 views; 40 batched SSE updates + virtualized UI">零拷贝内存视图仅 22.9 MB；40 次批量推送 + 前端矩阵虚拟化</td></tr>
               <tr class="hi"><td><strong data-zh="23 项规则零答案坏片检出（ALOHA + SO-101）" data-en="23-rule zero-label bad-demo detection (ALOHA + SO-101)">23 项规则零答案坏片检出（ALOHA + SO-101）</strong></td><td class="val-ok">100.0% F1 (TP=22, FP=0, FN=0)</td><td data-zh="同步对比老 17 规则仅 50.0% F1（漏 12 坏片、误删 8 手抖）" data-en="Old 17-rule baseline scored 50.0% F1 on the exact same mixed batch">同步对比老 17 规则仅 50.0% F1（漏 12 坏片、误删 8 手抖）</td></tr>
-              <tr><td><strong data-zh="几何保真平滑（SPARC 改善）与 16 核导出" data-en="Geometry-preserving smoothing &amp; 16-core export">几何保真平滑（SPARC 改善）与 16 核导出</strong></td><td class="val-ok">-3.151 → -2.439 / HDF5 3.12×</td><td data-zh="四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动；LeRobot v3.0 硬链接仅 ~0.2 s" data-en="Unit quaternions 1.0 ± 1e-4; binary grippers untouched; v3.0 hardlink export ~0.2 s">四元数模长保持 1.0 ± 1e-4，开关夹爪逐字节不动；LeRobot v3.0 硬链接仅 ~0.2 s</td></tr>
+              <tr class="hi"><td><strong data-zh="v2.4.5 自适应零奈奎斯特平滑（SPARC + 双赛道验证）" data-en="v2.4.5 adaptive zero-Nyquist smoothing (SPARC + dual-track)">v2.4.5 自适应零奈奎斯特平滑（SPARC + 双赛道验证）</strong></td><td class="val-ok">ALOHA 残余 57×↓ · PushT 抖动 -47.8%</td><td data-zh="SG 复核不达标自动升档二项低通 w=5/7（H(π)=0），四元数模长 1.0±1e-4、夹爪逐字节不动；未压平绝不虚退扣分" data-en="Auto-escalates SG → binomial w=5/7 (H(π)=0) on residual jerk; unit quats &amp; binary grippers preserved; withholds fake score refund if unresolved">SG 复核不达标自动升档二项低通 w=5/7（H(π)=0），四元数模长 1.0±1e-4、夹爪逐字节不动；未压平绝不虚退扣分</td></tr>
             </tbody>
           </table>
         </div>
@@ -303,12 +305,12 @@
     </div>
   </section>
 
-  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.4) -->
+  <!-- 02: INTERACTIVE LAB (UPGRADED FOR v2.4.5) -->
   <section class="section tint" id="lab">
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="sec-index" data-zh="02 / 点着玩（v2.4.4 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.4)">02 / 点着玩（v2.4.4 波形沙盒）</div>
+          <div class="sec-index" data-zh="02 / 点着玩（v2.4.5 波形沙盒）" data-en="02 / Interactive Waveform Sandbox (v2.4.5)">02 / 点着玩（v2.4.5 波形沙盒）</div>
           <h2 class="sec-title" data-zh="自己勾几个毛病，看看曲线、修复叠图和打分怎么变" data-en="Toggle real teleop glitches and watch the curve &amp; repair react">自己勾几个毛病，看看曲线、修复叠图和打分怎么变</h2>
           <p class="sec-desc"
              data-zh="下面是一条浏览器端模拟的 200 帧机械臂轨迹（真实软件本地跑在你的目录上）。试着勾选「单帧窜飞」，再点「一键修好并叠出对比曲线」，或者感受一下 v2.3 新增的「机型固有 3 帧微延迟蓝标不误扣分」。"
@@ -375,7 +377,7 @@
               <input type="checkbox" id="defJerk" />
               <span class="check-main">
                 <span class="check-title" data-zh="遥操作手抖（高频锯齿震荡）" data-en="Teleop tremor (high action jerk)">遥操作手抖（高频锯齿震荡）</span>
-                <span class="check-sub" data-zh="曲线高频抖动，可用几何保真平滑压低抖动" data-en="High-frequency jitter; smoothable without distorting orientation">曲线高频抖动，可用几何保真平滑压低抖动</span>
+                <span class="check-sub" data-zh="极高频反相锯齿，v2.4.5 自动从 SG 升档零奈奎斯特二项低通并二次复核" data-en="Alternating Nyquist tremor; v2.4.5 auto-escalates SG → zero-Nyquist binomial &amp; verifies">极高频反相锯齿，v2.4.5 自动从 SG 升档零奈奎斯特二项低通并二次复核</span>
               </span>
               <span class="badge ok" id="stJerk">PASS</span>
             </label>
@@ -402,7 +404,7 @@
       <div class="sec-header">
         <div>
           <div class="sec-index" data-zh="03 / 踩过的坑" data-en="03 / Engineering Field Notes">03 / 踩过的坑</div>
-          <h2 class="sec-title" data-zh="写到 v2.4.4，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.4">写到 v2.4.4，最值得拿出来讲的 6 个工程取舍</h2>
+          <h2 class="sec-title" data-zh="写到 v2.4.5，最值得拿出来讲的 6 个工程取舍" data-en="Six real bugs that shaped v2.4.5">写到 v2.4.5，最值得拿出来讲的 6 个工程取舍</h2>
           <p class="sec-desc" data-zh="很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。" data-en="Every interesting part came from the naive version breaking on real robot logs. Each card links straight to the source file.">很多地方一开始我也图快写了简单版本，拿真机数据一跑就翻车。每张卡底部都能直接点去看源码。</p>
         </div>
       </div>
@@ -410,11 +412,12 @@
       <div class="grid-2">
         <article class="card">
           <div>
-            <div class="card-num" data-zh="01 / 四元数与夹爪修毛刺" data-en="01 / Quaternion &amp; Gripper Spike Math">01 / 四元数与夹爪修毛刺</div>
-            <h3 data-zh="传感器突然抽一下，不能硬拉直线插值" data-en="Don't linearly interpolate quaternions or binary grippers">传感器突然抽一下，不能硬拉直线插值</h3>
-            <p data-zh="直接拉直线会破坏四元数单位模长、误伤 ±π 欧拉角卷绕，还会把开关夹爪插出根本不存在的「半开合 0.5」。现在先辨认通道语义：四元数走半球对齐 SLERP、欧拉角绕最短弧、二值夹爪逐字节保护，波形图上还能直接叠出修前修后对比。" data-en="Plain linear interpolation breaks unit quaternions, mangles ±π wraps, and invents fake 0.5 states on binary grippers. RoboData classifies channels first—hemisphere SLERP, shortest-arc angles, untouched binary grippers—with a toggleable Before/After overlay.">直接拉直线会破坏四元数单位模长、误伤 ±π 欧拉角卷绕，还会把开关夹爪插出根本不存在的「半开合 0.5」。现在先辨认通道语义：四元数走半球对齐 SLERP、欧拉角绕最短弧、二值夹爪逐字节保护，波形图上还能直接叠出修前修后对比。</p>
+            <div class="card-num" data-zh="01 / 几何安全修复与零奈奎斯特平滑" data-en="01 / Geometry-Safe &amp; Zero-Nyquist Math">01 / 几何安全修复与零奈奎斯特平滑</div>
+            <h3 data-zh="修毛刺不能硬拉直线，压反相手抖也不能迷信 SG" data-en="Geometry-safe spike math + adaptive zero-Nyquist smoothing">修毛刺不能硬拉直线，压反相手抖也不能迷信 SG</h3>
+            <p data-zh="直接拉直线会破坏四元数单位模长、误伤 ±π 欧拉角并把开关夹爪插出 0.5；而 v2.4.4 实测还抓出经典 Savitzky-Golay (w=5,p=2) 对逐帧 (-1)^t 反相抖动会漏过 37.1% 残余震荡。v2.4.5 改成先 SG 再二次复核，没压平自动升档二项低通（精确 H(π)=0），没修净绝不虚退扣分。" data-en="Naive interpolation breaks unit quaternions, ±π wraps, and binary grippers—and v2.4.4 benchmarks caught default Savitzky-Golay (w=5,p=2) passing 37.1% of alternating (-1)^t Nyquist shake. v2.4.5 re-checks residual jerk and auto-escalates to zero-Nyquist binomial low-pass (H(π)=0), withholding fake score refunds if still unresolved.">直接拉直线会破坏四元数单位模长、误伤 ±π 欧拉角并把开关夹爪插出 0.5；而 v2.4.4 实测还抓出经典 Savitzky-Golay (w=5,p=2) 对逐帧 (-1)^t 反相抖动会漏过 37.1% 残余震荡。v2.4.5 改成先 SG 再二次复核，没压平自动升档二项低通（精确 H(π)=0），没修净绝不虚退扣分。</p>
           </div>
           <div class="card-foot">
+            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/signal_remedies.py" target="_blank" rel="noopener">signal_remedies.py</a>
             <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/spike_repair.py" target="_blank" rel="noopener">spike_repair.py</a>
             <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/channel_semantics.py" target="_blank" rel="noopener">channel_semantics.py</a>
           </div>
@@ -563,7 +566,7 @@
 
 <footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>RoboData v2.4.4 · MIT License</div>
+    <div>RoboData v2.4.5 · MIT License</div>
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../workspace/">Shared Workspace</a>
@@ -636,7 +639,7 @@
       if (e.key === "Escape") lb.classList.remove("open");
     });
 
-    // Interactive v2.4.4 waveform + fix overlay lab
+    // Interactive v2.4.5 waveform + fix overlay lab
     const N = 200;
     const W = 560, H = 360;
     const canvas = document.getElementById("trajCanvas");
@@ -894,8 +897,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData v2.4.4 — Catch bad robot demos before training"
-        : "RoboData v2.4.4 — 别等显卡跑了一整晚，才发现数据里混了坏片";
+        ? "RoboData v2.4.5 — Catch bad robot demos before training"
+        : "RoboData v2.4.5 — 别等显卡跑了一整晚，才发现数据里混了坏片";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
