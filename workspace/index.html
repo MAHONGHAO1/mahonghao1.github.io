@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>agent-shared-workspace v0.4.0 — 多 Coding Agent 共享纯文本记忆</title>
-  <meta name="description" content="agent-shared-workspace v0.4.0 互动展示页：纯文本 Markdown + 跨进程文件锁 + 两阶段收件箱 + 零缓存中英 BM25，网页端直接点按体验多 Agent 接力。" />
-  <meta property="og:title" content="agent-shared-workspace v0.4.0 — 多 Agent 共享纯文本记忆" />
+  <title>agent-shared-workspace v0.4.1 — 多 Coding Agent 共享纯文本记忆</title>
+  <meta name="description" content="agent-shared-workspace v0.4.1 互动展示页：纯文本 Markdown + 跨进程文件锁 + 两阶段收件箱 + 零缓存中英 BM25，网页端直接点按体验多 Agent 接力。" />
+  <meta property="og:title" content="agent-shared-workspace v0.4.1 — 多 Agent 共享纯文本记忆" />
   <meta property="og:description" content="零外部依赖 Python 标准库，彻底告别多 Agent 重复踩坑与黑盒向量库。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/workspace/" />
@@ -18,7 +18,7 @@
   <div class="wrap mast-inner">
     <a class="brand" href="../">
       <span>MAHONGHAO</span>
-      <span class="brand-sub">/ Shared Workspace v0.4.0</span>
+      <span class="brand-sub">/ Shared Workspace v0.4.1</span>
     </a>
     <nav class="nav-bar" aria-label="Shared Workspace 导航">
       <a href="#sandbox" data-zh="点着玩" data-en="Sandbox">点着玩</a>
@@ -35,7 +35,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="tag-line" data-zh="agent-shared-workspace v0.4.0 / Python 标准库零依赖 / MIT 开源" data-en="agent-shared-workspace v0.4.0 / Python stdlib only / MIT open source">agent-shared-workspace v0.4.0 / Python 标准库零依赖 / MIT 开源</div>
+      <div class="tag-line" data-zh="agent-shared-workspace v0.4.1 / Python 标准库零依赖 / MIT 开源" data-en="agent-shared-workspace v0.4.1 / Python stdlib only / MIT open source">agent-shared-workspace v0.4.1 / Python 标准库零依赖 / MIT 开源</div>
       <h1 class="hero-title" style="max-width:23ch;" data-zh="同时用几个 Coding Agent，别让同一个坑踩三遍。" data-en="Stop letting multiple coding agents repeat the exact same bug.">同时用几个 Coding Agent，别让同一个坑踩三遍。</h1>
       <p class="hero-lead" style="max-width:68ch;"
          data-zh="同一台电脑上混用 Codex、Claude Code、Antigravity、Cursor 或 DeepSeek Harness 时，它们各记各的，昨天刚查完的根因今天全忘；上向量数据库又像抽黑盒，错了改不动。这套工具选了最朴素透明的路：记忆就是本地仓库里人能直接看懂、直接改的几份 Markdown，所有 Agent 通过同一个带跨进程文件锁的零依赖 CLI / MCP 读写，Git 负责留痕与随时回滚。"
@@ -235,7 +235,7 @@
             <p data-zh="同一份本地文件，digest 给人生成按领域分组的清爽总览，不拖满屏 #tag 尾巴；brief 给 Agent 吐出按预算裁剪的冷启动上下文，且硬代码屏蔽个人隐私档案；内存 BM25 + 中英双向同义词让搜「黑屏」直接召回 webgl。" data-en="One source, two views: digest creates a clean topic-grouped human overview, while brief builds a token-budgeted agent packet that strictly excludes private profile docs—powered by pure-stdlib bilingual BM25.">同一份本地文件，digest 给人生成按领域分组的清爽总览，不拖满屏 #tag 尾巴；brief 给 Agent 吐出按预算裁剪的冷启动上下文，且硬代码屏蔽个人隐私档案；内存 BM25 + 中英双向同义词让搜「黑屏」直接召回 webgl。</p>
           </div>
           <div class="card-foot">
-            <a href="https://github.com/MAHONGHAO1/agent-shared-workspace/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md (v0.4.0)</a>
+            <a href="https://github.com/MAHONGHAO1/agent-shared-workspace/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md (v0.4.1)</a>
           </div>
         </article>
 
@@ -329,7 +329,7 @@
 
 <footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>agent-shared-workspace v0.4.0 · MIT License</div>
+    <div>agent-shared-workspace v0.4.1 · MIT License</div>
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../robodata/">RoboData</a>
@@ -512,8 +512,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "agent-shared-workspace v0.4.0 — Plain-Text Shared Memory for Coding Agents"
-        : "agent-shared-workspace v0.4.0 — 多 Coding Agent 共享纯文本记忆";
+        ? "agent-shared-workspace v0.4.1 — Plain-Text Shared Memory for Coding Agents"
+        : "agent-shared-workspace v0.4.1 — 多 Coding Agent 共享纯文本记忆";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
