@@ -139,38 +139,38 @@
         </div>
       </div>
 
-      <!-- Track 2: 2D PushT (v1.6.1 published; v2.4.4 5x3 finishing on L4) -->
+      <!-- Track 2: 2D PushT (v2.4.4 5×3 L4 DiffusionPolicy Complete!) -->
       <div class="tab-panel" id="panel-pusht">
-        <div class="callout" style="margin-bottom:18px;"
-             data-zh-html="<strong>实测进度说明：</strong><code>v2.4.4</code> 的 5 组 × 3 种子 2D PushT <code>DiffusionPolicy</code> 补测正在云端 NVIDIA L4 收尾（已完成 9/15 次训练），这里暂保留已验证的 <code>v1.6.1</code> 历史基线，待全部 15/15 跑完后第一时间原位替换成三颗种子完整表与新图。"
-             data-en-html="<strong>Live status:</strong> the <code>v2.4.4</code> 5-arm × 3-seed 2D PushT <code>DiffusionPolicy</code> suite is finishing its final runs on NVIDIA L4 (9/15 done). Verified <code>v1.6.1</code> baseline shown below until all 15 runs land.">
-          <strong>实测进度说明：</strong><code>v2.4.4</code> 的 5 组 × 3 种子 2D PushT <code>DiffusionPolicy</code> 补测正在云端 NVIDIA L4 收尾（已完成 9/15 次训练），这里暂保留已验证的 <code>v1.6.1</code> 历史基线，待全部 15/15 跑完后第一时间原位替换成三颗种子完整表与新图。
-        </div>
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/pusht-2d-benchmark.png" alt="2D PushT 四组模型对比图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/pusht-2d-benchmark.png" alt="v2.4.4 2D PushT 五组三种子云端实测图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="处理方式（v1.6.1 历史基线 · DiffusionPolicy · 50 场景）" data-en="Training data (v1.6.1 baseline · DiffusionPolicy · 50 seeds)">处理方式（v1.6.1 历史基线 · DiffusionPolicy · 50 场景）</th>
-                <th class="num" data-zh="轨迹数" data-en="Eps">轨迹数</th>
-                <th class="num">15k IoU</th>
-                <th class="num">20k IoU</th>
-                <th class="num">≥80%</th>
-                <th class="num">≥95%</th>
-                <th class="num" data-zh="抖动 ↓" data-en="Jitter ↓">抖动 ↓</th>
+                <th data-zh="v2.4.4 五组对照（DiffusionPolicy · L4 bf16 · 3 种子）" data-en="v2.4.4 5-arm protocol (DiffusionPolicy · L4 bf16 · 3 seeds)">v2.4.4 五组对照（DiffusionPolicy · L4 bf16 · 3 种子）</th>
+                <th class="num" data-zh="留轨迹" data-en="Kept">留轨迹</th>
+                <th class="num" data-zh="坏片 F1" data-en="Bad F1">坏片 F1</th>
+                <th class="num" data-zh="@15k IoU" data-en="@15k IoU">@15k IoU</th>
+                <th class="num" data-zh="@20k IoU" data-en="@20k IoU">@20k IoU</th>
+                <th class="num" data-zh="@20k ≥80%" data-en="@20k ≥80%">@20k ≥80%</th>
+                <th class="num" data-zh="抖动 ↓" data-en="Accel ↓">抖动 ↓</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong data-zh="原始脏数据" data-en="Raw dirty">原始脏数据</strong></td><td class="num">208</td><td class="num">55.1%</td><td class="num">60.7%</td><td class="num">40.0%</td><td class="num">24.0%</td><td class="num">616.3</td></tr>
-              <tr><td><strong data-zh="有问题直接全删" data-en="Drop-only">有问题直接全删</strong></td><td class="num">104</td><td class="num">61.4%</td><td class="num">59.2%</td><td class="num">44.0%</td><td class="num">28.0%</td><td class="num">660.5</td></tr>
-              <tr class="hi"><td><strong data-zh="RoboData 自动修好" data-en="RoboData auto-rescue">RoboData 自动修好</strong></td><td class="num">176</td><td class="num val-ok">69.3%</td><td class="num val-ok">67.8%</td><td class="num val-ok">46.0%</td><td class="num val-ok">32.0%</td><td class="num val-ok">599.5</td></tr>
-              <tr><td><strong data-zh="全纯净数据" data-en="Clean data">全纯净数据</strong></td><td class="num">160</td><td class="num">76.5%</td><td class="num">78.3%</td><td class="num">68.0%</td><td class="num">48.0%</td><td class="num">575.9</td></tr>
+              <tr><td><strong data-zh="原始脏数据（224 条）" data-en="Raw dirty (224 eps)">原始脏数据（224 条）</strong></td><td class="num">224</td><td class="num">—</td><td class="num">64.7%</td><td class="num val-hit">64.5% ± 2.9%</td><td class="num">46.7%</td><td class="num">884</td></tr>
+              <tr><td><strong data-zh="有问题直接全删（Drop-Only）" data-en="Fair drop-only">有问题直接全删（Drop-Only）</strong></td><td class="num">72</td><td class="num">—</td><td class="num">61.1%</td><td class="num val-hit">57.1% ± 5.5%</td><td class="num">31.3%</td><td class="num">675</td></tr>
+              <tr><td><strong data-zh="老 17 规则（漏 32 坏片 + 删 24 手抖）" data-en="Old 17 rules (leaked 32 + 24 FP)">老 17 规则（漏 32 坏片 + 删 24 手抖）</strong></td><td class="num">168</td><td class="num val-hit">53.3%</td><td class="num">74.0%</td><td class="num">77.9% ± 3.6%</td><td class="num">62.0%</td><td class="num">685</td></tr>
+              <tr class="hi"><td><strong data-zh="RoboData v2.4.4（23 规则自救）" data-en="RoboData v2.4.4 (23-rule rescue)">RoboData v2.4.4（23 规则自救）</strong></td><td class="num">159</td><td class="num val-ok">99.2%</td><td class="num val-ok">73.2%</td><td class="num val-ok">71.5% ± 4.6%</td><td class="num val-ok">56.7%</td><td class="num val-hit">1,046</td></tr>
+              <tr><td><strong data-zh="全纯净数据（参考上限）" data-en="Clean oracle (ceiling)">全纯净数据（参考上限）</strong></td><td class="num">160</td><td class="num">—</td><td class="num">71.4%</td><td class="num">79.1% ± 7.9%</td><td class="num">66.7%</td><td class="num">591</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout" data-zh="扩散策略下的趋势同样清晰：零误删救回 45 条毛刺和 24 条尾差，推块重合度最高到 69.3%（追回纯净上限 88.4%），动作比直接删更稳。" data-en="Same story on DiffusionPolicy: zero good demos dropped, 45 spikes and 24 tail shortfalls rescued, reaching 69.3% peak coverage (88.4% of clean) with lower jitter.">扩散策略下的趋势同样清晰：零误删救回 45 条毛刺和 24 条尾差，推块重合度最高到 69.3%（追回纯净上限 88.4%），动作比直接删更稳。</div>
+        <div class="callout"
+             data-zh-html="<strong>3,000 次仿真回放测出的好消息和真问题，一样摊开：</strong><code>v2.4.4</code> 用 <strong>12.0 秒</strong>做到 <strong>99.2% F1</strong>（TP=64/FP=1/FN=0，留住 159/160 条有效轨）。全程 5k–20k（600 次回放/组）下大幅赢过脏数据（<strong>+11.0 pp IoU，p=1.30e-11</strong>）和直接全删（<strong>+12.6 pp IoU，p=2.40e-13</strong>），且与纯净上限统计打平（<code>p=0.13</code> NS）；@20k 比直接全删高出 <strong>+14.5 pp IoU / +25.3 pp ≥80% 成功率</strong>（<code>p&lt;2e-5</code>）。<br /><strong>同时双赛道实锤了同一个 <code>v2.4.5</code> 必改缺陷：</strong>为什么 @20k 时老 17 规则（77.9%，抖动 685）反而比 <code>v2.4.4</code>（71.5%，抖动 1,046）更高？因为老 17 规则干脆扔掉了全部 24 条手抖轨，而 <code>v2.4.4</code> 留下来平滑的 24 条极高频反相抖动轨，被默认 <code>Savitzky-Golay (w=5, p=2)</code> 留下了 <strong>37.1%</strong> 残余震荡——这和 ALOHA 抓出的根因一模一样，已在 <code>v2.4.5</code> 排期改用零奈奎斯特低通平滑加平滑后二次复核。<div class='callout-foot'>复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；5 组 × 3 种子 × 4 节点 × 50 固定场景 = 3,000 次回放；@20k 配对：vs 脏数据 +7.05 pp IoU (p=0.061) / +10.0 pp ≥80% (p=0.040)；vs 全删 +14.45 pp IoU (p=1.66e-5) / +25.3 pp ≥80% (p=1.38e-7)；vs 老 17 规则 -6.34 pp (p=0.016；全程 600 次 -1.57 pp, p=0.265 NS)。</div>"
+             data-en-html="<strong>Both the big win and the root-cause catch from 3,000 rollouts:</strong> <code>v2.4.4</code> hit <strong>99.2% zero-label F1</strong> in <strong>12.0 s</strong> (159/160 valid kept). Across all 5k–20k checkpoints (600 rollouts/arm), <code>v2.4.4</code> decisively beat raw dirty (<strong>+11.0 pp IoU, p=1.30e-11</strong>) and drop-only (<strong>+12.6 pp IoU, p=2.40e-13</strong>) while tying clean statistically (<code>p=0.13</code> NS); at @20k it led drop-only by <strong>+14.5 pp IoU / +25.3 pp ≥80%</strong> (<code>p&lt;2e-5</code>).<br /><strong>Double-confirmation of the exact ALOHA smoother bug:</strong> at @20k, old 17 rules scored 77.9% (accel 685) by dropping all 24 tremor runs, while <code>v2.4.4</code> kept and smoothed them with default <code>SG(w=5,p=2)</code>, which mathematically passes <strong>37.1%</strong> of Nyquist alternating oscillation (accel 1,046)—locking in a zero-Nyquist low-pass filter + post-smooth re-check as our #1 <code>v2.4.5</code> upgrade.<div class='callout-foot'>Official DiffusionPolicy (L4 bf16, bs=64); 5 arms × 3 seeds × 4 ckpts × 50 fixed scenes = 3,000 rollouts; @20k vs dirty +7.05 pp IoU (p=0.061) / +10.0 pp ≥80% (p=0.040); vs drop-only +14.45 pp IoU (p=1.66e-5); vs old 17 rules -6.34 pp (p=0.016; all-ckpt -1.57 pp, p=0.265 NS).</div>">
+          <strong>3,000 次仿真回放测出的好消息和真问题，一样摊开：</strong><code>v2.4.4</code> 用 <strong>12.0 秒</strong>做到 <strong>99.2% F1</strong>（TP=64/FP=1/FN=0，留住 159/160 条有效轨）。全程 5k–20k（600 次回放/组）下大幅赢过脏数据（<strong>+11.0 pp IoU，p=1.30e-11</strong>）和直接全删（<strong>+12.6 pp IoU，p=2.40e-13</strong>），且与纯净上限统计打平（<code>p=0.13</code> NS）；@20k 比直接全删高出 <strong>+14.5 pp IoU / +25.3 pp ≥80% 成功率</strong>（<code>p&lt;2e-5</code>）。<br /><strong>同时双赛道实锤了同一个 <code>v2.4.5</code> 必改缺陷：</strong>为什么 @20k 时老 17 规则（77.9%，抖动 685）反而比 <code>v2.4.4</code>（71.5%，抖动 1,046）更高？因为老 17 规则干脆扔掉了全部 24 条手抖轨，而 <code>v2.4.4</code> 留下来平滑的 24 条极高频反相抖动轨，被默认 <code>Savitzky-Golay (w=5, p=2)</code> 留下了 <strong>37.1%</strong> 残余震荡——这和 ALOHA 抓出的根因一模一样，已在 <code>v2.4.5</code> 排期改用零奈奎斯特低通平滑加平滑后二次复核。<div class="callout-foot">复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；5 组 × 3 种子 × 4 节点 × 50 固定场景 = 3,000 次回放；@20k 配对：vs 脏数据 +7.05 pp IoU (p=0.061) / +10.0 pp ≥80% (p=0.040)；vs 全删 +14.45 pp IoU (p=1.66e-5) / +25.3 pp ≥80% (p=1.38e-7)；vs 老 17 规则 -6.34 pp (p=0.016；全程 600 次 -1.57 pp, p=0.265 NS)。</div>
+        </div>
       </div>
 
       <!-- Track 3: Real SO-101 Mixed Faults (v2.4.4 5×3 Blackwell G4 Dual-Rollout) -->
@@ -298,6 +298,7 @@
         <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_02_pusht_diffusion.ipynb" target="_blank" rel="noopener">Colab: PushT</a>
         <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_03_so101_real_vla.ipynb" target="_blank" rel="noopener" data-zh="Colab: SO-101 注噪" data-en="Colab: SO-101 Injected">Colab: SO-101 注噪</a>
         <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_04_so101_native_real.ipynb" target="_blank" rel="noopener" data-zh="Colab: SO-101 零注噪" data-en="Colab: SO-101 Native">Colab: SO-101 零注噪</a>
+        <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_05_taptic_native_real.ipynb" target="_blank" rel="noopener" data-zh="Colab: TAPTIC 触觉" data-en="Colab: TAPTIC Haptic">Colab: TAPTIC 触觉</a>
       </div>
     </div>
   </section>
