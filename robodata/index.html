@@ -6,7 +6,7 @@
   <title>RoboData v2.4.5 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
   <meta name="description" content="RoboData v2.4.5 互动展示页：自适应零奈奎斯特平滑与残余复核（2D PushT 抖动直降 -47.8%、IoU 升至 76.4% 追平纯净 ≥95%）、双击无黑框独立桌面窗口、5,000 条大集 1.94 秒秒开、23 项物理视觉质检与 6 赛道云端实测。" />
   <meta property="og:title" content="RoboData v2.4.5 — 具身智能本地数据质检与修复工作台" />
-  <meta property="og:description" content="不改原文件、不碰训练环境，v2.4.5 自适应零奈奎斯特平滑让 2D PushT @20k 跃升 +4.9 pp (p=0.025)、抖动直降 -47.8%，ALOHA 23 规则零答案坏片检出 100% F1。" />
+  <meta property="og:description" content="不改原文件、不碰训练环境：PushT 上修好留下比直接全删 IoU 高 19.3 pp（p=1.5e-7），ALOHA 23 规则零标注坏片检出 100% F1。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/robodata/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
@@ -51,8 +51,8 @@
 
       <div class="stat-strip">
         <div class="stat-tile">
-          <strong class="accent">76.4% (+4.9 pp)</strong>
-          <span data-zh="2D PushT v2.4.5 自适应平滑：较 v2.4.4 抖动直降 -47.8% (p=0.025)，≥95% 追平纯净" data-en="2D PushT v2.4.5 adaptive smooth: -47.8% jitter vs v2.4.4 (p=0.025), ties Clean ≥95%">2D PushT v2.4.5 自适应平滑：较 v2.4.4 抖动直降 -47.8% (p=0.025)，≥95% 追平纯净</span>
+          <strong class="accent">+19.3 pp</strong>
+          <span data-zh="2D PushT 修好留下 vs 直接全删：@20k IoU 76.4%（p=1.5e-7），≥95% 成功率 18.7% → 48.7%" data-en="2D PushT rescue vs. drop: @20k IoU 76.4% (p=1.5e-7); ≥95% success 18.7% → 48.7%">2D PushT 修好留下 vs 直接全删：@20k IoU 76.4%（p=1.5e-7），≥95% 成功率 18.7% → 48.7%</span>
         </div>
         <div class="stat-tile">
           <strong>100% vs 50% F1</strong>
@@ -169,9 +169,9 @@
           </table>
         </div>
         <div class="callout"
-             data-zh-html="<strong>单变量对照实验一锤定音（只改平滑器，同机 L4 重跑 3 颗种子）：</strong>在 <code>v2.4.4</code> 中，24 条反相高频手抖轨经过默认 <code>SG(w=5,p=2)</code> 后残留 37.1% 奈奎斯特震荡，导致 <code>DiffusionPolicy</code> 策略抖动飙到 1,046、@20k IoU 落回 71.5%。<code>v2.4.5</code> 改成「先 SG → 二次复核残余手抖 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（精确 H(π)=0）」后：<strong>残余手抖告警清零（0/159）</strong>，@20k IoU 显著跃升 <strong>+4.88 pp</strong> 到 <strong>76.4% ± 6.3%</strong>（配对 Wilcoxon <code>p=0.0251</code>），动作抖动拦腰砍掉 <strong>-47.8%</strong>（<code>1,046 → 546</code>，全场 6 组最平顺，甚至比纯净上限 591 还顺 7.5%！）。<br /><strong>横扫基线并全面追平纯净上限：</strong><code>v2.4.5</code> 在 @20k 显著击败脏数据（<strong>+11.93 pp IoU，p=3.82e-5</strong>）与直接全删（<strong>+19.33 pp IoU / +33.3 pp ≥80%，p=1.46e-7</strong>）；一举抹平 <code>v2.4.4</code> 相对老 17 规则的 -6.34 pp 劣势（<code>p=0.51</code> NS，同时在 <code>≥80%</code>、<code>≥95%</code>、抖动 -20.3% 与 F1 99.2% vs 53.3% 全面反超）；且回收纯净上限 <strong>96.6%</strong> 的 IoU（<code>p=0.248</code> NS），并在高难 <code>≥95%</code> 满分率上与全纯净数据 <strong>48.7% vs 48.7% 精准打平（p=1.00）</strong>！<div class='callout-foot'>复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；3 种子 × 4 节点 × 50 固定场景；arm_a/d/v1/c/v244 复用同机 L4 确定性基线，arm_b_v245 为同机单变量重跑（总计 3,600 次回放）。@20k 配对 (N=150)：vs v2.4.4 +4.88 pp (p=0.0251)；vs 脏数据 +11.93 pp (p=3.82e-5)；vs 全删 +19.33 pp (p=1.46e-7)；vs 老 17 规则 -1.47 pp (p=0.51 NS)；vs 纯净 -2.65 pp (p=0.248 NS)，≥95% 差值 0.00 pp (p=1.00)。</div>"
-             data-en-html="<strong>Single-variable ablation locks in the fix (smoother only, identical L4 hardware × 3 seeds):</strong> in <code>v2.4.4</code>, default <code>SG(w=5,p=2)</code> left 37.1% Nyquist residual on 24 tremor runs, pushing <code>DiffusionPolicy</code> jitter to 1,046 and @20k IoU down to 71.5%. Switching to <code>v2.4.5</code> adaptive zero-Nyquist escalation (<code>SG → re-check → binomial w=5/7</code> with exact H(π)=0) drove residual flags to <strong>0/159</strong>, jumped @20k IoU by <strong>+4.88 pp</strong> to <strong>76.4% ± 6.3%</strong> (two-sided Wilcoxon <code>p=0.0251</code>), and slashed rollout accel by <strong>-47.8%</strong> (<code>1,046 → 546</code>, smoothest of all 6 arms—7.5% smoother than Clean 591!).<br /><strong>Statistically indistinguishable from Clean Oracle:</strong> at @20k, <code>v2.4.5</code> crushed raw dirty (<strong>+11.93 pp, p=3.82e-5</strong>) and drop-only (<strong>+19.33 pp / +33.3 pp ≥80%, p=1.46e-7</strong>), erased <code>v2.4.4</code>'s -6.34 pp deficit vs old 17 rules (<code>p=0.51</code> NS while beating it on ≥80%, ≥95%, -20.3% jitter &amp; 99.2% vs 53.3% F1), recovered <strong>96.6%</strong> of Clean IoU (<code>p=0.248</code> NS), and tied Clean identically at <strong>48.7% vs 48.7% on ≥95% (p=1.00)</strong>.<div class='callout-foot'>Official DiffusionPolicy (L4 bf16, bs=64); 3 seeds × 4 ckpts × 50 fixed scenes; arm_a/d/v1/c/v244 reuse deterministic identical-hardware L4 baselines while arm_b_v245 is the controlled single-variable rerun (3,600 rollouts total). @20k paired (N=150): vs v2.4.4 +4.88 pp (p=0.0251); vs dirty +11.93 pp (p=3.82e-5); vs drop-only +19.33 pp (p=1.46e-7); vs old 17 -1.47 pp (p=0.51 NS); vs clean -2.65 pp (p=0.248 NS), ≥95% 0.00 pp (p=1.00).</div>">
-          <strong>单变量对照实验一锤定音（只改平滑器，同机 L4 重跑 3 颗种子）：</strong>在 <code>v2.4.4</code> 中，24 条反相高频手抖轨经过默认 <code>SG(w=5,p=2)</code> 后残留 37.1% 奈奎斯特震荡，导致 <code>DiffusionPolicy</code> 策略抖动飙到 1,046、@20k IoU 落回 71.5%。<code>v2.4.5</code> 改成「先 SG → 二次复核残余手抖 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（精确 H(π)=0）」后：<strong>残余手抖告警清零（0/159）</strong>，@20k IoU 显著跃升 <strong>+4.88 pp</strong> 到 <strong>76.4% ± 6.3%</strong>（配对 Wilcoxon <code>p=0.0251</code>），动作抖动拦腰砍掉 <strong>-47.8%</strong>（<code>1,046 → 546</code>，全场 6 组最平顺，甚至比纯净上限 591 还顺 7.5%！）。<br /><strong>横扫基线并全面追平纯净上限：</strong><code>v2.4.5</code> 在 @20k 显著击败脏数据（<strong>+11.93 pp IoU，p=3.82e-5</strong>）与直接全删（<strong>+19.33 pp IoU / +33.3 pp ≥80%，p=1.46e-7</strong>）；一举抹平 <code>v2.4.4</code> 相对老 17 规则的 -6.34 pp 劣势（<code>p=0.51</code> NS，同时在 <code>≥80%</code>、<code>≥95%</code>、抖动 -20.3% 与 F1 99.2% vs 53.3% 全面反超）；且回收纯净上限 <strong>96.6%</strong> 的 IoU（<code>p=0.248</code> NS），并在高难 <code>≥95%</code> 满分率上与全纯净数据 <strong>48.7% vs 48.7% 精准打平（p=1.00）</strong>！<div class="callout-foot">复核口径：官方 DiffusionPolicy (L4 bf16, bs=64)；3 种子 × 4 节点 × 50 固定场景；arm_a/d/v1/c/v244 复用同机 L4 确定性基线，arm_b_v245 为同机单变量重跑（总计 3,600 次回放）。@20k 配对 (N=150)：vs v2.4.4 +4.88 pp (p=0.0251)；vs 脏数据 +11.93 pp (p=3.82e-5)；vs 全删 +19.33 pp (p=1.46e-7)；vs 老 17 规则 -1.47 pp (p=0.51 NS)；vs 纯净 -2.65 pp (p=0.248 NS)，≥95% 差值 0.00 pp (p=1.00)。</div>
+             data-zh-html="<strong>修好留下 vs 直接全删（同机 L4，3 种子 × 50 回合配对）：</strong>@20k IoU <strong>76.4%</strong>，比直接全删高 <strong>+19.3 pp</strong>（95% CI 12.9–25.9，<code>p=1.5e-7</code>），比原始脏数据高 <strong>+11.9 pp</strong>（<code>p=3.8e-5</code>）；高精度推到位（≥95%）比例从 18.7% 提到 <strong>48.7%</strong>（<code>p=1.4e-9</code>），与全纯净数据相同。<br /><strong>v2.4.5 平滑器改了什么：</strong>v2.4.4 默认 <code>SG(w=5,p=2)</code> 在 24 条反相高频手抖轨上残留 37.1% 奈奎斯特震荡；v2.4.5 改为「先 SG → 复核残余 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（H(π)=0）」，残余手抖告警清零（0/159），策略动作抖动从 1,046 降到 546。完整配对统计见 <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。"
+             data-en-html="<strong>Rescue vs. drop (identical L4, 3 seeds × 50 paired rollouts):</strong> @20k IoU reaches <strong>76.4%</strong>, <strong>+19.3 pp</strong> over drop-only (95% CI 12.9–25.9, <code>p=1.5e-7</code>) and <strong>+11.9 pp</strong> over raw dirty (<code>p=3.8e-5</code>); high-precision pushes (≥95%) rise from 18.7% to <strong>48.7%</strong> (<code>p=1.4e-9</code>), identical to clean data.<br /><strong>What the v2.4.5 smoother changed:</strong> v2.4.4's default <code>SG(w=5,p=2)</code> left 37.1% Nyquist residual on 24 alternating-tremor runs; v2.4.5 escalates <code>SG → re-check → binomial w=5/7</code> (exact H(π)=0), clearing residual flags to 0/159 and cutting rollout jitter from 1,046 to 546. Full paired stats: <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>.">
+          <strong>修好留下 vs 直接全删（同机 L4，3 种子 × 50 回合配对）：</strong>@20k IoU <strong>76.4%</strong>，比直接全删高 <strong>+19.3 pp</strong>（95% CI 12.9–25.9，<code>p=1.5e-7</code>），比原始脏数据高 <strong>+11.9 pp</strong>（<code>p=3.8e-5</code>）；高精度推到位（≥95%）比例从 18.7% 提到 <strong>48.7%</strong>（<code>p=1.4e-9</code>），与全纯净数据相同。<br /><strong>v2.4.5 平滑器改了什么：</strong>v2.4.4 默认 <code>SG(w=5,p=2)</code> 在 24 条反相高频手抖轨上残留 37.1% 奈奎斯特震荡；v2.4.5 改为「先 SG → 复核残余 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（H(π)=0）」，残余手抖告警清零（0/159），策略动作抖动从 1,046 降到 546。完整配对统计见 <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。
         </div>
       </div>
 
@@ -520,12 +520,12 @@
     </div>
   </section>
 
-  <!-- 05: PUBLIC AUDIT + WHEN NOT TO USE -->
+  <!-- 05: PUBLIC AUDIT + WHERE IT FITS -->
   <section class="section">
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="sec-index" data-zh="05 / 公开集扫一圈与边界" data-en="05 / Public HF Audit &amp; Scope">05 / 公开集扫一圈与边界</div>
+          <div class="sec-index" data-zh="05 / 公开集扫一圈与适用场景" data-en="05 / Public HF Audit &amp; Fit">05 / 公开集扫一圈与适用场景</div>
           <h2 class="sec-title" data-zh="拿 HuggingFace 上 9 个公开数据集顺手扫了一遍" data-en="What showed up across 9 public HuggingFace datasets">拿 HuggingFace 上 9 个公开数据集顺手扫了一遍</h2>
           <p class="sec-desc" data-zh="389 条轨迹、84,566 帧全在半秒内打开：连官方 SO-101 样本都藏着 13.8% 头尾发呆帧，社区集还直接抓出 3 条真实相机冻帧和一堆触觉单帧飞点。" data-en="389 episodes / 84,566 frames all opened under 0.5 s—revealing 13.8% idle border frames in official SO-101, 3 real camera freezes, and dozens of haptic spikes.">389 条轨迹、84,566 帧全在半秒内打开：连官方 SO-101 样本都藏着 13.8% 头尾发呆帧，社区集还直接抓出 3 条真实相机冻帧和一堆触觉单帧飞点。</p>
         </div>
@@ -556,9 +556,9 @@
       </div>
 
       <div class="callout"
-           data-zh-html="<strong>坦诚说清：什么时候别用 RoboData？</strong><br />① 如果你要多人在线协同标注的云端 SaaS，它不是——它就是跑在本地或工作站上的单机工具，团队靠几 KB <code>recipe.json</code> 与 HTML 报告交接；② 如果你要硬件遥操作录制驱动，它只管「录完之后 → 开训之前」，不碰实时底盘与关节控制。"
-           data-en-html="<strong>When not to use RoboData:</strong><br />1) If you need a hosted multi-user cloud annotation SaaS—this is a local workstation tool; teams share lightweight <code>recipe.json</code> files and HTML reports with zero lock-in. 2) If you need a live hardware teleop driver—it covers everything between finished recordings and training, not real-time arm control.">
-        <strong>坦诚说清：什么时候别用 RoboData？</strong><br />① 如果你要多人在线协同标注的云端 SaaS，它不是——它就是跑在本地或工作站上的单机工具，团队靠几 KB <code>recipe.json</code> 与 HTML 报告交接；② 如果你要硬件遥操作录制驱动，它只管「录完之后 → 开训之前」，不碰实时底盘与关节控制。
+           data-zh-html="<strong>适用场景</strong><br />在本地电脑或数采工作站上单机运行，团队靠几 KB <code>recipe.json</code> 与 HTML 报告接力；专注「录完之后 → 开训之前」的体检、修片与导出，采集端交给姐妹项目 RoboCollect Station。"
+           data-en-html="<strong>Where it fits:</strong><br />Runs locally on a laptop or collection workstation; teams hand off via few-KB <code>recipe.json</code> files and HTML reports. It owns everything between finished recordings and training—audit, repair, export—while capture is handled by sister project RoboCollect Station.">
+        <strong>适用场景</strong><br />在本地电脑或数采工作站上单机运行，团队靠几 KB <code>recipe.json</code> 与 HTML 报告接力；专注「录完之后 → 开训之前」的体检、修片与导出，采集端交给姐妹项目 RoboCollect Station。
       </div>
     </div>
   </section>

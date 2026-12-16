@@ -290,13 +290,13 @@
     </div>
   </section>
 
-  <!-- 04: WHEN NOT TO USE -->
+  <!-- 04: WHERE IT FITS -->
   <section class="section">
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="sec-index">04 / 坦诚说边界</div>
-          <h2 class="sec-title" data-zh="什么时候不该用它？" data-en="When not to use it">什么时候不该用它？</h2>
+          <div class="sec-index" data-zh="04 / 适用场景" data-en="04 / Where it fits">04 / 适用场景</div>
+          <h2 class="sec-title" data-zh="最适合这样用" data-en="Where it shines">最适合这样用</h2>
         </div>
       </div>
 
@@ -304,22 +304,22 @@
         <article class="card">
           <div>
             <div class="card-num">01</div>
-            <h3 data-zh="你只用一个 Agent" data-en="You only run one agent">你只用一个 Agent</h3>
-            <p data-zh="如果手写一份静态 AGENTS.md 已经很顺手、没有多端交接或并发写冲突，完全没必要多套一层 CLI 和文件锁。" data-en="If a single static AGENTS.md already works smoothly with no multi-agent handoffs or concurrent writes, skip the extra layer.">如果手写一份静态 AGENTS.md 已经很顺手、没有多端交接或并发写冲突，完全没必要多套一层 CLI 和文件锁。</p>
+            <h3 data-zh="多 Agent 接力" data-en="Multi-agent relay">多 Agent 接力</h3>
+            <p data-zh="同一台电脑混用两个以上 Coding Agent 时，交接、查坑和并发写都由同一套 CLI 与文件锁兜住；只用一个 Agent 时一份 AGENTS.md 就够。" data-en="When two or more coding agents share one machine, handoffs, pitfall search, and concurrent writes all go through one CLI and file lock; with a single agent, a plain AGENTS.md is enough.">同一台电脑混用两个以上 Coding Agent 时，交接、查坑和并发写都由同一套 CLI 与文件锁兜住；只用一个 Agent 时一份 AGENTS.md 就够。</p>
           </div>
         </article>
         <article class="card">
           <div>
             <div class="card-num">02</div>
-            <h3 data-zh="需要跨机器实时权限库" data-en="Need multi-machine live sync">需要跨机器实时权限库</h3>
-            <p data-zh="它面向单机本地多 Agent 协作，跨机器靠 Git push/pull 同步；如果要多人在线实时权限与云端审计，直接上数据库服务端。" data-en="Built for local single-machine workflows (cross-machine via Git push/pull). For live multi-user permissions and audit logs, use a real server.">它面向单机本地多 Agent 协作，跨机器靠 Git push/pull 同步；如果要多人在线实时权限与云端审计，直接上数据库服务端。</p>
+            <h3 data-zh="本地优先，Git 同步" data-en="Local-first, Git-synced">本地优先，Git 同步</h3>
+            <p data-zh="数据全在本机 Markdown 里，跨机器靠 Git push/pull 同步；需要多人实时权限与云端审计时，再上服务端方案。" data-en="Everything lives in local Markdown and syncs across machines via Git push/pull; reach for a server only when you need live multi-user permissions and cloud audit logs.">数据全在本机 Markdown 里，跨机器靠 Git push/pull 同步；需要多人实时权限与云端审计时，再上服务端方案。</p>
           </div>
         </article>
         <article class="card">
           <div>
             <div class="card-num">03</div>
-            <h3 data-zh="要万篇文档的模糊语义联想" data-en="Need semantic search over 10k docs">要万篇文档的模糊语义联想</h3>
-            <p data-zh="它用内存 BM25 + 中英同义词 + 标签 + 编号检索，最擅长管好几十到几百条高密度实战坑点，不适合充当超大规模知识库搜索引擎。" data-en="Uses in-memory BM25 + bilingual synonyms + tags + IDs—ideal for dozens to hundreds of sharp engineering lessons, not massive enterprise corpora.">它用内存 BM25 + 中英同义词 + 标签 + 编号检索，最擅长管好几十到几百条高密度实战坑点，不适合充当超大规模知识库搜索引擎。</p>
+            <h3 data-zh="几百条高密度经验" data-en="Hundreds of sharp lessons">几百条高密度经验</h3>
+            <p data-zh="内存 BM25 + 中英同义词 + 标签 + 编号检索，专为几十到几百条实战坑点调过；结果看得懂、改得动。" data-en="In-memory BM25 + bilingual synonyms + tags + IDs, tuned for dozens to hundreds of real-world pitfalls—results you can read and fix by hand.">内存 BM25 + 中英同义词 + 标签 + 编号检索，专为几十到几百条实战坑点调过；结果看得懂、改得动。</p>
           </div>
         </article>
       </div>
