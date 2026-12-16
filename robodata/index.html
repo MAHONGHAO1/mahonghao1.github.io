@@ -26,7 +26,7 @@
       <a class="hide-sm" href="#notes" data-zh="踩过的坑" data-en="Field notes">踩过的坑</a>
       <a class="hide-sm" href="#shots" data-zh="软件实拍" data-en="Screenshots">软件实拍</a>
       <a class="hide-sm" href="../workspace/">Shared Workspace</a>
-      <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/MAHONGHAO1/RoboData-Workbench" target="_blank" rel="noopener">GitHub</a>
       <button class="lang-btn" id="langToggle" type="button" aria-label="切换中英文">EN</button>
     </nav>
   </div>
@@ -135,9 +135,9 @@
         </figure>
 
         <div class="callout"
-             data-zh-html="<strong>23 规则拦坏片 + v2.6.2 50Hz 双臂滞后校准：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 零标注做到 <strong>100% F1</strong>，全数救回 40 条有效轨迹。<br /><strong>v2.6.2 补齐最后一块短板：</strong>引入 50Hz 零相移预滤波与运动关节加权互相关（自动剔除夹爪柔顺干扰）+ 批次相对超额延迟对齐后，5 帧控制滞后召回率由 <code>4/8</code> 拉满至 <strong><code>8/8</code>（100%）</strong>，同时保留机型 2 帧固有 PD 伺服前馈。下游 <code>@20k</code> 全转移成功率升至 <strong>46.7% ± 11.5%</strong>，较直接全删显著高 <strong>+14.0 pp</strong>（95% CI 6.0–22.0，<code>p=0.0010</code>），较原始脏数据显著高 <strong>+15.3 pp</strong>（<code>p=0.0016</code>），动作抖动压至 <strong>30.9 rad/s²</strong>（贴近纯净上限 29.4）。完整配对与全检查点统计见 <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。"
-             data-en-html="<strong>100% bad-demo F1 + v2.6.2 50 Hz bimanual lag calibration:</strong> once blur, stalls, lag, and tremor were added, old 17 rules dropped to <strong>50% F1</strong> (worst accel <strong>41.1</strong>), while RoboData hit <strong>100% zero-label F1</strong> and kept all 40 valid demos.<br /><strong>Closing the 50 Hz lag gap in v2.6.2:</strong> zero-phase pre-filtering + motion-weighted correlation (excluding compliant grippers) + cohort-relative excess-shift alignment lifted 5-frame lag recall from <code>4/8</code> to <strong><code>8/8</code> (100%)</strong> while keeping the 2-frame PD servo lead intact. Downstream <code>@20k</code> full transfer reached <strong>46.7% ± 11.5%</strong>—<strong>+14.0 pp</strong> over drop-only (95% CI 6.0–22.0, <code>p=0.0010</code>) and <strong>+15.3 pp</strong> over raw dirty (<code>p=0.0016</code>), with rollout acceleration down to <strong>30.9 rad/s²</strong> (near clean oracle 29.4). Full paired &amp; all-checkpoint stats: <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>.">
-          <strong>23 规则拦坏片 + v2.6.2 50Hz 双臂滞后校准：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 零标注做到 <strong>100% F1</strong>，全数救回 40 条有效轨迹。<br /><strong>v2.6.2 补齐最后一块短板：</strong>引入 50Hz 零相移预滤波与运动关节加权互相关（自动剔除夹爪柔顺干扰）+ 批次相对超额延迟对齐后，5 帧控制滞后召回率由 <code>4/8</code> 拉满至 <strong><code>8/8</code>（100%）</strong>，同时保留机型 2 帧固有 PD 伺服前馈。下游 <code>@20k</code> 全转移成功率升至 <strong>46.7% ± 11.5%</strong>，较直接全删显著高 <strong>+14.0 pp</strong>（95% CI 6.0–22.0，<code>p=0.0010</code>），较原始脏数据显著高 <strong>+15.3 pp</strong>（<code>p=0.0016</code>），动作抖动压至 <strong>30.9 rad/s²</strong>（贴近纯净上限 29.4）。完整配对与全检查点统计见 <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener">BENCHMARKS_CLOUD.md</a>。
+             data-zh-html="<strong>23 规则拦坏片 + v2.6.2 50Hz 双臂滞后校准：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 零标注做到 <strong>100% F1</strong>，全数救回 40 条有效轨迹。<br /><strong>v2.6.2 补齐最后一块短板：</strong>引入 50Hz 零相移预滤波与运动关节加权互相关（自动剔除夹爪柔顺干扰）+ 批次相对超额延迟对齐后，5 帧控制滞后召回率由 <code>4/8</code> 拉满至 <strong><code>8/8</code>（100%）</strong>，同时保留机型 2 帧固有 PD 伺服前馈。下游 <code>@20k</code> 全转移成功率升至 <strong>46.7% ± 11.5%</strong>，较直接全删显著高 <strong>+14.0 pp</strong>（95% CI 6.0–22.0，<code>p=0.0010</code>），较原始脏数据显著高 <strong>+15.3 pp</strong>（<code>p=0.0016</code>），动作抖动压至 <strong>30.9 rad/s²</strong>（贴近纯净上限 29.4）。完整配对与全检查点统计见 <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。"
+             data-en-html="<strong>100% bad-demo F1 + v2.6.2 50 Hz bimanual lag calibration:</strong> once blur, stalls, lag, and tremor were added, old 17 rules dropped to <strong>50% F1</strong> (worst accel <strong>41.1</strong>), while RoboData hit <strong>100% zero-label F1</strong> and kept all 40 valid demos.<br /><strong>Closing the 50 Hz lag gap in v2.6.2:</strong> zero-phase pre-filtering + motion-weighted correlation (excluding compliant grippers) + cohort-relative excess-shift alignment lifted 5-frame lag recall from <code>4/8</code> to <strong><code>8/8</code> (100%)</strong> while keeping the 2-frame PD servo lead intact. Downstream <code>@20k</code> full transfer reached <strong>46.7% ± 11.5%</strong>—<strong>+14.0 pp</strong> over drop-only (95% CI 6.0–22.0, <code>p=0.0010</code>) and <strong>+15.3 pp</strong> over raw dirty (<code>p=0.0016</code>), with rollout acceleration down to <strong>30.9 rad/s²</strong> (near clean oracle 29.4). Full paired &amp; all-checkpoint stats: <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>.">
+          <strong>23 规则拦坏片 + v2.6.2 50Hz 双臂滞后校准：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 零标注做到 <strong>100% F1</strong>，全数救回 40 条有效轨迹。<br /><strong>v2.6.2 补齐最后一块短板：</strong>引入 50Hz 零相移预滤波与运动关节加权互相关（自动剔除夹爪柔顺干扰）+ 批次相对超额延迟对齐后，5 帧控制滞后召回率由 <code>4/8</code> 拉满至 <strong><code>8/8</code>（100%）</strong>，同时保留机型 2 帧固有 PD 伺服前馈。下游 <code>@20k</code> 全转移成功率升至 <strong>46.7% ± 11.5%</strong>，较直接全删显著高 <strong>+14.0 pp</strong>（95% CI 6.0–22.0，<code>p=0.0010</code>），较原始脏数据显著高 <strong>+15.3 pp</strong>（<code>p=0.0016</code>），动作抖动压至 <strong>30.9 rad/s²</strong>（贴近纯净上限 29.4）。完整配对与全检查点统计见 <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener">BENCHMARKS_CLOUD.md</a>。
         </div>
       </div>
 
@@ -170,9 +170,9 @@
           </table>
         </div>
         <div class="callout"
-             data-zh-html="<strong>修好留下 vs 直接全删（同机 L4，3 种子 × 50 回合配对）：</strong>@20k IoU <strong>76.4%</strong>，比直接全删高 <strong>+19.3 pp</strong>（95% CI 12.9–25.9，<code>p=1.5e-7</code>），比原始脏数据高 <strong>+11.9 pp</strong>（<code>p=3.8e-5</code>）；高精度推到位（≥95%）比例从 18.7% 提到 <strong>48.7%</strong>（<code>p=1.4e-9</code>），与全纯净数据相同。<br /><strong>v2.4.5 平滑器改了什么：</strong>v2.4.4 默认 <code>SG(w=5,p=2)</code> 在 24 条反相高频手抖轨上残留 37.1% 奈奎斯特震荡；v2.4.5 改为「先 SG → 复核残余 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（H(π)=0）」，残余手抖告警清零（0/159），策略动作抖动从 1,046 降到 546。完整配对统计见 <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。"
-             data-en-html="<strong>Rescue vs. drop (identical L4, 3 seeds × 50 paired rollouts):</strong> @20k IoU reaches <strong>76.4%</strong>, <strong>+19.3 pp</strong> over drop-only (95% CI 12.9–25.9, <code>p=1.5e-7</code>) and <strong>+11.9 pp</strong> over raw dirty (<code>p=3.8e-5</code>); high-precision pushes (≥95%) rise from 18.7% to <strong>48.7%</strong> (<code>p=1.4e-9</code>), identical to clean data.<br /><strong>What the v2.4.5 smoother changed:</strong> v2.4.4's default <code>SG(w=5,p=2)</code> left 37.1% Nyquist residual on 24 alternating-tremor runs; v2.4.5 escalates <code>SG → re-check → binomial w=5/7</code> (exact H(π)=0), clearing residual flags to 0/159 and cutting rollout jitter from 1,046 to 546. Full paired stats: <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>.">
-          <strong>修好留下 vs 直接全删（同机 L4，3 种子 × 50 回合配对）：</strong>@20k IoU <strong>76.4%</strong>，比直接全删高 <strong>+19.3 pp</strong>（95% CI 12.9–25.9，<code>p=1.5e-7</code>），比原始脏数据高 <strong>+11.9 pp</strong>（<code>p=3.8e-5</code>）；高精度推到位（≥95%）比例从 18.7% 提到 <strong>48.7%</strong>（<code>p=1.4e-9</code>），与全纯净数据相同。<br /><strong>v2.4.5 平滑器改了什么：</strong>v2.4.4 默认 <code>SG(w=5,p=2)</code> 在 24 条反相高频手抖轨上残留 37.1% 奈奎斯特震荡；v2.4.5 改为「先 SG → 复核残余 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（H(π)=0）」，残余手抖告警清零（0/159），策略动作抖动从 1,046 降到 546。完整配对统计见 <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。
+             data-zh-html="<strong>修好留下 vs 直接全删（同机 L4，3 种子 × 50 回合配对）：</strong>@20k IoU <strong>76.4%</strong>，比直接全删高 <strong>+19.3 pp</strong>（95% CI 12.9–25.9，<code>p=1.5e-7</code>），比原始脏数据高 <strong>+11.9 pp</strong>（<code>p=3.8e-5</code>）；高精度推到位（≥95%）比例从 18.7% 提到 <strong>48.7%</strong>（<code>p=1.4e-9</code>），与全纯净数据相同。<br /><strong>v2.4.5 平滑器改了什么：</strong>v2.4.4 默认 <code>SG(w=5,p=2)</code> 在 24 条反相高频手抖轨上残留 37.1% 奈奎斯特震荡；v2.4.5 改为「先 SG → 复核残余 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（H(π)=0）」，残余手抖告警清零（0/159），策略动作抖动从 1,046 降到 546。完整配对统计见 <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。"
+             data-en-html="<strong>Rescue vs. drop (identical L4, 3 seeds × 50 paired rollouts):</strong> @20k IoU reaches <strong>76.4%</strong>, <strong>+19.3 pp</strong> over drop-only (95% CI 12.9–25.9, <code>p=1.5e-7</code>) and <strong>+11.9 pp</strong> over raw dirty (<code>p=3.8e-5</code>); high-precision pushes (≥95%) rise from 18.7% to <strong>48.7%</strong> (<code>p=1.4e-9</code>), identical to clean data.<br /><strong>What the v2.4.5 smoother changed:</strong> v2.4.4's default <code>SG(w=5,p=2)</code> left 37.1% Nyquist residual on 24 alternating-tremor runs; v2.4.5 escalates <code>SG → re-check → binomial w=5/7</code> (exact H(π)=0), clearing residual flags to 0/159 and cutting rollout jitter from 1,046 to 546. Full paired stats: <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>.">
+          <strong>修好留下 vs 直接全删（同机 L4，3 种子 × 50 回合配对）：</strong>@20k IoU <strong>76.4%</strong>，比直接全删高 <strong>+19.3 pp</strong>（95% CI 12.9–25.9，<code>p=1.5e-7</code>），比原始脏数据高 <strong>+11.9 pp</strong>（<code>p=3.8e-5</code>）；高精度推到位（≥95%）比例从 18.7% 提到 <strong>48.7%</strong>（<code>p=1.4e-9</code>），与全纯净数据相同。<br /><strong>v2.4.5 平滑器改了什么：</strong>v2.4.4 默认 <code>SG(w=5,p=2)</code> 在 24 条反相高频手抖轨上残留 37.1% 奈奎斯特震荡；v2.4.5 改为「先 SG → 复核残余 → 自动升档零奈奎斯特二项低通 <code>w=5/7</code>（H(π)=0）」，残余手抖告警清零（0/159），策略动作抖动从 1,046 降到 546。完整配对统计见 <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。
         </div>
       </div>
 
@@ -296,12 +296,12 @@
       </div>
 
       <div class="action-links" style="margin-top:22px;">
-        <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener" data-zh="完整统计表" data-en="Full stats table">完整统计表</a>
-        <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_01_aloha_and_export_bench.ipynb" target="_blank" rel="noopener">Colab: ALOHA</a>
-        <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_02_pusht_diffusion.ipynb" target="_blank" rel="noopener">Colab: PushT</a>
-        <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_03_so101_real_vla.ipynb" target="_blank" rel="noopener" data-zh="Colab: SO-101 注噪" data-en="Colab: SO-101 Injected">Colab: SO-101 注噪</a>
-        <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_04_so101_native_real.ipynb" target="_blank" rel="noopener" data-zh="Colab: SO-101 零注噪" data-en="Colab: SO-101 Native">Colab: SO-101 零注噪</a>
-        <a href="https://colab.research.google.com/github/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/notebooks/colab_05_taptic_native_real.ipynb" target="_blank" rel="noopener" data-zh="Colab: TAPTIC 触觉" data-en="Colab: TAPTIC Haptic">Colab: TAPTIC 触觉</a>
+        <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener" data-zh="完整统计表" data-en="Full stats table">完整统计表</a>
+        <a href="https://colab.research.google.com/github/MAHONGHAO1/RoboData-Workbench/blob/main/notebooks/colab_01_aloha_and_export_bench.ipynb" target="_blank" rel="noopener">Colab: ALOHA</a>
+        <a href="https://colab.research.google.com/github/MAHONGHAO1/RoboData-Workbench/blob/main/notebooks/colab_02_pusht_diffusion.ipynb" target="_blank" rel="noopener">Colab: PushT</a>
+        <a href="https://colab.research.google.com/github/MAHONGHAO1/RoboData-Workbench/blob/main/notebooks/colab_03_so101_real_vla.ipynb" target="_blank" rel="noopener" data-zh="Colab: SO-101 注噪" data-en="Colab: SO-101 Injected">Colab: SO-101 注噪</a>
+        <a href="https://colab.research.google.com/github/MAHONGHAO1/RoboData-Workbench/blob/main/notebooks/colab_04_so101_native_real.ipynb" target="_blank" rel="noopener" data-zh="Colab: SO-101 零注噪" data-en="Colab: SO-101 Native">Colab: SO-101 零注噪</a>
+        <a href="https://colab.research.google.com/github/MAHONGHAO1/RoboData-Workbench/blob/main/notebooks/colab_05_taptic_native_real.ipynb" target="_blank" rel="noopener" data-zh="Colab: TAPTIC 触觉" data-en="Colab: TAPTIC Haptic">Colab: TAPTIC 触觉</a>
       </div>
     </div>
   </section>
@@ -418,9 +418,9 @@
             <p data-zh="直接拉直线会破坏四元数单位模长、误伤 ±π 欧拉角并把开关夹爪插出 0.5；而 v2.4.4 实测还抓出经典 Savitzky-Golay (w=5,p=2) 对逐帧 (-1)^t 反相抖动会漏过 37.1% 残余震荡。v2.4.5 改成先 SG 再二次复核，没压平自动升档二项低通（精确 H(π)=0），没修净绝不虚退扣分。" data-en="Naive interpolation breaks unit quaternions, ±π wraps, and binary grippers—and v2.4.4 benchmarks caught default Savitzky-Golay (w=5,p=2) passing 37.1% of alternating (-1)^t Nyquist shake. v2.4.5 re-checks residual jerk and auto-escalates to zero-Nyquist binomial low-pass (H(π)=0), withholding fake score refunds if still unresolved.">直接拉直线会破坏四元数单位模长、误伤 ±π 欧拉角并把开关夹爪插出 0.5；而 v2.4.4 实测还抓出经典 Savitzky-Golay (w=5,p=2) 对逐帧 (-1)^t 反相抖动会漏过 37.1% 残余震荡。v2.4.5 改成先 SG 再二次复核，没压平自动升档二项低通（精确 H(π)=0），没修净绝不虚退扣分。</p>
           </div>
           <div class="card-foot">
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/signal_remedies.py" target="_blank" rel="noopener">signal_remedies.py</a>
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/spike_repair.py" target="_blank" rel="noopener">spike_repair.py</a>
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/channel_semantics.py" target="_blank" rel="noopener">channel_semantics.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/signal_remedies.py" target="_blank" rel="noopener">signal_remedies.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/spike_repair.py" target="_blank" rel="noopener">spike_repair.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/channel_semantics.py" target="_blank" rel="noopener">channel_semantics.py</a>
           </div>
         </article>
 
@@ -431,7 +431,7 @@
             <p data-zh="真机像 SO-101 硬件天生带 2~4 帧固有伺服延时。如果一刀切全扣分，整批健康数据分数都被拉低。v2.3 增加了整批群体基线校准：一致的固有微延迟只给蓝标提示不扣分，只有真正脱节的异常滞后才扣分并支持一键对齐。" data-en="Real arms like SO-101 naturally have a 2–4 frame servo delay. Penalizing every episode drags down healthy batches. v2.3 calibrates the cohort baseline: uniform inherent lag gets an informational blue badge (0 penalty), while true drift flags yellow and aligns in one click.">真机像 SO-101 硬件天生带 2~4 帧固有伺服延时。如果一刀切全扣分，整批健康数据分数都被拉低。v2.3 增加了整批群体基线校准：一致的固有微延迟只给蓝标提示不扣分，只有真正脱节的异常滞后才扣分并支持一键对齐。</p>
           </div>
           <div class="card-foot">
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/physics_qc.py" target="_blank" rel="noopener">physics_qc.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/physics_qc.py" target="_blank" rel="noopener">physics_qc.py</a>
           </div>
         </article>
 
@@ -442,7 +442,7 @@
             <p data-zh="画面清晰、帧率齐整不代表机械臂真抓到了。如果只拿全局中位数挑离群终点，合法的双箱/多工位任务会被误伤。改成纯 NumPy k-NN 局部近邻共识后，早停、夹爪全程没动、末尾反复重抓的轨迹会顶到最前面——只置顶，绝不偷偷帮你删。" data-en="Valid timestamps don't guarantee a successful grasp, yet a single global median false-flags legitimate multi-bin tasks. Pure-NumPy k-NN peer triage floats early aborts, untouched grippers, and frantic re-grasps to the top without ever auto-deleting them.">画面清晰、帧率齐整不代表机械臂真抓到了。如果只拿全局中位数挑离群终点，合法的双箱/多工位任务会被误伤。改成纯 NumPy k-NN 局部近邻共识后，早停、夹爪全程没动、末尾反复重抓的轨迹会顶到最前面——只置顶，绝不偷偷帮你删。</p>
           </div>
           <div class="card-foot">
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/outcome_triage.py" target="_blank" rel="noopener">outcome_triage.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/outcome_triage.py" target="_blank" rel="noopener">outcome_triage.py</a>
           </div>
         </article>
 
@@ -453,7 +453,7 @@
             <p data-zh="周一和周二录的 MP4 底层 time_base 经常差一点点，硬拼成一条大视频直接触发 lerobot#5576/#3177。干脆走 safe_sharded 独立分片硬链接：不重编码、不占双倍盘、顺带映射改名的相机并重算干净的 meta/stats.json。" data-en="MP4s from different days often carry mismatched time bases, crashing naive concatenation with lerobot#5576/#3177. Default safe_sharded merging keeps hardlinked shards—zero re-encoding, zero doubled disk, automatic camera remapping, and fresh stats.json.">周一和周二录的 MP4 底层 time_base 经常差一点点，硬拼成一条大视频直接触发 lerobot#5576/#3177。干脆走 safe_sharded 独立分片硬链接：不重编码、不占双倍盘、顺带映射改名的相机并重算干净的 meta/stats.json。</p>
           </div>
           <div class="card-foot">
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/merge.py" target="_blank" rel="noopener">merge.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/merge.py" target="_blank" rel="noopener">merge.py</a>
           </div>
         </article>
 
@@ -464,8 +464,8 @@
             <p data-zh="用纯 Python 直接解 RLDS TFRecord 和 ROS 1 .bag（连录一半按 Ctrl+C 崩掉、没写索引的残包也能顺着流救出来），ROS 2 双臂多 Topic MCAP 自动按主相机时钟对齐，9 个公开集都在半秒内出首屏。" data-en="Pure-Python readers decode RLDS TFRecords and ROS 1 .bag files (including sequential recovery of crashed Ctrl+C bags), and dual-arm multi-topic MCAP aligns to the primary camera clock. All 9 public sets open under 0.5 s.">用纯 Python 直接解 RLDS TFRecord 和 ROS 1 .bag（连录一半按 Ctrl+C 崩掉、没写索引的残包也能顺着流救出来），ROS 2 双臂多 Topic MCAP 自动按主相机时钟对齐，9 个公开集都在半秒内出首屏。</p>
           </div>
           <div class="card-foot">
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/ros1_bag_loader.py" target="_blank" rel="noopener">ros1_bag_loader.py</a>
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/robodata/studio/rlds_loader.py" target="_blank" rel="noopener">rlds_loader.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/ros1_bag_loader.py" target="_blank" rel="noopener">ros1_bag_loader.py</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/rlds_loader.py" target="_blank" rel="noopener">rlds_loader.py</a>
           </div>
         </article>
 
@@ -476,8 +476,8 @@
             <p data-zh="v2.3–v2.4 补齐了 Windows / macOS 双击启动图标、CLI 与网页统一的 6 格式体检、&gt;6-DoF 双臂/灵巧手关节分页波形、几 KB recipe.json 接力，以及网页端纯 JSON 自定义验收厂规——既灵活又 100% 防任意代码执行。" data-en="v2.3–v2.4 ship Windows/macOS double-click launchers, unified 6-format CLI/Studio QC, &gt;6-DoF paged waveform banks, conflict-safe recipe.json handoff, and declarative JSON custom rules with zero arbitrary script execution.">v2.3–v2.4 补齐了 Windows / macOS 双击启动图标、CLI 与网页统一的 6 格式体检、&gt;6-DoF 双臂/灵巧手关节分页波形、几 KB recipe.json 接力，以及网页端纯 JSON 自定义验收厂规——既灵活又 100% 防任意代码执行。</p>
           </div>
           <div class="card-foot">
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/tree/main/launchers" target="_blank" rel="noopener">launchers/</a>
-            <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/RULES.md" target="_blank" rel="noopener">docs/RULES.md</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/tree/main/launchers" target="_blank" rel="noopener">launchers/</a>
+            <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/RULES.md" target="_blank" rel="noopener">docs/RULES.md</a>
           </div>
         </article>
       </div>
@@ -571,7 +571,7 @@
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../workspace/">Shared Workspace</a>
-      <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/MAHONGHAO1/RoboData-Workbench" target="_blank" rel="noopener">GitHub</a>
       <a href="https://pypi.org/project/robodata-workbench/" target="_blank" rel="noopener">PyPI</a>
     </div>
   </div>
