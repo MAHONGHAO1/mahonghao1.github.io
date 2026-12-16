@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RoboData v2.4.5 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
-  <meta name="description" content="RoboData v2.4.5 互动展示页：自适应零奈奎斯特平滑与残余复核（2D PushT 抖动直降 -47.8%、IoU 升至 76.4% 追平纯净 ≥95%）、双击无黑框独立桌面窗口、5,000 条大集 1.94 秒秒开、23 项物理视觉质检与 6 赛道云端实测。" />
-  <meta property="og:title" content="RoboData v2.4.5 — 具身智能本地数据质检与修复工作台" />
+  <title>RoboData v2.6.2 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
+  <meta name="description" content="RoboData v2.6.2 互动展示页：50Hz 双臂滞后校准让 ALOHA @20k 成功率达 46.7%（+14.0pp vs 全删），PushT 修好留下比全删 IoU 高 19.3pp，5,000 条大集 1.94 秒秒开。" />
+  <meta property="og:title" content="RoboData v2.6.2 — 具身智能本地数据质检与修复工作台" />
   <meta property="og:description" content="不改原文件、不碰训练环境：PushT 上修好留下比直接全删 IoU 高 19.3 pp（p=1.5e-7），ALOHA 23 规则零标注坏片检出 100% F1。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/robodata/" />
@@ -18,7 +18,7 @@
   <div class="wrap mast-inner">
     <a class="brand" href="../">
       <span>MAHONGHAO</span>
-      <span class="brand-sub" data-zh="/ RoboData v2.4.5" data-en="/ RoboData v2.4.5">/ RoboData v2.4.5</span>
+      <span class="brand-sub" data-zh="/ RoboData v2.6.2" data-en="/ RoboData v2.6.2">/ RoboData v2.6.2</span>
     </a>
     <nav class="nav-bar" aria-label="RoboData 导航">
       <a class="hide-sm" href="#benchmarks" data-zh="真有用吗" data-en="Benchmarks">真有用吗</a>
@@ -36,7 +36,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="tag-line" data-zh="RoboData v2.4.5 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.4.5 / MIT open source / Local read-only workbench">RoboData v2.4.5 / MIT 开源 / 本地只读工作台</div>
+      <div class="tag-line" data-zh="RoboData v2.6.2 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.6.2 / MIT open source / Local read-only workbench">RoboData v2.6.2 / MIT 开源 / 本地只读工作台</div>
       <h1 class="hero-title" style="max-width:22ch;" data-zh="别等显卡跑了一整晚，才发现数据里混了坏片。" data-en="Don't burn a night of GPU time only to find bad demos in your folder.">别等显卡跑了一整晚，才发现数据里混了坏片。</h1>
       <p class="hero-lead" style="max-width:68ch;"
          data-zh="这是我被机器人遥操数据坑多了以后写的一个本地工具。平时录完几百条轨迹，最怕里面偷偷混着相机冻帧、镜头糊片、传感器单帧飞点、控制滞后或头尾几十秒发呆；或者把两天采的 LeRobot 数据合一起一训就报时间戳错。RoboData 默认只读、绝不动源文件——先把烂片顶到最前面，能修好的按物理规矩救回来，外包和标注员双击图标就能无黑框弹出独立软件窗口直接用。"
@@ -55,8 +55,8 @@
           <span data-zh="2D PushT 修好留下 vs 直接全删：@20k IoU 76.4%（p=1.5e-7），≥95% 成功率 18.7% → 48.7%" data-en="2D PushT rescue vs. drop: @20k IoU 76.4% (p=1.5e-7); ≥95% success 18.7% → 48.7%">2D PushT 修好留下 vs 直接全删：@20k IoU 76.4%（p=1.5e-7），≥95% 成功率 18.7% → 48.7%</span>
         </div>
         <div class="stat-tile">
-          <strong>100% vs 50% F1</strong>
-          <span data-zh="3D ALOHA 23 规则零误报拦 22/22 坏片，5k–20k 显著胜脏数据 (p=0.035)、抖动降 -22.8%" data-en="3D ALOHA 23 rules catch 22/22 bad runs (0 FP); 5k–20k beats dirty (p=0.035), jitter -22.8%">3D ALOHA 23 规则零误报拦 22/22 坏片，5k–20k 显著胜脏数据 (p=0.035)、抖动降 -22.8%</span>
+          <strong>46.7% (+14.0 pp)</strong>
+          <span data-zh="3D ALOHA v2.6.2：50Hz 滞后召回 8/8，@20k 成功率较全删 +14.0 pp (p=0.001)、坏片 100% F1" data-en="3D ALOHA v2.6.2: 8/8 50 Hz lag recall, +14.0 pp @20k vs drop-only (p=0.001), 100% F1">3D ALOHA v2.6.2：50Hz 滞后召回 8/8，@20k 成功率较全删 +14.0 pp (p=0.001)、坏片 100% F1</span>
         </div>
         <div class="stat-tile">
           <strong>92–112 img/s</strong>
@@ -109,7 +109,7 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="v2.4.4 / v2.4.5 六组对照（A100 bf16 · 2 万步 × 3 种子）" data-en="v2.4.4 / v2.4.5 6-arm ablation (A100 bf16 · 20k × 3 seeds)">v2.4.4 / v2.4.5 六组对照（A100 bf16 · 2 万步 × 3 种子）</th>
+                <th data-zh="v2.4.4 – v2.6.2 七组对照（A100 bf16 · 2 万步 × 3 种子）" data-en="v2.4.4 – v2.6.2 7-arm ablation (A100 bf16 · 20k × 3 seeds)">v2.4.4 – v2.6.2 七组对照（A100 bf16 · 2 万步 × 3 种子）</th>
                 <th class="num" data-zh="留轨迹" data-en="Kept">留轨迹</th>
                 <th class="num" data-zh="坏片检出 F1" data-en="Bad F1">坏片检出 F1</th>
                 <th class="num" data-zh="@20k 成功率" data-en="@20k Transfer">@20k 成功率</th>
@@ -123,7 +123,8 @@
               <tr><td><strong data-zh="有问题直接全删（Drop-Only）" data-en="Fair drop-only">有问题直接全删（Drop-Only）</strong></td><td class="num">14</td><td class="num">—</td><td class="num">32.7% ± 8.3%</td><td class="num">30 / 42 / 26%</td><td class="num">40.0%</td><td class="num">35.8</td></tr>
               <tr><td><strong data-zh="老 17 规则（漏 12 坏片 + 误删 8 手抖）" data-en="Old 17 rules (leaked 12 + 8 FP)">老 17 规则（漏 12 坏片 + 误删 8 手抖）</strong></td><td class="num">44</td><td class="num val-hit">50.0%</td><td class="num">40.0% ± 10.0%</td><td class="num">30 / 50 / 40%</td><td class="num">38.7%</td><td class="num val-hit">41.1</td></tr>
               <tr><td><strong data-zh="RoboData v2.4.4（默认 SG 平滑）" data-en="RoboData v2.4.4 (default SG smooth)">RoboData v2.4.4（默认 SG 平滑）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">40.7% ± 6.1%</td><td class="num">34 / 42 / 46%</td><td class="num val-ok">44.7%</td><td class="num val-ok">31.7</td></tr>
-              <tr class="hi"><td><strong data-zh="RoboData v2.4.5（自适应零奈奎斯特平滑）" data-en="RoboData v2.4.5 (adaptive zero-Nyquist)">RoboData v2.4.5（自适应零奈奎斯特平滑）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">40.0% ± 12.0%</td><td class="num">28 / 52 / 40%</td><td class="num">43.3%</td><td class="num val-ok">32.7</td></tr>
+              <tr><td><strong data-zh="RoboData v2.4.5（自适应零奈奎斯特平滑）" data-en="RoboData v2.4.5 (adaptive zero-Nyquist)">RoboData v2.4.5（自适应零奈奎斯特平滑）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">40.0% ± 12.0%</td><td class="num">28 / 52 / 40%</td><td class="num">43.3%</td><td class="num val-ok">32.7</td></tr>
+              <tr class="hi"><td><strong data-zh="RoboData v2.6.2（50Hz 滞后+超额对齐）" data-en="RoboData v2.6.2 (50 Hz lag + excess shift)">RoboData v2.6.2（50Hz 滞后+超额对齐）</strong></td><td class="num">40</td><td class="num val-ok">100.0%</td><td class="num val-ok">46.7% ± 11.5%</td><td class="num">40 / 60 / 40%</td><td class="num val-ok">43.3%</td><td class="num val-ok">30.9</td></tr>
               <tr><td><strong data-zh="全纯净数据（参考上限）" data-en="Clean oracle (ceiling)">全纯净数据（参考上限）</strong></td><td class="num">40</td><td class="num">—</td><td class="num">52.0% ± 15.9%</td><td class="num">46 / 40 / 70%</td><td class="num">44.7%</td><td class="num">29.4</td></tr>
             </tbody>
           </table>
@@ -134,9 +135,9 @@
         </figure>
 
         <div class="callout"
-             data-zh-html="<strong>23 规则拦坏片 + v2.4.5 单变量平滑消融，好消息与真实边界一起摆开：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 在 22 秒内零答案做到 <strong>100% F1</strong>，把动作抖动压低 <strong>-20%～-23%</strong>。<br /><strong>v2.4.5 单变量云端复测结果：</strong>升级自适应零奈奎斯特平滑后，导出 Parquet 的最大残余加速度暴降 <strong>57×</strong>（<code>0.185 → 0.00324</code>，残余手抖告警 <code>8 → 0</code>）。全程 5k–20k（600 次回放/组）下，<code>v2.4.5</code> 均分 <strong>40.8%</strong>（较脏数据 <strong>+5.67 pp，p=0.0352</strong>，与纯净 44.8% 统计打平 <code>p=0.109</code> NS），但 @20k 单独看（40.0%）与 <code>v2.4.4</code>（40.7%）打平——刚好用对照实验把根因彻底拆干净：<code>ACTPolicy (chunk_size=100)</code> 对高频手抖本就相对钝感，ALOHA 距纯净上限最后的差距来自 50 Hz 慢动作段里未被偏移对齐的 <strong>4/8 条控制滞后轨</strong>（留待 <code>v2.5</code> 精细化滞后估计，而非硬降阈值破坏零误报）。<div class='callout-foot'>复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；50 固定位姿 × 3 种子 (42/102/202)；arm_a/d/v1/c/v244 复用同硬件确定性基线，arm_b_v245 为同机单变量重跑。v2.4.5 全程 5k–20k (N=600) 配对：vs 脏数据 +5.67 pp [+0.50, +10.83] (p=0.0352)；vs v2.4.4 +0.83 pp (p=0.74 NS)；vs 纯净 -4.00 pp (p=0.109 NS)。</div>"
-             data-en-html="<strong>100% bad-demo F1 + controlled v2.4.5 smoother ablation, wins and remaining bottleneck in full:</strong> once blur, stalls, lag, and tremor were added, old 17 rules dropped to <strong>50% F1</strong> (worst accel <strong>41.1</strong>), while RoboData hit <strong>100% zero-label F1</strong> and cut jitter by <strong>20–23%</strong>.<br /><strong>Controlled v2.4.5 rerun:</strong> adaptive zero-Nyquist smoothing slashed exported Parquet residual <code>max_acc</code> by <strong>57×</strong> (<code>0.185 → 0.00324</code>, residual flags <code>8 → 0</code>). Across pooled 5k–20k (600 rollouts/arm), <code>v2.4.5</code> reached <strong>40.8%</strong> (<strong>+5.67 pp vs dirty, p=0.0352</strong>; statistically tying clean <code>p=0.109</code> NS), while @20k stayed flat (40.0% vs 40.7%)—cleanly proving <code>ACTPolicy (chunk_size=100)</code> already averages over Nyquist shake and isolating ALOHA's remaining gap to 4/8 unaligned 50 Hz <code>control_lag</code> runs.<div class='callout-foot'>Official ACTPolicy (480×640, A100 bf16, bs=32); 3 seeds × 50 fixed poses; arm_a/d/v1/c/v244 reuse identical-hardware A100 baselines while arm_b_v245 is the controlled single-variable rerun. Pooled 5k–20k (N=600): vs dirty +5.67 pp [+0.50, +10.83] (p=0.0352); vs v2.4.4 +0.83 pp (p=0.74 NS); vs clean -4.00 pp (p=0.109 NS).</div>">
-          <strong>23 规则拦坏片 + v2.4.5 单变量平滑消融，好消息与真实边界一起摆开：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 在 22 秒内零答案做到 <strong>100% F1</strong>，把动作抖动压低 <strong>-20%～-23%</strong>。<br /><strong>v2.4.5 单变量云端复测结果：</strong>升级自适应零奈奎斯特平滑后，导出 Parquet 的最大残余加速度暴降 <strong>57×</strong>（<code>0.185 → 0.00324</code>，残余手抖告警 <code>8 → 0</code>）。全程 5k–20k（600 次回放/组）下，<code>v2.4.5</code> 均分 <strong>40.8%</strong>（较脏数据 <strong>+5.67 pp，p=0.0352</strong>，与纯净 44.8% 统计打平 <code>p=0.109</code> NS），但 @20k 单独看（40.0%）与 <code>v2.4.4</code>（40.7%）打平——刚好用对照实验把根因彻底拆干净：<code>ACTPolicy (chunk_size=100)</code> 对高频手抖本就相对钝感，ALOHA 距纯净上限最后的差距来自 50 Hz 慢动作段里未被偏移对齐的 <strong>4/8 条控制滞后轨</strong>（留待 <code>v2.5</code> 精细化滞后估计，而非硬降阈值破坏零误报）。<div class="callout-foot">复核口径：官方 ACTPolicy (480×640, A100 bf16, bs=32)；50 固定位姿 × 3 种子 (42/102/202)；arm_a/d/v1/c/v244 复用同硬件确定性基线，arm_b_v245 为同机单变量重跑。v2.4.5 全程 5k–20k (N=600) 配对：vs 脏数据 +5.67 pp [+0.50, +10.83] (p=0.0352)；vs v2.4.4 +0.83 pp (p=0.74 NS)；vs 纯净 -4.00 pp (p=0.109 NS)。</div>
+             data-zh-html="<strong>23 规则拦坏片 + v2.6.2 50Hz 双臂滞后校准：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 零标注做到 <strong>100% F1</strong>，全数救回 40 条有效轨迹。<br /><strong>v2.6.2 补齐最后一块短板：</strong>引入 50Hz 零相移预滤波与运动关节加权互相关（自动剔除夹爪柔顺干扰）+ 批次相对超额延迟对齐后，5 帧控制滞后召回率由 <code>4/8</code> 拉满至 <strong><code>8/8</code>（100%）</strong>，同时保留机型 2 帧固有 PD 伺服前馈。下游 <code>@20k</code> 全转移成功率升至 <strong>46.7% ± 11.5%</strong>，较直接全删显著高 <strong>+14.0 pp</strong>（95% CI 6.0–22.0，<code>p=0.0010</code>），较原始脏数据显著高 <strong>+15.3 pp</strong>（<code>p=0.0016</code>），动作抖动压至 <strong>30.9 rad/s²</strong>（贴近纯净上限 29.4）。完整配对与全检查点统计见 <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>。"
+             data-en-html="<strong>100% bad-demo F1 + v2.6.2 50 Hz bimanual lag calibration:</strong> once blur, stalls, lag, and tremor were added, old 17 rules dropped to <strong>50% F1</strong> (worst accel <strong>41.1</strong>), while RoboData hit <strong>100% zero-label F1</strong> and kept all 40 valid demos.<br /><strong>Closing the 50 Hz lag gap in v2.6.2:</strong> zero-phase pre-filtering + motion-weighted correlation (excluding compliant grippers) + cohort-relative excess-shift alignment lifted 5-frame lag recall from <code>4/8</code> to <strong><code>8/8</code> (100%)</strong> while keeping the 2-frame PD servo lead intact. Downstream <code>@20k</code> full transfer reached <strong>46.7% ± 11.5%</strong>—<strong>+14.0 pp</strong> over drop-only (95% CI 6.0–22.0, <code>p=0.0010</code>) and <strong>+15.3 pp</strong> over raw dirty (<code>p=0.0016</code>), with rollout acceleration down to <strong>30.9 rad/s²</strong> (near clean oracle 29.4). Full paired &amp; all-checkpoint stats: <a href='https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a>.">
+          <strong>23 规则拦坏片 + v2.6.2 50Hz 双臂滞后校准：</strong>新增 6 类真实坏片后，老 17 规则漏掉全部 12 条模糊/卡停坏片、还误删 8 条可修手抖轨（仅 <strong>50% F1</strong>），动作抖动飙到全场最差的 <strong>41.1</strong>；RoboData 零标注做到 <strong>100% F1</strong>，全数救回 40 条有效轨迹。<br /><strong>v2.6.2 补齐最后一块短板：</strong>引入 50Hz 零相移预滤波与运动关节加权互相关（自动剔除夹爪柔顺干扰）+ 批次相对超额延迟对齐后，5 帧控制滞后召回率由 <code>4/8</code> 拉满至 <strong><code>8/8</code>（100%）</strong>，同时保留机型 2 帧固有 PD 伺服前馈。下游 <code>@20k</code> 全转移成功率升至 <strong>46.7% ± 11.5%</strong>，较直接全删显著高 <strong>+14.0 pp</strong>（95% CI 6.0–22.0，<code>p=0.0010</code>），较原始脏数据显著高 <strong>+15.3 pp</strong>（<code>p=0.0016</code>），动作抖动压至 <strong>30.9 rad/s²</strong>（贴近纯净上限 29.4）。完整配对与全检查点统计见 <a href="https://github.com/MAHONGHAO1/Embodied-AI-Data-Processing-Platform/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener">BENCHMARKS_CLOUD.md</a>。
         </div>
       </div>
 
@@ -566,7 +567,7 @@
 
 <footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>RoboData v2.4.5 · MIT License</div>
+    <div>RoboData v2.6.2 · MIT License</div>
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../workspace/">Shared Workspace</a>

@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MAHONGHAO — 本地开源工具 · 具身数据与多 Agent 协作</title>
-  <meta name="description" content="MAHONGHAO 开源工具主页：RoboData 具身数据本地质检与修复工作台（v2.4.5，MIT），以及 agent-shared-workspace 多 Coding Agent 纯文本共享记忆（v0.4.1，MIT）。" />
+  <meta name="description" content="MAHONGHAO 开源工具主页：RoboData 具身数据本地质检与修复工作台（v2.6.2，MIT），以及 agent-shared-workspace 多 Coding Agent 纯文本共享记忆（v0.4.1，MIT）。" />
   <meta property="og:title" content="MAHONGHAO — 本地开源工具" />
-  <meta property="og:description" content="把一线踩过的坑，做成跑在本地、开箱能用的小工具：RoboData（v2.4.5）与 agent-shared-workspace（v0.4.1）。" />
+  <meta property="og:description" content="把一线踩过的坑，做成跑在本地、开箱能用的小工具：RoboData（v2.6.2）与 agent-shared-workspace（v0.4.1）。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
@@ -52,7 +52,7 @@
       <div class="stage-card" aria-label="主力开源工具实时预览">
         <div class="stage-tabs" role="tablist">
           <button class="stage-tab on" type="button" role="tab" aria-selected="true" data-hero-tab="robodata"
-                  data-zh="RoboData v2.4.5" data-en="RoboData v2.4.5">RoboData v2.4.5</button>
+                  data-zh="RoboData v2.6.2" data-en="RoboData v2.6.2">RoboData v2.6.2</button>
           <button class="stage-tab" type="button" role="tab" aria-selected="false" data-hero-tab="workspace"
                   data-zh="Shared Workspace v0.4.1" data-en="Shared Workspace v0.4.1">Shared Workspace v0.4.1</button>
         </div>
@@ -108,13 +108,13 @@
           <div class="sec-index">01 / RoboData</div>
           <h2 class="sec-title" data-zh="别等显卡跑了一整晚，才发现机器人数据里混了坏片。" data-en="Catch and repair bad robot demos locally before training.">别等显卡跑了一整晚，才发现机器人数据里混了坏片。</h2>
         </div>
-        <span class="sec-meta">robodata-workbench v2.4.5 · MIT</span>
+        <span class="sec-meta">robodata-workbench v2.6.2 · MIT</span>
       </div>
 
       <div class="feature-split">
         <div>
           <div class="pill-row">
-            <span class="pill ok">PyPI v2.4.5</span>
+            <span class="pill ok">PyPI v2.6.2</span>
             <span class="pill">MIT</span>
             <span class="pill accent" data-zh="PushT 76.4% · 抖动 -47.8%" data-en="PushT 76.4% · -47.8% jitter">PushT 76.4% · 抖动 -47.8%</span>
             <span class="pill" data-zh="ALOHA 100% F1" data-en="ALOHA 100% F1">ALOHA 100% F1</span>
@@ -129,9 +129,9 @@
           </p>
 
           <ul class="point-list">
-            <li data-zh-html="<strong>拿官方策略实测过，修好留下比直接全删强</strong>：2D PushT（DiffusionPolicy，3 种子）<code>@20k</code> IoU 比直接全删高 <strong>+19.3 pp</strong>（<code>p=1.5e-7</code>），高精度推到位比例从 18.7% 提到 <strong>48.7%</strong>，与全纯净数据相同；3D ALOHA 23 规则零标注坏片检出 <strong>100% F1</strong>（旧 17 规则 50%），40 条有效轨迹全部救回。"
-                data-en-html="<strong>Rescuing beats dropping, measured with official policies</strong>: on 2D PushT (DiffusionPolicy, 3 seeds), <code>@20k</code> IoU is <strong>+19.3 pp</strong> over drop-only (<code>p=1.5e-7</code>) and high-precision pushes rise from 18.7% to <strong>48.7%</strong>, matching clean data; on 3D ALOHA, 23 rules reach <strong>100% F1</strong> with zero labels (old 17 rules: 50%) and keep all 40 valid demos.">
-              <strong>拿官方策略实测过，修好留下比直接全删强</strong>：2D PushT（DiffusionPolicy，3 种子）<code>@20k</code> IoU 比直接全删高 <strong>+19.3 pp</strong>（<code>p=1.5e-7</code>），高精度推到位比例从 18.7% 提到 <strong>48.7%</strong>，与全纯净数据相同；3D ALOHA 23 规则零标注坏片检出 <strong>100% F1</strong>（旧 17 规则 50%），40 条有效轨迹全部救回。
+            <li data-zh-html="<strong>拿官方策略实测过，修好留下比直接全删强</strong>：2D PushT（DiffusionPolicy，3 种子）<code>@20k</code> IoU 比直接全删高 <strong>+19.3 pp</strong>（<code>p=1.5e-7</code>），高精度推到位比例从 18.7% 提到 <strong>48.7%</strong>，与全纯净数据相同；3D 双臂 ALOHA 50Hz 滞后召回拉满 8/8，<code>@20k</code> 成功率由 32.7% 提至 <strong>46.7%</strong>（<code>+14.0 pp, p=0.001</code>），坏片检出 <strong>100% F1</strong>。"
+                data-en-html="<strong>Rescuing beats dropping, measured with official policies</strong>: on 2D PushT (DiffusionPolicy, 3 seeds), <code>@20k</code> IoU is <strong>+19.3 pp</strong> over drop-only (<code>p=1.5e-7</code>) and high-precision pushes rise from 18.7% to <strong>48.7%</strong>, matching clean data; on 3D bimanual ALOHA, 50 Hz lag recall hits 8/8, lifting <code>@20k</code> transfer from 32.7% to <strong>46.7%</strong> (<code>+14.0 pp, p=0.001</code>) with <strong>100% F1</strong> on bad runs.">
+              <strong>拿官方策略实测过，修好留下比直接全删强</strong>：2D PushT（DiffusionPolicy，3 种子）<code>@20k</code> IoU 比直接全删高 <strong>+19.3 pp</strong>（<code>p=1.5e-7</code>），高精度推到位比例从 18.7% 提到 <strong>48.7%</strong>，与全纯净数据相同；3D 双臂 ALOHA 50Hz 滞后召回拉满 8/8，<code>@20k</code> 成功率由 32.7% 提至 <strong>46.7%</strong>（<code>+14.0 pp, p=0.001</code>），坏片检出 <strong>100% F1</strong>。
             </li>
             <li data-zh-html="<strong>不碰你娇贵的训练环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（免装 TensorFlow）、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>（免装 ROS 1，残包可救）；多天合并默认硬链接分片，绕开 <code>lerobot#5576</code> 时间戳炸裂。"
                 data-en-html="<strong>Never wrecks your training box</strong>: Pure-Python readers for LeRobot v2/v3, HuggingFace, HDF5, RLDS (no TensorFlow), ROS 2 <code>.mcap</code>, and ROS 1 <code>.bag</code> (recovers crashed bags), plus hardlinked shard merging that avoids <code>lerobot#5576</code>.">
