@@ -67,6 +67,10 @@
           <span data-zh="5,000 条双摄 14-DoF 大集只读秒开（22.9 MB 零拷贝数组）；6 种格式免装 ROS/TF" data-en="Opens 5,000 dual-cam 14-DoF episodes read-only (22.9 MB arrays); 6 formats without ROS/TF">5,000 条双摄 14-DoF 大集只读秒开（22.9 MB 零拷贝数组）；6 种格式免装 ROS/TF</span>
         </div>
       </div>
+
+      <figure class="figure-box" style="margin-top:24px;">
+        <img class="zoomable" src="../assets/rwb/robodata-v262-architecture.png" alt="RoboData v2.6.2 只读具身数据体检与无损修复全链路架构图" />
+      </figure>
     </div>
   </section>
 
@@ -91,7 +95,7 @@
         <button class="tab-btn" type="button" data-track="so101" data-zh="真机 SO-101（混合 5×3）" data-en="Real SO-101 (mixed 5×3)">真机 SO-101（混合 5×3）</button>
         <button class="tab-btn" type="button" data-track="native" data-zh="真机 SO-101（零注噪）" data-en="Native SO-101 (2×3)">真机 SO-101（零注噪）</button>
         <button class="tab-btn" type="button" data-track="taptic" data-zh="真机触觉手（TAPTIC）" data-en="Real Tactile (TAPTIC)">真机触觉手（TAPTIC）</button>
-        <button class="tab-btn" type="button" data-track="speed" data-zh="导出速度与 23 项精度" data-en="Export speed &amp; QC F1">导出速度与 23 项精度</button>
+        <button class="tab-btn" type="button" data-track="speed" data-zh="零奈奎斯特频响与导出精度" data-en="Nyquist PSD &amp; Export QC">零奈奎斯特频响与导出精度</button>
       </div>
 
       <!-- Track 1: 3D ALOHA (v2.4.4 5-Arm × 3-Seed A100) -->
@@ -131,7 +135,7 @@
         </div>
 
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/aloha-3d-3seed-benchmark.png" alt="v2.4.4 双臂 ALOHA 五组三种子云端评测图" />
+          <img class="zoomable" src="../assets/rwb/aloha-3d-v262-benchmark.png" alt="v2.6.2 双臂 ALOHA 三种子学习曲线、2×2 正交协同与帕累托权衡实测图" />
         </figure>
 
         <div class="callout"
@@ -144,7 +148,7 @@
       <!-- Track 2: 2D PushT (v2.4.5 6-Arm × 3-Seed L4 Controlled Smoother Ablation) -->
       <div class="tab-panel" id="panel-pusht">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/pusht-2d-benchmark.png" alt="v2.4.5 2D PushT 六组三种子自适应平滑单变量消融实测图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/pusht-2d-v262-benchmark.png" alt="v2.6.2 2D PushT 三种子学习曲线、150 回合得分分布与 2×2 正交消融实测图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
@@ -180,7 +184,7 @@
       <!-- Track 3: Real SO-101 Mixed Faults (v2.4.4 5×3 Blackwell G4 Dual-Rollout) -->
       <div class="tab-panel" id="panel-so101">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/so101-mixed-3seed-benchmark.png" alt="v2.4.4 真机 SO-101 五组三种子混合故障双窗口对比图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/so101-real-v262-benchmark.png" alt="v2.6.2 真机 6-DoF SO-101 批次超额延迟校准与原生裁剪边界实测图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
@@ -211,10 +215,10 @@
         </div>
       </div>
 
-      <!-- Track 4: Native Real SO-101 (v2.4.4 Zero-Injection 2×3 Blackwell G4 Dual-Rollout) -->
+      <!-- Track 4: Native Real SO-101 (v2.6.2 Zero-Injection 3-Seed Blackwell G4 Dual-Rollout) -->
       <div class="tab-panel" id="panel-native">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/so101-native-3seed-benchmark.png" alt="v2.4.4 零注噪真机 SO-101 三种子双窗口对比图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/so101-real-v262-benchmark.png" alt="v2.6.2 零注噪真机 SO-101 裁剪边界消融与批次超额延迟实测图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
@@ -222,32 +226,29 @@
               <tr>
                 <th data-zh="零注噪真机双窗口（Blackwell G4 · 3 种子 × 10 条未见轨）" data-en="Zero-injection real SO-101 (Blackwell G4 · 3 seeds × 10 eps)">零注噪真机双窗口（Blackwell G4 · 3 种子 × 10 条未见轨）</th>
                 <th class="num" data-zh="原盘直接训" data-en="Native raw">原盘直接训</th>
-                <th class="num" data-zh="v2.4.4 洗完" data-en="v2.4.4 cleaned">v2.4.4 洗完</th>
-                <th class="num" data-zh="配对变化 ↓" data-en="Paired delta ↓">配对变化 ↓</th>
-                <th class="num" data-zh="配对胜率 / p 值" data-en="Win rate / p">配对胜率 / p 值</th>
+                <th class="num" data-zh="v2.6.2 裁剪版" data-en="v2.6.2 trimmed">v2.6.2 裁剪版</th>
+                <th class="num" data-zh="v2.6.2 无裁剪版" data-en="v2.6.2 No-Trim">v2.6.2 无裁剪版</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong data-zh="@4k 动作区间 · 平均误差 L1 / p99 (°)" data-en="@4k Active span · L1 / p99 (°)">@4k 动作区间 · 平均误差 L1 / p99 (°)</strong></td><td class="num">4.84 / 28.9</td><td class="num val-ok">4.77 / 27.4</td><td class="num val-ok">-0.07° / -1.5°</td><td class="num">15/30 (p=0.56)</td></tr>
-              <tr class="hi"><td><strong data-zh="@4k 动作区间 · 抖动 Accel RMS" data-en="@4k Active span · Accel RMS">@4k 动作区间 · 抖动 Accel RMS</strong></td><td class="num">2,179</td><td class="num val-ok">1,912</td><td class="num val-ok">-12.3% (-267)</td><td class="num val-ok">22/30 (p=0.0020)</td></tr>
-              <tr><td><strong data-zh="@8k 动作区间 · 平均误差 L1 (°)" data-en="@8k Active span · Mean L1 (°)">@8k 动作区间 · 平均误差 L1 (°)</strong></td><td class="num">4.55</td><td class="num">4.70</td><td class="num">+0.16°</td><td class="num">15/30 (p=0.37 NS)</td></tr>
-              <tr><td><strong data-zh="@8k 动作区间 · 抖动 Accel RMS" data-en="@8k Active span · Accel RMS">@8k 动作区间 · 抖动 Accel RMS</strong></td><td class="num">1,913</td><td class="num">2,074</td><td class="num">+8.4%</td><td class="num">13/30 (p=0.24 NS)</td></tr>
-              <tr><td><strong data-zh="@8k 整段含静止 · 平均误差 L1 (°)" data-en="@8k Full untrimmed · Mean L1 (°)">@8k 整段含静止 · 平均误差 L1 (°)</strong></td><td class="num">4.49</td><td class="num">5.07</td><td class="num val-hit">+0.59°</td><td class="num">6/30 (p=5.5e-5)</td></tr>
-              <tr><td><strong data-zh="@8k 整段含静止 · 抖动 Accel RMS" data-en="@8k Full untrimmed · Accel RMS">@8k 整段含静止 · 抖动 Accel RMS</strong></td><td class="num">2,219</td><td class="num">2,848</td><td class="num val-hit">+28.4%</td><td class="num">7/30 (p=0.0003)</td></tr>
+              <tr><td><strong data-zh="@4k 动作区间 · 抖动 Accel RMS（v2.4.4 同基线）" data-en="@4k Active span · Accel RMS">@4k 动作区间 · 抖动 Accel RMS（v2.4.4 同基线）</strong></td><td class="num">2,179</td><td class="num val-ok">1,889（-13.3%）</td><td class="num">2,019</td></tr>
+              <tr><td><strong data-zh="@8k 动作区间 · 平均误差 L1 (°) ↓" data-en="@8k Active span · Mean L1 (°) ↓">@8k 动作区间 · 平均误差 L1 (°) ↓</strong></td><td class="num">4.55° ± 0.05°</td><td class="num">4.73° ± 0.24°</td><td class="num val-ok">4.57° ± 0.07°</td></tr>
+              <tr class="hi"><td><strong data-zh="@8k 整段含静止 · 平均误差 L1 (°) ↓" data-en="@8k Full untrimmed · Mean L1 (°) ↓">@8k 整段含静止 · 平均误差 L1 (°) ↓</strong></td><td class="num">4.49° ± 0.04°</td><td class="num val-hit">5.07° ± 0.20°</td><td class="num val-ok">4.51° ± 0.11°（消除 96% 偏移）</td></tr>
+              <tr><td><strong data-zh="@8k 整段含静止 · 抖动 Accel RMS ↓" data-en="@8k Full untrimmed · Accel RMS ↓">@8k 整段含静止 · 抖动 Accel RMS ↓</strong></td><td class="num">2,219</td><td class="num val-hit">2,793</td><td class="num val-ok">2,244（贴平原盘）</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout"
-             data-zh-html="<strong>正反两面全摆桌面：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，<code>v2.4.4</code> 用 <strong>4.84 秒</strong>（首屏 49.8 ms）群体校准后 40/40 全留、评分 <strong>89.8 → 100.0</strong>、修掉 3 处原生毛刺、裁掉 <strong>-13.7%</strong> 头尾发呆帧（9,664 → 8,344）。训练前半程（<strong>@4k</strong>），洗完的数据在真正干活的动作区更稳，抖动显著压低 <strong>-12.3%</strong>（双侧 Wilcoxon <code>p=0.0020</code>，22/30 轨胜出），L1 与 p99 也同步更低；训满到 <strong>@8k</strong> 时，原盘在动作区追成统计打平（<code>p=0.37</code>），而在「带 ~13% 静止头尾」的整段评分里，没裁剪的原盘明显更擅长开头静坐不动（<code>+0.59°</code>）。实用建议很直接：<strong>如果真机部署需要先静止等触发，裁剪时留 5 帧缓冲边，别切太紧。</strong>"
-             data-en-html="<strong>Both sides in the open:</strong> on unmodified official <code>lerobot/svla_so101_pickplace</code>, <code>v2.4.4</code> cohort calibration kept 40/40 (score <strong>89.8 → 100.0</strong> in <strong>4.84 s</strong>), fixed 3 real spikes, and trimmed <strong>-13.7%</strong> idle borders. At <strong>@4k</strong>, cleaned policies converged significantly smoother inside the active motion window (<strong>-12.3%</strong> accel, two-sided Wilcoxon <code>p=0.0020</code>, 22/30 wins) with lower L1 and p99. By <strong>@8k</strong>, raw catches up to a statistical tie on active span (<code>p=0.37</code>) and stays tighter along the ~13% motionless borders (<code>+0.59°</code>). Practical rule: <strong>keep a ~5-frame margin if your arm waits motionless for a trigger.</strong>">
-          <strong>正反两面全摆桌面：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，<code>v2.4.4</code> 用 <strong>4.84 秒</strong>（首屏 49.8 ms）群体校准后 40/40 全留、评分 <strong>89.8 → 100.0</strong>、修掉 3 处原生毛刺、裁掉 <strong>-13.7%</strong> 头尾发呆帧（9,664 → 8,344）。训练前半程（<strong>@4k</strong>），洗完的数据在真正干活的动作区更稳，抖动显著压低 <strong>-12.3%</strong>（双侧 Wilcoxon <code>p=0.0020</code>，22/30 轨胜出），L1 与 p99 也同步更低；训满到 <strong>@8k</strong> 时，原盘在动作区追成统计打平（<code>p=0.37</code>），而在「带 ~13% 静止头尾」的整段评分里，没裁剪的原盘明显更擅长开头静坐不动（<code>+0.59°</code>）。实用建议很直接：<strong>如果真机部署需要先静止等触发，裁剪时留 5 帧缓冲边，别切太紧。</strong>
+             data-zh-html="<strong>零注噪原生真机实测与裁剪边界规律：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，<code>4.84 秒</code>（首屏 49.8 ms）群体校准后 40/40 全留、均分 <strong>89.8 → 100.0</strong>、修掉 3 处原生毛刺。<code>v2.6.2</code> 对比了「裁剪头尾」与「关闭裁剪（<code>No-Trim</code>）」两组策略：训练前期裁剪能把动作区抖动压低 <code>-13.3%</code>；但在开环整段评测里，<code>v2.6.2 No-Trim</code> 仅做毛刺修复与零奈奎斯特平滑，消除了 <strong>96%</strong> 的起始静止边界偏移（整段 L1 <strong>4.51°</strong> vs 裁剪版 5.07°，贴平原盘 4.49°）。实用建议：<strong>若真机部署需要先静止等触发，关闭头尾裁剪或留 5 帧缓冲边。</strong>"
+             data-en-html="<strong>Zero-injection real SO-101 &amp; trim-boundary rule:</strong> on unmodified official <code>lerobot/svla_so101_pickplace</code>, cohort calibration kept 40/40 (score <strong>89.8 → 100.0</strong> in <strong>4.84 s</strong>) and repaired 3 real spikes. Comparing <code>With-Trim</code> vs. <code>No-Trim</code> in <code>v2.6.2</code> shows trimming accelerates early smoothing (<code>-13.3%</code> accel at 4k), while disabling head-idle trimming (<code>v2.6.2 No-Trim</code>) eliminates <strong>96%</strong> of the open-loop start-pose boundary shift (full-span L1 <strong>4.51°</strong> vs. 5.07° trimmed, matching 4.49° raw). Rule of thumb: <strong>keep a ~5-frame margin or disable head-trim when your robot waits motionless for a trigger.</strong>">
+          <strong>零注噪原生真机实测与裁剪边界规律：</strong>直接拉官方真机 <code>lerobot/svla_so101_pickplace</code>，<code>4.84 秒</code>（首屏 49.8 ms）群体校准后 40/40 全留、均分 <strong>89.8 → 100.0</strong>、修掉 3 处原生毛刺。<code>v2.6.2</code> 对比了「裁剪头尾」与「关闭裁剪（<code>No-Trim</code>）」两组策略：训练前期裁剪能把动作区抖动压低 <code>-13.3%</code>；但在开环整段评测里，<code>v2.6.2 No-Trim</code> 仅做毛刺修复与零奈奎斯特平滑，消除了 <strong>96%</strong> 的起始静止边界偏移（整段 L1 <strong>4.51°</strong> vs 裁剪版 5.07°，贴平原盘 4.49°）。实用建议：<strong>若真机部署需要先静止等触发，关闭头尾裁剪或留 5 帧缓冲边。</strong>
         </div>
       </div>
 
       <!-- Track 5 (NEW): Native Real Tactile Dexterous TAPTIC (v2.4.4 2×3 T4) -->
       <div class="tab-panel" id="panel-taptic">
         <figure class="figure-box">
-          <img class="zoomable" src="../assets/rwb/taptic-native-3seed-benchmark.png" alt="v2.4.4 零注噪真实触觉灵巧手 TAPTIC 三种子对比图" loading="lazy" />
+          <img class="zoomable" src="../assets/rwb/taptic-real-v262-benchmark.png" alt="v2.6.2 零注噪真实触觉灵巧手 TAPTIC 无损毛刺修复与三种子分维度精度实测图" loading="lazy" />
         </figure>
         <div class="table-wrap">
           <table class="data-table">
@@ -275,13 +276,16 @@
         </div>
       </div>
 
-      <!-- Track 6: Export Speed & v2.4.5 QC F1 -->
+      <!-- Track 6: Zero-Nyquist PSD & Export Speed / QC F1 -->
       <div class="tab-panel" id="panel-speed">
+        <figure class="figure-box">
+          <img class="zoomable" src="../assets/rwb/nyquist-psd-v262.png" alt="v2.6.2 零奈奎斯特 FIR 频响曲线与 50Hz ALOHA 动作速度功率谱密度实测图" loading="lazy" />
+        </figure>
         <div class="table-wrap" style="margin-bottom:18px;">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-zh="v2.4.5 实测项（云端 + 本地全公开复现）" data-en="v2.4.5 measured check (cloud + local reproducible)">v2.4.5 实测项（云端 + 本地全公开复现）</th>
+                <th data-zh="v2.6.2 实测项（云端 + 本地全公开复现）" data-en="v2.6.2 measured check (cloud + local reproducible)">v2.6.2 实测项（云端 + 本地全公开复现）</th>
                 <th data-zh="实测结果" data-en="Measured">实测结果</th>
                 <th data-zh="备注" data-en="Notes">备注</th>
               </tr>
@@ -498,27 +502,27 @@
       </div>
 
       <div class="tab-bar" role="tablist">
-        <button class="tab-btn on" type="button" data-shot="../assets/rwb/studio-v220-overview.png"
-                data-cap-zh="v2.2+ 四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。"
-                data-cap-en="v2.2+ health dashboard: 23 live rules, multi-modal action conflict alerts, and 8×8 workspace coverage heatmap."
+        <button class="tab-btn on" type="button" data-shot="../assets/rwb/studio-v260-overview.png"
+                data-cap-zh="v2.6.0 暗黑工作站四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。"
+                data-cap-en="v2.6.0 dark workstation 4D dashboard: 23 live rules, multi-modal action conflict alerts, and 8×8 workspace coverage heatmap."
                 data-zh="23 项四维看板" data-en="23-rule dashboard">23 项四维看板</button>
-        <button class="tab-btn" type="button" data-shot="../assets/rwb/studio-v201-pro-3d.png"
-                data-cap-zh="专业模式：左边坏片置顶，中间双摄同步，底下红线直指第 101 帧毛刺，右边可拖 3D 轨迹和深度伪彩（首屏 113 ms）。"
-                data-cap-en="Pro Mode: worst runs left, synced dual cams center, red line on frame-101 spike, draggable 3D trajectory + Turbo depth right (113 ms open)."
-                data-zh="专业波形 + 3D" data-en="Pro waves + 3D">专业波形 + 3D</button>
+        <button class="tab-btn" type="button" data-shot="../assets/rwb/studio-v260-pro-3d.png"
+                data-cap-zh="可拖拽三栏 Pro 工作台：左边坏片置顶，中间双摄同步，底下红线直指第 101 帧毛刺，右边 Three.js WebGL2 交互式 3D 轨迹点击红球直跳突变帧。"
+                data-cap-en="Resizable 3-pane Pro Workbench: worst runs left, synced dual cams center, 60 fps waveform on frame-101 spike, and Three.js WebGL2 3D trajectory with clickable anomaly spheres."
+                data-zh="Pro 三栏 + Three.js 3D" data-en="Pro 3-pane + Three.js 3D">Pro 三栏 + Three.js 3D</button>
         <button class="tab-btn" type="button" data-shot="../assets/rwb/studio-v201-vlm-triage.png"
                 data-cap-zh="可选 AI 助手：填本地 Ollama 或云端 Qwen-VL / Gemini 看四宫格复核；什么 Key 都不填自动退回离线规则搜索。"
                 data-cap-en="Optional VLM helper: local Ollama or Qwen-VL/Gemini with 4-frame grids—or leave blank for offline heuristic search."
                 data-zh="可选 AI 助手" data-en="Optional VLM">可选 AI 助手</button>
         <button class="tab-btn" type="button" data-shot="../assets/rwb/robodata-studio-demo.gif"
-                data-cap-zh="15 秒实操动图：只读打开、自动排序、修毛刺叠前后曲线对比、硬链接零拷贝导出。"
-                data-cap-en="15-second live capture: read-only open, auto-ranking, spike fix with Before/After overlay, and zero-copy export."
-                data-zh="15 秒操作动图" data-en="15s live clip">15 秒操作动图</button>
+                data-cap-zh="12 秒暗黑工作站实操动图：只读打开、自动体检排序、Three.js 3D 红球定位飞点并硬链接零拷贝导出。"
+                data-cap-en="12-second dark workstation capture: read-only open, auto-ranking, Three.js 3D crimson anomaly jump, and zero-copy export."
+                data-zh="12 秒操作动图" data-en="12s live clip">12 秒操作动图</button>
       </div>
 
       <figure class="figure-box">
-        <img id="shotImg" class="zoomable" src="../assets/rwb/studio-v220-overview.png" alt="RoboData 实拍截图" />
-        <figcaption class="figure-cap" id="shotCap">v2.2+ 四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。</figcaption>
+        <img id="shotImg" class="zoomable" src="../assets/rwb/studio-v260-overview.png" alt="RoboData v2.6.0 暗黑工作站实拍截图" />
+        <figcaption class="figure-cap" id="shotCap">v2.6.0 暗黑工作站四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。</figcaption>
       </figure>
     </div>
   </section>
