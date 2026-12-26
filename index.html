@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MAHONGHAO — 本地开源工具 · 具身数据与多 Agent 协作</title>
-  <meta name="description" content="MAHONGHAO 开源工具主页：RoboData 具身数据本地质检与修复工作台（v2.6.2，MIT），以及 agent-shared-workspace 多 Coding Agent 纯文本共享记忆（v0.4.1，MIT）。" />
+  <meta name="description" content="MAHONGHAO 开源工具主页：RoboData 具身数据本地质检、修复与预标注工作台，以及 agent-shared-workspace 多 Coding Agent 纯文本共享记忆。" />
   <meta property="og:title" content="MAHONGHAO — 本地开源工具" />
-  <meta property="og:description" content="把一线踩过的坑，做成跑在本地、开箱能用的小工具：RoboData（v2.6.2）与 agent-shared-workspace（v0.4.1）。" />
+  <meta property="og:description" content="跑在本地的开源工具：RoboData 与 agent-shared-workspace，用实测数据和互动页说话。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
@@ -38,9 +38,9 @@
         <div class="tag-line" data-zh="一线具身数据与多模态工程背景 / MIT 开源" data-en="Embodied AI data &amp; multimodal engineering / MIT open source">一线具身数据与多模态工程背景 / MIT 开源</div>
         <h1 class="hero-title" data-zh="把一线踩过的坑，做成跑在本地的好工具。" data-en="Local tools built from real engineering bugs.">把一线踩过的坑，做成跑在本地的好工具。</h1>
         <p class="hero-lead"
-           data-zh="平时折腾最多的，是两件天天浪费半天时间的真麻烦：几条带毛刺的机器人轨迹毁掉一整晚训练，以及同时开着几个 Coding Agent 却互相失忆。这里的工具全跑在你自己电脑上，绝不改原文件，不绑云端。"
-           data-en="I build small local-first tools for two recurring headaches: bad robot teleop demos ruining overnight training runs, and multiple coding agents forgetting the exact same bug. Everything runs on your own machine, leaves source files untouched, and carries zero cloud lock-in.">
-          平时折腾最多的，是两件天天浪费半天时间的真麻烦：几条带毛刺的机器人轨迹毁掉一整晚训练，以及同时开着几个 Coding Agent 却互相失忆。这里的工具全跑在你自己电脑上，绝不改原文件，不绑云端。
+           data-zh="围绕一线具身数据与多 Agent 协作做的本地开源工具：在开训前检出并修复坏轨迹、用 3×3 视觉采样辅助预标注，以及让多个 Coding Agent 共用同一套纯文本记忆。全部在本地运行，默认只读，无云端绑定。"
+           data-en="Local-first open-source tools built around embodied AI data engineering and multi-agent collaboration: audit and repair robot demos before training, pre-annotate with quality-aware 3×3 VLM sampling, and share plain-text memory across coding agents. Everything runs locally and read-only by default.">
+          围绕一线具身数据与多 Agent 协作做的本地开源工具：在开训前检出并修复坏轨迹、用 3×3 视觉采样辅助预标注，以及让多个 Coding Agent 共用同一套纯文本记忆。全部在本地运行，默认只读，无云端绑定。
         </p>
         <div class="cta-row">
           <a class="btn primary" href="robodata/" data-zh="体验 RoboData 互动页" data-en="Explore RoboData">体验 RoboData 互动页</a>
@@ -64,11 +64,11 @@
           <div class="stage-metrics">
             <div class="mini-stat">
               <strong class="accent">PushT +19.9 pp</strong>
-              <span data-zh="修好留下 vs 直接全删（p=2.3e-10），≥95% 成功率 18.7% → 50.7%" data-en="Rescue vs. drop (p=2.3e-10); ≥95% success 18.7% → 50.7%">修好留下 vs 直接全删（p=2.3e-10），≥95% 成功率 18.7% → 50.7%</span>
+              <span data-zh="修好留下对比全删，高精度推到位 18.7% → 50.7%" data-en="Rescue vs. drop-only; high-precision 18.7% → 50.7%">修好留下对比全删，高精度推到位 18.7% → 50.7%</span>
             </div>
             <div class="mini-stat">
-              <strong>ALOHA 46.7%</strong>
-              <span data-zh="50Hz 双臂滞后召回 8/8，较全删 +14.0 pp (p=0.0015)，坏片 100% F1" data-en="8/8 50 Hz lag recall, +14.0 pp vs drop-only (p=0.0015), 100% F1">50Hz 双臂滞后召回 8/8，较全删 +14.0 pp (p=0.0015)，坏片 100% F1</span>
+              <strong>Block-QA 97.9%</strong>
+              <span data-zh="序列 AUC 97.9% · 783 FPS，ALOHA 成功率 46.7%" data-en="97.9% seq AUC · 783 FPS; ALOHA transfer 46.7%">序列 AUC 97.9% · 783 FPS，ALOHA 成功率 46.7%</span>
             </div>
           </div>
           <div class="cmd-strip">
@@ -129,17 +129,17 @@
           </p>
 
           <ul class="point-list">
-            <li data-zh-html="<strong>拿官方策略实测过，修好留下比直接全删强</strong>：2D PushT（DiffusionPolicy，3 种子）<code>@20k</code> IoU 比直接全删高 <strong>+19.9 pp</strong>（<code>p=2.3e-10</code>），高精度推到位比例从 18.7% 提到 <strong>50.7%</strong>（超纯净上限 48.7%）；3D 双臂 ALOHA 50Hz 滞后召回拉满 8/8，<code>@20k</code> 成功率由 32.7% 提至 <strong>46.7%</strong>（<code>+14.0 pp, p=0.0015</code>）；真机 SO-101 批次相对滞后对齐将动作误差压至 <strong>4.68°</strong>（贴平纯净上限 4.65°）。"
-                data-en-html="<strong>Rescuing beats dropping, measured with official policies</strong>: on 2D PushT (DiffusionPolicy, 3 seeds), <code>@20k</code> IoU is <strong>+19.9 pp</strong> over drop-only (<code>p=2.3e-10</code>) and high-precision pushes rise from 18.7% to <strong>50.7%</strong> (edging clean oracle 48.7%); on 3D bimanual ALOHA, 50 Hz lag recall hits 8/8, lifting <code>@20k</code> transfer from 32.7% to <strong>46.7%</strong> (<code>+14.0 pp, p=0.0015</code>); on real SO-101, excess-lag calibration cuts error to <strong>4.68°</strong> (matching clean oracle 4.65°).">
-              <strong>拿官方策略实测过，修好留下比直接全删强</strong>：2D PushT（DiffusionPolicy，3 种子）<code>@20k</code> IoU 比直接全删高 <strong>+19.9 pp</strong>（<code>p=2.3e-10</code>），高精度推到位比例从 18.7% 提到 <strong>50.7%</strong>（超纯净上限 48.7%）；3D 双臂 ALOHA 50Hz 滞后召回拉满 8/8，<code>@20k</code> 成功率由 32.7% 提至 <strong>46.7%</strong>（<code>+14.0 pp, p=0.0015</code>）；真机 SO-101 批次相对滞后对齐将动作误差压至 <strong>4.68°</strong>（贴平纯净上限 4.65°）。
+            <li data-zh-html="<strong>官方策略闭环实测</strong>：2D PushT 自动修复比直接全删高 <strong>+19.9 pp</strong>，高精度推到位从 18.7% 提到 <strong>50.7%</strong>；3D ALOHA 50Hz 滞后召回拉满 8/8，成功率提至 <strong>46.7%</strong>；真机 SO-101 动作区误差压至 <strong>4.68°</strong>，贴平纯净上限 4.65°。"
+                data-en-html="<strong>Verified closed-loop policy gains</strong>: 2D PushT rescue beats drop-only by <strong>+19.9 pp</strong> with high-precision pushes jumping 18.7% → <strong>50.7%</strong>; 3D ALOHA hits 8/8 lag recall and <strong>46.7%</strong> transfer; real SO-101 cuts active-span error to <strong>4.68°</strong> vs. 4.65° clean.">
+              <strong>官方策略闭环实测</strong>：2D PushT 自动修复比直接全删高 <strong>+19.9 pp</strong>，高精度推到位从 18.7% 提到 <strong>50.7%</strong>；3D ALOHA 50Hz 滞后召回拉满 8/8，成功率提至 <strong>46.7%</strong>；真机 SO-101 动作区误差压至 <strong>4.68°</strong>，贴平纯净上限 4.65°。
             </li>
-            <li data-zh-html="<strong>不碰你娇贵的训练环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（免装 TensorFlow）、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>（免装 ROS 1，残包可救）；多天合并默认硬链接分片，绕开 <code>lerobot#5576</code> 时间戳炸裂。"
-                data-en-html="<strong>Never wrecks your training box</strong>: Pure-Python readers for LeRobot v2/v3, HuggingFace, HDF5, RLDS (no TensorFlow), ROS 2 <code>.mcap</code>, and ROS 1 <code>.bag</code> (recovers crashed bags), plus hardlinked shard merging that avoids <code>lerobot#5576</code>.">
-              <strong>不碰你娇贵的训练环境</strong>：纯 Python 读取 LeRobot v2/v3、HuggingFace、HDF5、RLDS（免装 TensorFlow）、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>（免装 ROS 1，残包可救）；多天合并默认硬链接分片，绕开 <code>lerobot#5576</code> 时间戳炸裂。
+            <li data-zh-html="<strong>4×4 Block-QA 与 3×3 VLM 预标注</strong>：纯 NumPy 视觉质检序列 AUC <strong>97.9%</strong>、帧级 AUC <strong>99.2%</strong>，随机干扰坏格率由 14.25% 降至 <strong>0.83%</strong>；运动拐点采样搭配 CPU 谷值分工在 577 Token 下实现 <strong>78.7%</strong> 对齐边界命中率。"
+                data-en-html="<strong>4×4 Block-QA &amp; 3×3 VLM pre-annotation</strong>: pure-NumPy visual screening hits <strong>97.9%</strong> seq AUC and <strong>99.2%</strong> frame AUC, cutting bad tiles 14.25% → <strong>0.83%</strong>; decoupled CPU valleys + VLM semantics reach <strong>78.7%</strong> aligned BF1 at ~577 tokens.">
+              <strong>4×4 Block-QA 与 3×3 VLM 预标注</strong>：纯 NumPy 视觉质检序列 AUC <strong>97.9%</strong>、帧级 AUC <strong>99.2%</strong>，随机干扰坏格率由 14.25% 降至 <strong>0.83%</strong>；运动拐点采样搭配 CPU 谷值分工在 577 Token 下实现 <strong>78.7%</strong> 对齐边界命中率。
             </li>
-            <li data-zh-html="<strong>给标注员和外包也能直接用</strong>：双击桌面图标无黑框弹出独立软件窗口（关窗自动干净退出，0 MB 体积膨胀），支持 6 格式 23 项物理/视觉检查、&gt;6-DoF 关节分页波形、零代码 JSON 自定义厂规与几 KB <code>recipe.json</code> 接力。"
-                data-en-html="<strong>Built for real collection teams</strong>: Double-click desktop icons launch a chromeless standalone app window with zero console box &amp; clean auto-shutdown, plus unified 6-format 23-rule QC, &gt;6-DoF paged waveform banks, zero-code JSON custom rules, and lightweight <code>recipe.json</code> handoff.">
-              <strong>给标注员和外包也能直接用</strong>：双击桌面图标无黑框弹出独立软件窗口（关窗自动干净退出，0 MB 体积膨胀），支持 6 格式 23 项物理/视觉检查、&gt;6-DoF 关节分页波形、零代码 JSON 自定义厂规与几 KB <code>recipe.json</code> 接力。
+            <li data-zh-html="<strong>6 格式纯 Python 只读与团队协作</strong>：直开 LeRobot v2/v3、HuggingFace、HDF5、RLDS、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>，独立进程或桌面图标即开，通过 <code>recipe.json</code> 接力并规避 <code>lerobot#5576</code> 合并冲突。"
+                data-en-html="<strong>6-format pure-Python reader &amp; team handoff</strong>: opens LeRobot v2/v3, HuggingFace, HDF5, RLDS, ROS 2 <code>.mcap</code>, and ROS 1 <code>.bag</code> locally with standalone desktop launchers, lightweight <code>recipe.json</code> handoff, and safe sharded merges.">
+              <strong>6 格式纯 Python 只读与团队协作</strong>：直开 LeRobot v2/v3、HuggingFace、HDF5、RLDS、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>，独立进程或桌面图标即开，通过 <code>recipe.json</code> 接力并规避 <code>lerobot#5576</code> 合并冲突。
             </li>
           </ul>
 
@@ -246,17 +246,17 @@ Day 4 (上向量库):   搜出来一堆过时碎片，想删一句还得重建�
           </p>
 
           <ul class="point-list">
-            <li data-zh-html="<strong>多 Agent 并发写绝不撕文件</strong>：Windows 走 <code>msvcrt</code>、Linux/macOS 走 <code>fcntl</code> 跨进程排他锁，8 进程并发压测编号连续零冲突。"
-                data-en-html="<strong>Concurrent writes stay intact</strong>: Cross-process locking via <code>msvcrt</code> on Windows and <code>fcntl</code> on Unix, stress-tested across 8 parallel processes with zero ID collisions.">
-              <strong>多 Agent 并发写绝不撕文件</strong>：Windows 走 <code>msvcrt</code>、Linux/macOS 走 <code>fcntl</code> 跨进程排他锁，8 进程并发压测编号连续零冲突。
+            <li data-zh-html="<strong>多 Agent 并发写安全</strong>：Windows 使用 <code>msvcrt</code>、Linux/macOS 使用 <code>fcntl</code> 跨进程文件锁，8 进程并发压测编号连续无冲突。"
+                data-en-html="<strong>Concurrent writes stay intact</strong>: Cross-process locking via <code>msvcrt</code> on Windows and <code>fcntl</code> on Unix, verified across 8 parallel processes with zero ID collisions.">
+              <strong>多 Agent 并发写安全</strong>：Windows 使用 <code>msvcrt</code>、Linux/macOS 使用 <code>fcntl</code> 跨进程文件锁，8 进程并发压测编号连续无冲突。
             </li>
-            <li data-zh-html="<strong>两阶段收件箱防记忆发臭</strong>：Agent 发现的新坑先落 <code>inbox</code> 暂存，你扫一眼点头后再原子提升为正式 <code>EXP-XXX</code>，顺带配 <code>pre-commit</code> 拦住误提交的明文密钥。"
-                data-en-html="<strong>Two-stage inbox prevents memory rot</strong>: Agent findings land in <code>inbox</code> first and only become formal <code>EXP-XXX</code> entries after you approve, backed by a <code>pre-commit</code> secret guard.">
-              <strong>两阶段收件箱防记忆发臭</strong>：Agent 发现的新坑先落 <code>inbox</code> 暂存，你扫一眼点头后再原子提升为正式 <code>EXP-XXX</code>，顺带配 <code>pre-commit</code> 拦住误提交的明文密钥。
+            <li data-zh-html="<strong>两阶段收件箱管理</strong>：Agent 新发现的经验先落 <code>inbox</code>，人工确认后再提升为正式 <code>EXP-XXX</code>，配合 <code>pre-commit</code> 密钥检查保持仓库干净。"
+                data-en-html="<strong>Two-stage inbox curation</strong>: Agent findings land in <code>inbox</code> first and graduate to formal <code>EXP-XXX</code> entries after review, backed by a <code>pre-commit</code> secret guard.">
+              <strong>两阶段收件箱管理</strong>：Agent 新发现的经验先落 <code>inbox</code>，人工确认后再提升为正式 <code>EXP-XXX</code>，配合 <code>pre-commit</code> 密钥检查保持仓库干净。
             </li>
-            <li data-zh-html="<strong>人机分治 + 零缓存中英 BM25</strong>：<code>digest</code> 给人看清爽总览，<code>brief</code> 给 Agent 吐脱敏省 Token 冷启动包，<code>exp search / recommend</code> 支持中英同义词秒搜老坑。"
-                data-en-html="<strong>Dual Human/Agent views + in-memory BM25</strong>: <code>digest</code> builds a clean overview for humans, <code>brief</code> builds a privacy-filtered token-budgeted packet for agents, and bilingual BM25 recalls matching pitfalls.">
-              <strong>人机分治 + 零缓存中英 BM25</strong>：<code>digest</code> 给人看清爽总览，<code>brief</code> 给 Agent 吐脱敏省 Token 冷启动包，<code>exp search / recommend</code> 支持中英同义词秒搜老坑。
+            <li data-zh-html="<strong>人机分治与内存 BM25</strong>：<code>digest</code> 面向人类生成总览，<code>brief</code> 为 Agent 输出脱敏冷启动上下文，<code>exp search</code> 支持中英同义词检索。"
+                data-en-html="<strong>Dual Human/Agent views + in-memory BM25</strong>: <code>digest</code> builds a clean overview for humans, <code>brief</code> builds a privacy-filtered packet for agents, and bilingual BM25 recalls matching pitfalls.">
+              <strong>人机分治与内存 BM25</strong>：<code>digest</code> 面向人类生成总览，<code>brief</code> 为 Agent 输出脱敏冷启动上下文，<code>exp search</code> 支持中英同义词检索。
             </li>
           </ul>
 
@@ -292,8 +292,8 @@ Day 4 (上向量库):   搜出来一堆过时碎片，想删一句还得重建�
         <article class="card">
           <div>
             <div class="card-num">02</div>
-            <h3 data-zh="真机实测，数字可复查" data-en="Measured on real robots">真机实测，数字可复查</h3>
-            <p data-zh="拿 HuggingFace 官方策略做 3 种子对照：PushT 上修好留下比直接全删，高精度推到位的比例从 18.7% 提到 48.7%（p ≈ 1e-9），和全纯净数据持平；真机 SO-101 40 条轨迹 4.84 秒体检完。主要实验都附 Colab 复现笔记本。" data-en="3-seed controlled runs with official HuggingFace policies: on PushT, rescuing instead of dropping lifts high-precision pushes from 18.7% to 48.7% (p ≈ 1e-9), matching clean data; 40 real SO-101 episodes audited in 4.84 s. Key experiments ship with ready-to-run Colab notebooks.">拿 HuggingFace 官方策略做 3 种子对照：PushT 上修好留下比直接全删，高精度推到位的比例从 18.7% 提到 48.7%（p ≈ 1e-9），和全纯净数据持平；真机 SO-101 40 条轨迹 4.84 秒体检完。主要实验都附 Colab 复现笔记本。</p>
+            <h3 data-zh="真机实测，结果附完整附录" data-en="Measured on real robots">真机实测，结果附完整附录</h3>
+            <p data-zh="使用 HuggingFace 官方策略与双云端视觉大模型完成对照验证：PushT 高精度推到位比例由 18.7% 升至 50.7%，Block-QA 视觉质检序列 AUC 达 97.9%，真机 SO-101 40 条轨迹 4.84 秒体检完毕。完整配对检验与复现脚本收在实验附录和 Colab 笔记本中。" data-en="Verified with official HuggingFace policies and two cloud VLMs: PushT high-precision pushes rise from 18.7% to 50.7%, Block-QA reaches 97.9% seq AUC, and 40 real SO-101 episodes audit in 4.84 s. Full paired tests and reproduction scripts live in the benchmark appendices and Colab notebooks.">使用 HuggingFace 官方策略与双云端视觉大模型完成对照验证：PushT 高精度推到位比例由 18.7% 升至 50.7%，Block-QA 视觉质检序列 AUC 达 97.9%，真机 SO-101 40 条轨迹 4.84 秒体检完毕。完整配对检验与复现脚本收在实验附录和 Colab 笔记本中。</p>
           </div>
         </article>
 
