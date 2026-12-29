@@ -52,7 +52,7 @@
       <div class="stage-card" aria-label="主力开源工具实时预览">
         <div class="stage-tabs" role="tablist">
           <button class="stage-tab on" type="button" role="tab" aria-selected="true" data-hero-tab="robodata"
-                  data-zh="RoboData v2.6.2" data-en="RoboData v2.6.2">RoboData v2.6.2</button>
+                  data-zh="RoboData v2.7.0" data-en="RoboData v2.7.0">RoboData v2.7.0</button>
           <button class="stage-tab" type="button" role="tab" aria-selected="false" data-hero-tab="workspace"
                   data-zh="Shared Workspace v0.4.1" data-en="Shared Workspace v0.4.1">Shared Workspace v0.4.1</button>
         </div>
@@ -108,13 +108,13 @@
           <div class="sec-index">01 / RoboData</div>
           <h2 class="sec-title" data-zh="别等显卡跑了一整晚，才发现机器人数据里混了坏片。" data-en="Catch and repair bad robot demos locally before training.">别等显卡跑了一整晚，才发现机器人数据里混了坏片。</h2>
         </div>
-        <span class="sec-meta">robodata-workbench v2.6.2 · MIT</span>
+        <span class="sec-meta">robodata-workbench v2.7.0 · MIT</span>
       </div>
 
       <div class="feature-split">
         <div>
           <div class="pill-row">
-            <span class="pill ok">PyPI v2.6.2</span>
+            <span class="pill ok">PyPI v2.7.0</span>
             <span class="pill">MIT</span>
             <span class="pill accent" data-zh="PushT 77.0% · ≥95% 50.7%" data-en="PushT 77.0% · ≥95% 50.7%">PushT 77.0% · ≥95% 50.7%</span>
             <span class="pill" data-zh="ALOHA 100% F1" data-en="ALOHA 100% F1">ALOHA 100% F1</span>
@@ -129,17 +129,17 @@
           </p>
 
           <ul class="point-list">
-            <li data-zh-html="<strong>官方策略闭环实测</strong>：2D PushT 自动修复比直接全删高 <strong>+19.9 pp</strong>，高精度推到位从 18.7% 提到 <strong>50.7%</strong>；3D ALOHA 50Hz 滞后召回拉满 8/8，成功率提至 <strong>46.7%</strong>；真机 SO-101 动作区误差压至 <strong>4.68°</strong>，贴平纯净上限 4.65°。"
-                data-en-html="<strong>Verified closed-loop policy gains</strong>: 2D PushT rescue beats drop-only by <strong>+19.9 pp</strong> with high-precision pushes jumping 18.7% → <strong>50.7%</strong>; 3D ALOHA hits 8/8 lag recall and <strong>46.7%</strong> transfer; real SO-101 cuts active-span error to <strong>4.68°</strong> vs. 4.65° clean.">
-              <strong>官方策略闭环实测</strong>：2D PushT 自动修复比直接全删高 <strong>+19.9 pp</strong>，高精度推到位从 18.7% 提到 <strong>50.7%</strong>；3D ALOHA 50Hz 滞后召回拉满 8/8，成功率提至 <strong>46.7%</strong>；真机 SO-101 动作区误差压至 <strong>4.68°</strong>，贴平纯净上限 4.65°。
+            <li data-zh-html="<strong>官方策略闭环实测</strong>：2D PushT 自动修复比直接全删高 +19.9 pp，高精度推到位从 18.7% 提到 50.7%；3D ALOHA 50Hz 滞后召回 8/8，成功率提至 46.7%；真机 SO-101 动作区误差压至 4.68°，贴平纯净上限 4.65°。"
+                data-en-html="<strong>Verified closed-loop policy gains</strong>: 2D PushT rescue beats drop-only by +19.9 pp with high-precision pushes jumping 18.7% → 50.7%; 3D ALOHA hits 8/8 lag recall and 46.7% transfer; real SO-101 cuts active-span error to 4.68° vs. 4.65° clean.">
+              <strong>官方策略闭环实测</strong>：2D PushT 自动修复比直接全删高 +19.9 pp，高精度推到位从 18.7% 提到 50.7%；3D ALOHA 50Hz 滞后召回 8/8，成功率提至 46.7%；真机 SO-101 动作区误差压至 4.68°，贴平纯净上限 4.65°。
             </li>
-            <li data-zh-html="<strong>4×4 Block-QA 与 3×3 VLM 预标注</strong>：纯 NumPy 视觉质检序列 AUC <strong>97.9%</strong>、帧级 AUC <strong>99.2%</strong>，随机干扰坏格率由 14.25% 降至 <strong>0.83%</strong>；运动拐点采样搭配 CPU 谷值分工在 577 Token 下实现 <strong>78.7%</strong> 对齐边界命中率。"
-                data-en-html="<strong>4×4 Block-QA &amp; 3×3 VLM pre-annotation</strong>: pure-NumPy visual screening hits <strong>97.9%</strong> seq AUC and <strong>99.2%</strong> frame AUC, cutting bad tiles 14.25% → <strong>0.83%</strong>; decoupled CPU valleys + VLM semantics reach <strong>78.7%</strong> aligned BF1 at ~577 tokens.">
-              <strong>4×4 Block-QA 与 3×3 VLM 预标注</strong>：纯 NumPy 视觉质检序列 AUC <strong>97.9%</strong>、帧级 AUC <strong>99.2%</strong>，随机干扰坏格率由 14.25% 降至 <strong>0.83%</strong>；运动拐点采样搭配 CPU 谷值分工在 577 Token 下实现 <strong>78.7%</strong> 对齐边界命中率。
+            <li data-zh-html="<strong>Block-QA 与 3×3 / 1×3 VLM 预标注</strong>：纯 NumPy 4×4 视觉质检序列 AUC 97.9%、帧级 AUC 99.2%；<code>qa_swap_only_3x3</code> 将随机干扰坏格率由 14.25% 降至 1.10%，CPU 谷值配合 <code>1×3</code> 三帧横条在 625–1,423 Token 下实现双模型 86.1% 语义准确率与 78.7% 干净边界命中率。"
+                data-en-html="<strong>Block-QA &amp; 3×3 / 1×3 VLM pre-annotation</strong>: pure-NumPy 4×4 visual screening hits 97.9% seq AUC and 99.2% frame AUC; <code>qa_swap_only_3x3</code> cuts bad tiles 14.25% → 1.10%, and CPU valleys plus a <code>1×3</code> strip reach 86.1% semantic accuracy on both cloud VLMs at 625–1,423 tokens (78.7% clean BF1).">
+              <strong>Block-QA 与 3×3 / 1×3 VLM 预标注</strong>：纯 NumPy 4×4 视觉质检序列 AUC 97.9%、帧级 AUC 99.2%；<code>qa_swap_only_3x3</code> 将随机干扰坏格率由 14.25% 降至 1.10%，CPU 谷值配合 <code>1×3</code> 三帧横条在 625–1,423 Token 下实现双模型 86.1% 语义准确率与 78.7% 干净边界命中率。
             </li>
-            <li data-zh-html="<strong>6 格式纯 Python 只读与团队协作</strong>：直开 LeRobot v2/v3、HuggingFace、HDF5、RLDS、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>，独立进程或桌面图标即开，通过 <code>recipe.json</code> 接力并规避 <code>lerobot#5576</code> 合并冲突。"
-                data-en-html="<strong>6-format pure-Python reader &amp; team handoff</strong>: opens LeRobot v2/v3, HuggingFace, HDF5, RLDS, ROS 2 <code>.mcap</code>, and ROS 1 <code>.bag</code> locally with standalone desktop launchers, lightweight <code>recipe.json</code> handoff, and safe sharded merges.">
-              <strong>6 格式纯 Python 只读与团队协作</strong>：直开 LeRobot v2/v3、HuggingFace、HDF5、RLDS、ROS 2 <code>.mcap</code> 与 ROS 1 <code>.bag</code>，独立进程或桌面图标即开，通过 <code>recipe.json</code> 接力并规避 <code>lerobot#5576</code> 合并冲突。
+            <li data-zh-html="<strong>6 格式纯 Python 只读与团队协作</strong>：直开 LeRobot v2/v3、HuggingFace、HDF5、RLDS、ROS 2 <code>.mcap</code>（含两级嵌套录包目录）与 ROS 1 <code>.bag</code>，独立窗口或桌面图标即开，用 <code>recipe.json</code> 接力并规避 <code>lerobot#5576</code> 合并冲突。"
+                data-en-html="<strong>6-format pure-Python reader &amp; team handoff</strong>: opens LeRobot v2/v3, HuggingFace, HDF5, RLDS, ROS 2 <code>.mcap</code> (including 2-level nested batch layouts), and ROS 1 <code>.bag</code> locally with standalone desktop launchers, lightweight <code>recipe.json</code> handoff, and safe sharded merges.">
+              <strong>6 格式纯 Python 只读与团队协作</strong>：直开 LeRobot v2/v3、HuggingFace、HDF5、RLDS、ROS 2 <code>.mcap</code>（含两级嵌套录包目录）与 ROS 1 <code>.bag</code>，独立窗口或桌面图标即开，用 <code>recipe.json</code> 接力并规避 <code>lerobot#5576</code> 合并冲突。
             </li>
           </ul>
 
@@ -154,28 +154,52 @@
 
         <div class="stage-card">
           <div class="stage-tabs" role="tablist">
-            <button class="stage-tab on" type="button" data-rwb-img="assets/rwb/studio-v260-overview.png"
-                    data-cap-zh="v2.6.0 暗黑工作站四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。"
-                    data-cap-en="v2.6.0 dark workstation 4D dashboard: 23 live rules, multi-modal action conflict alerts, and 8×8 workspace coverage heatmap."
-                    data-zh="23 项体检看板" data-en="23-rule dashboard">23 项体检看板</button>
-            <button class="stage-tab" type="button" data-rwb-img="assets/rwb/studio-v260-pro-3d.png"
-                    data-cap-zh="Pro 三栏工作台：左边按毛病排序，中间双摄同步，底下红线直指第 101 帧毛刺，右边 Three.js 3D 轨迹点击红球直跳突变帧。"
-                    data-cap-en="Pro 3-pane workbench: worst episodes ranked left, synced dual cameras center, 60 fps waveform on frame-101 spike, and Three.js 3D trajectory right."
-                    data-zh="波形与 3D 轨迹" data-en="Waves &amp; 3D view">波形与 3D 轨迹</button>
-            <button class="stage-tab" type="button" data-rwb-img="assets/rwb/robodata-v262-architecture.png"
-                    data-cap-zh="v2.6.2 只读体检与无损修复全链路架构：6 格式摄入 → 23+1 物理视觉质检 → 无损配方修复 → 实测策略收益。"
-                    data-cap-en="v2.6.2 read-only curation &amp; repair pipeline: 6-format ingest → 23+1 physical-visual QC → reversible remedies → verified policy gains."
-                    data-zh="v2.6.2 全链路架构" data-en="v2.6.2 pipeline">v2.6.2 全链路架构</button>
-            <button class="stage-tab" type="button" data-rwb-img="assets/rwb/robodata-studio-demo.gif"
-                    data-cap-zh="12 秒暗黑工作站本地实录：只读打开、自动体检排序、Three.js 3D 飞点跳转，最后硬链接零拷贝导出。"
-                    data-cap-en="12-second dark workstation capture: read-only open, auto-ranking, Three.js 3D anomaly jump, and zero-copy export."
-                    data-zh="12 秒实操动图" data-en="12s live clip">12 秒实操动图</button>
+            <button class="stage-tab on" type="button"
+                    data-src-zh="assets/rwb/studio-v262-overview.png"
+                    data-src-en="assets/rwb/studio-v262-overview-en.png"
+                    data-alt-zh="RoboData 深色工作站体检总览"
+                    data-alt-en="RoboData Obsidian dark guided overview"
+                    data-cap-zh="Obsidian 深色总览：23 项规则实时出分，全批 4 帧马达固有延迟标为提示不误扣分。"
+                    data-cap-en="Obsidian dark overview: 23 live rules with uniform 4-frame servo lag flagged as hardware info rather than penalized."
+                    data-zh="深色看板" data-en="Obsidian">深色看板</button>
+            <button class="stage-tab" type="button"
+                    data-src-zh="assets/rwb/studio-v262-overview-cleaned.png"
+                    data-src-en="assets/rwb/studio-v262-overview-cleaned-en.png"
+                    data-alt-zh="一键自动修好后评分从 83 升到 100"
+                    data-alt-en="Guided overview after 1-Click Auto-Clean (83 to 100)"
+                    data-cap-zh="点“一键自动修好”后：2 处飞点修补、8 条头尾裁剪，评分从 83 升到 100，原盘零改动。"
+                    data-cap-en="After 1-Click Auto-Clean: 2 spikes repaired and 8 idle borders trimmed, lifting the score from 83 to 100 with raw files untouched."
+                    data-zh="一键修好" data-en="Cleaned">一键修好</button>
+            <button class="stage-tab" type="button"
+                    data-src-zh="assets/rwb/studio-v262-overview-light.png"
+                    data-src-en="assets/rwb/studio-v262-overview-light-en.png"
+                    data-alt-zh="Clean Lab 浅色实验室主题总览"
+                    data-alt-en="RoboData Clean Lab light theme overview"
+                    data-cap-zh="右上角一键切到浅色实验室主题（Clean Lab），白天工位或投屏演示读数更清楚。"
+                    data-cap-en="One-click toggle to the Clean Lab light theme for daylight workstations or screen sharing."
+                    data-zh="浅色主题" data-en="Clean Lab">浅色主题</button>
+            <button class="stage-tab" type="button"
+                    data-src-zh="assets/rwb/studio-v262-pro-3d.png"
+                    data-src-en="assets/rwb/studio-v262-pro-3d-en.png"
+                    data-alt-zh="Pro 三栏工作台与 Three.js 3D 轨迹"
+                    data-alt-en="Pro 3-pane workbench with Three.js 3D trajectory"
+                    data-cap-zh="三栏专业模式：坏片置顶，双摄视频、多关节波形与 Three.js 3D 轨迹联动，点红球直跳第 101 帧飞点。"
+                    data-cap-en="3-pane Pro Workbench: worst runs ranked left, synced dual cameras, joint waveforms, and Three.js 3D trajectory jumping straight to frame #101."
+                    data-zh="Pro 3D" data-en="Pro 3D">Pro 3D</button>
+            <button class="stage-tab" type="button"
+                    data-src-zh="assets/rwb/robodata-studio-demo.gif"
+                    data-src-en="assets/rwb/robodata-studio-demo-en.gif"
+                    data-alt-zh="RoboData Studio 实操录屏动图"
+                    data-alt-en="RoboData Studio live walkthrough clip"
+                    data-cap-zh="内置真实 SO-101 双摄集实录：看 23 项体检、切 Pro 3D 跳第 101 帧飞点，再回到向导一键修到 100 分。"
+                    data-cap-en="Live walkthrough on the bundled SO-101 sample: review 23 rules, jump to spike frame #101 in Pro 3D, and auto-clean from 83 to 100."
+                    data-zh="实操动图" data-en="Live demo">实操动图</button>
           </div>
           <div class="stage-body">
             <div class="stage-media">
-              <img id="homeRwbImg" class="zoomable" src="assets/rwb/studio-v260-overview.png" alt="RoboData v2.6.0 暗黑体检总览看板实拍" />
+              <img id="homeRwbImg" class="zoomable" src="assets/rwb/studio-v262-overview.png" alt="RoboData 深色工作站体检总览" />
             </div>
-            <p class="stage-caption" id="homeRwbCap">v2.6.0 暗黑工作站四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。</p>
+            <p class="stage-caption" id="homeRwbCap">Obsidian 深色总览：23 项规则实时出分，全批 4 帧马达固有延迟标为提示不误扣分。</p>
           </div>
         </div>
       </div>
@@ -372,21 +396,27 @@ Day 4 (上向量库):   搜出来一堆过时碎片，想删一句还得重建�
       });
     });
 
-    // RoboData preview tabs
+    // RoboData preview tabs (bilingual image + alt + caption)
     const rwbImg = document.getElementById("homeRwbImg");
     const rwbCap = document.getElementById("homeRwbCap");
-    const rwbTabs = document.querySelectorAll("[data-rwb-img]");
-    function syncRwbCap() {
-      const active = document.querySelector("[data-rwb-img].on");
-      if (active && rwbCap) {
+    const rwbTabs = document.querySelectorAll("[data-src-zh]");
+    function syncRwbStage() {
+      const active = document.querySelector("[data-src-zh].on");
+      if (!active) return;
+      const nextSrc = active.getAttribute(lang === "en" ? "data-src-en" : "data-src-zh");
+      const nextAlt = active.getAttribute(lang === "en" ? "data-alt-en" : "data-alt-zh") || "";
+      if (rwbImg && nextSrc) {
+        rwbImg.src = nextSrc;
+        rwbImg.alt = nextAlt;
+      }
+      if (rwbCap) {
         rwbCap.textContent = active.getAttribute(lang === "en" ? "data-cap-en" : "data-cap-zh") || "";
       }
     }
     rwbTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
         rwbTabs.forEach((b) => b.classList.toggle("on", b === btn));
-        rwbImg.src = btn.getAttribute("data-rwb-img");
-        syncRwbCap();
+        syncRwbStage();
       });
     });
 
@@ -448,7 +478,7 @@ Day 4 (上向量库):   搜出来一堆过时碎片，想删一句还得重建�
       document.querySelectorAll("[data-zh-html]").forEach((el) => {
         el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-zh-html");
       });
-      syncRwbCap();
+      syncRwbStage();
     }
 
     langBtn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));

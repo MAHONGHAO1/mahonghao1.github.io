@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RoboData v2.6.2 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
-  <meta name="description" content="RoboData 互动展示页：4×4 Block-QA 视觉质检序列 AUC 97.9%，3×3 运动拐点预标注大幅提升边界命中率；ALOHA @20k 成功率 46.7%，PushT 高精度推到位 50.7%，真机 SO-101 误差 4.68°。" />
-  <meta property="og:title" content="RoboData — 具身智能本地数据质检、修复与预标注工作台" />
-  <meta property="og:description" content="本地只读工作台：PushT 高精度 50.7%，ALOHA 46.7%，真机 SO-101 4.68°，Block-QA 序列 AUC 97.9%。" />
+  <title>RoboData v2.7.0 — 别等显卡跑了一整晚，才发现数据里混了坏片</title>
+  <meta name="description" content="RoboData v2.7.0 互动展示页：4×4 Block-QA 视觉质检序列 AUC 97.9%，qa_swap_only_3x3 与 1×3 运动拐点预标注；ALOHA @20k 成功率 46.7%，PushT 高精度推到位 50.7%，真机 SO-101 误差 4.68°。" />
+  <meta property="og:title" content="RoboData v2.7.0 — 具身智能本地数据质检、修复与预标注工作台" />
+  <meta property="og:description" content="本地只读工作台 v2.7.0：PushT 高精度 50.7%，ALOHA 46.7%，真机 SO-101 4.68°，Block-QA 序列 AUC 97.9%。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mahonghao1.github.io/robodata/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181b'/%3E%3Crect width='10' height='32' rx='3' fill='%23c43c1c'/%3E%3Ctext x='18' y='22' fill='%23fdfcf9' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
@@ -18,7 +18,7 @@
   <div class="wrap mast-inner">
     <a class="brand" href="../">
       <span>MAHONGHAO</span>
-      <span class="brand-sub" data-zh="/ RoboData v2.6.2" data-en="/ RoboData v2.6.2">/ RoboData v2.6.2</span>
+      <span class="brand-sub" data-zh="/ RoboData v2.7.0" data-en="/ RoboData v2.7.0">/ RoboData v2.7.0</span>
     </a>
     <nav class="nav-bar" aria-label="RoboData 导航">
       <a class="hide-sm" href="#benchmarks" data-zh="真有用吗" data-en="Benchmarks">真有用吗</a>
@@ -37,12 +37,12 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="tag-line" data-zh="RoboData v2.6.2 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.6.2 / MIT open source / Local read-only workbench">RoboData v2.6.2 / MIT 开源 / 本地只读工作台</div>
+      <div class="tag-line" data-zh="RoboData v2.7.0 / MIT 开源 / 本地只读工作台" data-en="RoboData v2.7.0 / MIT open source / Local read-only workbench">RoboData v2.7.0 / MIT 开源 / 本地只读工作台</div>
       <h1 class="hero-title" style="max-width:22ch;" data-zh="别等显卡跑了一整晚，才发现数据里混了坏片。" data-en="Don't burn a night of GPU time only to find bad demos in your folder.">别等显卡跑了一整晚，才发现数据里混了坏片。</h1>
       <p class="hero-lead" style="max-width:68ch;"
-         data-zh="本地开源的具身数据质检、修复与预标注工作台。录完几百条真机轨迹后，先置顶相机冻帧、糊片遮挡、传感器毛刺、控制滞后与首尾空转，再按物理与几何规则修好可救片段，默认只读打开源文件，配套 4×4 Block-QA 视觉质检与 3×3 运动拐点 VLM 采样。"
-         data-en="Local open-source workbench for embodied AI data curation, signal repair, and VLM pre-annotation. It floats frozen cameras, blurry/occluded frames, sensor spikes, control lag, and dead borders first, rescues salvageable runs with physical math, and opens source folders read-only with 4×4 Block-QA and 3×3 motion-inflection sampling.">
-        本地开源的具身数据质检、修复与预标注工作台。录完几百条真机轨迹后，先置顶相机冻帧、糊片遮挡、传感器毛刺、控制滞后与首尾空转，再按物理与几何规则修好可救片段，默认只读打开源文件，配套 4×4 Block-QA 视觉质检与 3×3 运动拐点 VLM 采样。
+         data-zh="本地开源的具身数据质检、修复与预标注工作台。录完几百条真机轨迹后，先置顶相机冻帧、糊片遮挡、传感器毛刺、控制滞后与首尾空转，再按物理与几何规则修好可救片段，默认只读打开源文件，配套 4×4 Block-QA 视觉质检与 3×3 / 1×3 运动拐点 VLM 采样。"
+         data-en="Local open-source workbench for embodied AI data curation, signal repair, and VLM pre-annotation. It floats frozen cameras, blurry/occluded frames, sensor spikes, control lag, and dead borders first, rescues salvageable runs with physical math, and opens source folders read-only with 4×4 Block-QA and 3×3 / 1×3 motion-inflection sampling.">
+        本地开源的具身数据质检、修复与预标注工作台。录完几百条真机轨迹后，先置顶相机冻帧、糊片遮挡、传感器毛刺、控制滞后与首尾空转，再按物理与几何规则修好可救片段，默认只读打开源文件，配套 4×4 Block-QA 视觉质检与 3×3 / 1×3 运动拐点 VLM 采样。
       </p>
 
       <div class="cmd-strip" style="max-width:740px;">
@@ -61,7 +61,7 @@
         </div>
         <div class="stat-tile">
           <strong>97.9% AUC</strong>
-          <span data-zh="纯 NumPy 4×4 Block-QA：帧级 AUC 99.2%，783 FPS，随机坏格 14.25% → 0.83%" data-en="Pure-NumPy 4×4 Block-QA: 99.2% frame AUC, 783 FPS, bad tiles 14.25% → 0.83%">纯 NumPy 4×4 Block-QA：帧级 AUC 99.2%，783 FPS，随机坏格 14.25% → 0.83%</span>
+          <span data-zh="纯 NumPy 4×4 Block-QA：帧级 AUC 99.2%，783 FPS，qa_swap_only 坏格 14.25% → 1.10%" data-en="Pure-NumPy 4×4 Block-QA: 99.2% frame AUC, 783 FPS, qa_swap_only bad tiles 14.25% → 1.10%">纯 NumPy 4×4 Block-QA：帧级 AUC 99.2%，783 FPS，qa_swap_only 坏格 14.25% → 1.10%</span>
         </div>
         <div class="stat-tile">
           <strong>1.94 s</strong>
@@ -290,15 +290,15 @@
                 <th data-zh="方法 · 干净原片 n=36" data-en="Method · Clean n=36">方法 · 干净原片 n=36</th>
                 <th class="num">Gemma-4-26B mIoU / BF1</th>
                 <th class="num">Gemini-3.1-Flash-Lite mIoU / BF1</th>
-                <th class="num" data-zh="202 段坏格率 · 随机 / 末端" data-en="202-ep Bad Tiles · Rand / Term">202 段坏格率 · 随机 / 末端</th>
+                <th class="num" data-zh="202 段随机干扰坏格率" data-en="202-ep Cond B Bad Tiles">202 段随机干扰坏格率</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong data-zh="均匀九宫格 ig_vlm_3x3" data-en="Uniform 3×3 ig_vlm_3x3">均匀九宫格 ig_vlm_3x3</strong></td><td class="num">47.77% / 30.56%</td><td class="num">49.45% / 27.78%</td><td class="num">12.10% / 15.79%</td></tr>
-              <tr><td><strong data-zh="CLIP 语义采样 aks_clip_3x3" data-en="CLIP-AKS 3×3 aks_clip_3x3">CLIP 语义采样 aks_clip_3x3</strong></td><td class="num">49.50% / 37.04%</td><td class="num">50.98% / 37.96%</td><td class="num">7.48% / 7.59%</td></tr>
-              <tr><td><strong data-zh="运动拐点采样 motion_no_qa_3x3" data-en="Motion-Only 3×3">运动拐点采样 motion_no_qa_3x3</strong></td><td class="num val-ok">53.48% / 50.93%</td><td class="num val-ok">61.94% / 63.89%</td><td class="num val-hit">14.25% / 18.43%</td></tr>
-              <tr><td><strong data-zh="质量感知运动采样 ours_qa_motion_3x3" data-en="QA-Motion 3×3">质量感知运动采样 ours_qa_motion_3x3</strong></td><td class="num val-ok">53.48% / 50.93%</td><td class="num val-ok">61.94% / 63.89%</td><td class="num val-ok">0.83% / 0.88%</td></tr>
-              <tr class="hi"><td><strong data-zh="CPU 定位 + VLM 语义分工" data-en="Decoupled CPU + VLM">CPU 定位 + VLM 语义分工</strong></td><td class="num val-ok">65.83% / 78.70%</td><td class="num val-ok">65.83% / 78.70%</td><td class="num val-ok">1.73% / 2.48%</td></tr>
+              <tr><td><strong data-zh="均匀九宫格 ig_vlm_3x3" data-en="Uniform 3×3 ig_vlm_3x3">均匀九宫格 ig_vlm_3x3</strong></td><td class="num">47.77% / 30.56%</td><td class="num">49.45% / 27.78%</td><td class="num">12.10%</td></tr>
+              <tr><td><strong data-zh="CLIP 语义采样 aks_clip_3x3" data-en="CLIP-AKS 3×3 aks_clip_3x3">CLIP 语义采样 aks_clip_3x3</strong></td><td class="num">49.50% / 37.04%</td><td class="num">50.98% / 37.96%</td><td class="num">7.48%</td></tr>
+              <tr><td><strong data-zh="运动拐点采样 motion_no_qa_3x3" data-en="Motion-Only 3×3">运动拐点采样 motion_no_qa_3x3</strong></td><td class="num val-ok">53.48% / 50.93%</td><td class="num val-ok">61.94% / 63.89%</td><td class="num val-hit">14.25%</td></tr>
+              <tr><td><strong data-zh="v2.7.0 默认 qa_swap_only_3x3" data-en="v2.7.0 default qa_swap_only_3x3">v2.7.0 默认 qa_swap_only_3x3</strong></td><td class="num val-ok">53.48% / 50.93%</td><td class="num val-ok">61.94% / 63.89%</td><td class="num val-ok">1.10%</td></tr>
+              <tr class="hi"><td><strong data-zh="CPU 定位 + 1×3 VLM 语义分工" data-en="Decoupled CPU + 1×3 VLM">CPU 定位 + 1×3 VLM 语义分工</strong></td><td class="num val-ok">65.83% / 78.70%</td><td class="num val-ok">65.83% / 78.70%</td><td class="num val-ok">1.16%</td></tr>
             </tbody>
           </table>
         </div>
@@ -306,9 +306,9 @@
           <img class="zoomable" src="../assets/rwb/block-qa-nriqa-roc-zh.png" data-zh-src="../assets/rwb/block-qa-nriqa-roc-zh.png" data-en-src="../assets/rwb/block-qa-nriqa-roc-en.png" alt="Block-QA 全帧 ROC 曲线、分级召回率与跨桌面背景基准漂移" loading="lazy" />
         </figure>
         <div class="callout"
-             data-zh-html="<strong>核心结论：</strong>纯 NumPy 4×4 Block-QA 在 945 条序列上达到 <strong>97.90%</strong> 序列 AUC、<strong>99.19%</strong> 帧级 AUC、<strong>782.8 FPS</strong> 与 <strong>87.59%</strong> 四类归因 Macro-F1，避开全部 9 段末端冻结。相同九宫格预算下，运动拐点采样在两个云端视觉模型上都大幅拉高了边界命中率。完整配对检验与三条件消融明细见 <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a> 和 <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/QC_BENCHMARK.md' target='_blank' rel='noopener'>QC_BENCHMARK.md</a>。"
-             data-en-html="<strong>Takeaway:</strong> pure-NumPy 4×4 Block-QA hits <strong>97.90%</strong> seq AUC, <strong>99.19%</strong> frame AUC, <strong>782.8 FPS</strong>, and <strong>87.59%</strong> blind 4-class Macro-F1 while avoiding all 9 terminal freezes. Motion-inflection grids lift aligned BF1 across both cloud VLMs under identical token budgets. Full tables: <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a> &amp; <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/QC_BENCHMARK.md' target='_blank' rel='noopener'>QC_BENCHMARK.md</a>.">
-          <strong>核心结论：</strong>纯 NumPy 4×4 Block-QA 在 945 条序列上达到 <strong>97.90%</strong> 序列 AUC、<strong>99.19%</strong> 帧级 AUC、<strong>782.8 FPS</strong> 与 <strong>87.59%</strong> 四类归因 Macro-F1，避开全部 9 段末端冻结。相同九宫格预算下，运动拐点采样在两个云端视觉模型上都大幅拉高了边界命中率。完整配对检验与三条件消融明细见 <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener">BENCHMARKS_CLOUD.md</a> 和 <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/QC_BENCHMARK.md" target="_blank" rel="noopener">QC_BENCHMARK.md</a>。
+             data-zh-html="<strong>核心结论：</strong>纯 NumPy 4×4 Block-QA 在 945 条序列上达到 97.90% 序列 AUC、99.19% 帧级 AUC、782.8 FPS 与 87.59% 四类归因 Macro-F1。默认采样切至保留运动曲线的 <code>qa_swap_only_3x3</code>，随机干扰下坏格率从 14.25% 降到 1.10%，202 段全量末端冻结 0/51 漏检；配合 <code>1×3</code> 三帧横条（625–1,423 Token）在随机干扰下将双模型语义准确率都拉到 86.1%。完整配对检验与消融表见 <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a> 和 <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/QC_BENCHMARK.md' target='_blank' rel='noopener'>QC_BENCHMARK.md</a>。"
+             data-en-html="<strong>Takeaway:</strong> pure-NumPy 4×4 Block-QA hits 97.90% seq AUC, 99.19% frame AUC, 782.8 FPS, and 87.59% blind 4-class Macro-F1 across 945 sequences. Curve-preserving <code>qa_swap_only_3x3</code> cuts bad tiles from 14.25% to 1.10% under random corruption with 0/51 missed terminal freezes across 202 episodes; adding frame #0 in the <code>1×3</code> strip (625–1,423 tokens) lifts semantic accuracy to 86.1% on both cloud VLMs. Full tables: <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md' target='_blank' rel='noopener'>BENCHMARKS_CLOUD.md</a> &amp; <a href='https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/QC_BENCHMARK.md' target='_blank' rel='noopener'>QC_BENCHMARK.md</a>.">
+          <strong>核心结论：</strong>纯 NumPy 4×4 Block-QA 在 945 条序列上达到 97.90% 序列 AUC、99.19% 帧级 AUC、782.8 FPS 与 87.59% 四类归因 Macro-F1。默认采样切至保留运动曲线的 <code>qa_swap_only_3x3</code>，随机干扰下坏格率从 14.25% 降到 1.10%，202 段全量末端冻结 0/51 漏检；配合 <code>1×3</code> 三帧横条（625–1,423 Token）在随机干扰下将双模型语义准确率都拉到 86.1%。完整配对检验与消融表见 <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/BENCHMARKS_CLOUD.md" target="_blank" rel="noopener">BENCHMARKS_CLOUD.md</a> 和 <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/docs/QC_BENCHMARK.md" target="_blank" rel="noopener">QC_BENCHMARK.md</a>。
         </div>
       </div>
 
@@ -503,7 +503,7 @@
           <div>
             <div class="card-num" data-zh="05 / 零膨胀读 6 格式" data-en="05 / Pure-Python 6-Format Readers">05 / 零膨胀读 6 格式</div>
             <h3 data-zh="无需 ROS 1 或 TensorFlow 读取 6 种格式" data-en="Inspect 6 formats without installing ROS 1 or TensorFlow">无需 ROS 1 或 TensorFlow 读取 6 种格式</h3>
-            <p data-zh="用纯 Python 直接解 RLDS TFRecord 和 ROS 1 .bag（连录一半按 Ctrl+C 崩掉、没写索引的残包也能顺着流救出来），ROS 2 双臂多 Topic MCAP 自动按主相机时钟对齐，9 个公开集都在半秒内出首屏。" data-en="Pure-Python readers decode RLDS TFRecords and ROS 1 .bag files (including sequential recovery of crashed Ctrl+C bags), and dual-arm multi-topic MCAP aligns to the primary camera clock. All 9 public sets open under 0.5 s.">用纯 Python 直接解 RLDS TFRecord 和 ROS 1 .bag（连录一半按 Ctrl+C 崩掉、没写索引的残包也能顺着流救出来），ROS 2 双臂多 Topic MCAP 自动按主相机时钟对齐，9 个公开集都在半秒内出首屏。</p>
+            <p data-zh="用纯 Python 直接解 RLDS TFRecord 和 ROS 1 .bag（连录一半按 Ctrl+C 崩掉、没写索引的残包也能顺着流救出来）；ROS 2 MCAP 原生支持两级嵌套录包目录（batch/ep/recording/*.mcap）与双臂多 Topic 时钟对齐，9 个公开集都在半秒内出首屏。" data-en="Pure-Python readers decode RLDS TFRecords and ROS 1 .bag files (including sequential recovery of crashed Ctrl+C bags). ROS 2 MCAP handles 2-level nested batch directories (batch/ep/recording/*.mcap) and dual-arm multi-topic clock alignment. All 9 public sets open under 0.5 s.">用纯 Python 直接解 RLDS TFRecord 和 ROS 1 .bag（连录一半按 Ctrl+C 崩掉、没写索引的残包也能顺着流救出来）；ROS 2 MCAP 原生支持两级嵌套录包目录（batch/ep/recording/*.mcap）与双臂多 Topic 时钟对齐，9 个公开集都在半秒内出首屏。</p>
           </div>
           <div class="card-foot">
             <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/blob/main/robodata/studio/ros1_bag_loader.py" target="_blank" rel="noopener">ros1_bag_loader.py</a>
@@ -515,7 +515,7 @@
           <div>
             <div class="card-num" data-zh="06 / 团队接力与自定义厂规" data-en="06 / Team Handoff &amp; Custom Rules">06 / 团队接力与自定义厂规</div>
             <h3 data-zh="不懂命令行的数采和外包同事，双击图标直接干活" data-en="Zero-CLI launchers, team recipe handoff &amp; custom rules">不懂命令行的数采和外包同事，双击图标直接干活</h3>
-            <p data-zh="v2.3–v2.4 补齐了 Windows / macOS 双击启动图标、CLI 与网页统一的 6 格式体检、&gt;6-DoF 双臂/灵巧手关节分页波形、几 KB recipe.json 接力，以及网页端纯 JSON 自定义验收厂规——既灵活又 100% 防任意代码执行。" data-en="v2.3–v2.4 ship Windows/macOS double-click launchers, unified 6-format CLI/Studio QC, &gt;6-DoF paged waveform banks, conflict-safe recipe.json handoff, and declarative JSON custom rules with zero arbitrary script execution.">v2.3–v2.4 补齐了 Windows / macOS 双击启动图标、CLI 与网页统一的 6 格式体检、&gt;6-DoF 双臂/灵巧手关节分页波形、几 KB recipe.json 接力，以及网页端纯 JSON 自定义验收厂规——既灵活又 100% 防任意代码执行。</p>
+            <p data-zh="提供 Windows / macOS 双击启动图标、CLI 与网页统一的 6 格式体检、超过 6 通道的高自由度关节分组波形、几 KB 的 recipe.json 接力，以及网页端纯 JSON 自定义验收规矩，不执行任意脚本。" data-en="Ships Windows/macOS double-click launchers, unified 6-format CLI/Studio QC, paged waveform banks for &gt;6-DoF arms, lightweight recipe.json handoff, and declarative JSON custom rules without running arbitrary scripts.">提供 Windows / macOS 双击启动图标、CLI 与网页统一的 6 格式体检、超过 6 通道的高自由度关节分组波形、几 KB 的 recipe.json 接力，以及网页端纯 JSON 自定义验收规矩，不执行任意脚本。</p>
           </div>
           <div class="card-foot">
             <a href="https://github.com/MAHONGHAO1/RoboData-Workbench/tree/main/launchers" target="_blank" rel="noopener">launchers/</a>
@@ -538,27 +538,59 @@
       </div>
 
       <div class="tab-bar" role="tablist">
-        <button class="tab-btn on" type="button" data-shot="../assets/rwb/studio-v260-overview.png"
-                data-cap-zh="v2.6.0 暗黑工作站四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。"
-                data-cap-en="v2.6.0 dark workstation 4D dashboard: 23 live rules, multi-modal action conflict alerts, and 8×8 workspace coverage heatmap."
-                data-zh="23 项四维看板" data-en="23-rule dashboard">23 项四维看板</button>
-        <button class="tab-btn" type="button" data-shot="../assets/rwb/studio-v260-pro-3d.png"
-                data-cap-zh="可拖拽三栏 Pro 工作台：左边坏片置顶，中间双摄同步，底下红线直指第 101 帧毛刺，右边 Three.js WebGL2 交互式 3D 轨迹点击红球直跳突变帧。"
-                data-cap-en="Resizable 3-pane Pro Workbench: worst runs left, synced dual cams center, 60 fps waveform on frame-101 spike, and Three.js WebGL2 3D trajectory with clickable anomaly spheres."
-                data-zh="Pro 三栏 + Three.js 3D" data-en="Pro 3-pane + Three.js 3D">Pro 三栏 + Three.js 3D</button>
-        <button class="tab-btn" type="button" data-shot="../assets/rwb/studio-v201-vlm-triage.png"
-                data-cap-zh="可选 AI 助手：填本地 Ollama 或云端 Qwen-VL / Gemini 看 3×3 关键帧拼图复核；什么 Key 都不填自动退回离线规则搜索。"
-                data-cap-en="Optional VLM helper: local Ollama or Qwen-VL/Gemini with 3×3 keyframe grids—or leave blank for offline heuristic search."
-                data-zh="可选 AI 助手" data-en="Optional VLM">可选 AI 助手</button>
-        <button class="tab-btn" type="button" data-shot="../assets/rwb/robodata-studio-demo.gif"
-                data-cap-zh="12 秒暗黑工作站实操动图：只读打开、自动体检排序、Three.js 3D 红球定位飞点并硬链接零拷贝导出。"
-                data-cap-en="12-second dark workstation capture: read-only open, auto-ranking, Three.js 3D crimson anomaly jump, and zero-copy export."
-                data-zh="12 秒操作动图" data-en="12s live clip">12 秒操作动图</button>
+        <button class="tab-btn on" type="button"
+                data-shot-zh="../assets/rwb/studio-v262-overview.png"
+                data-shot-en="../assets/rwb/studio-v262-overview-en.png"
+                data-alt-zh="RoboData 深色工作站（Obsidian）体检总览实拍"
+                data-alt-en="RoboData Obsidian dark guided overview screenshot"
+                data-cap-zh="Obsidian 深色总览：打开目录先看综合评分、全集色块图和 23 项实时规则；全批一致的 4 帧马达伺服延迟标为提示不误扣分。"
+                data-cap-en="Obsidian dark overview: dataset health score, episode matrix, and 23 live rules, flagging uniform 4-frame servo lag as hardware info rather than a penalty."
+                data-zh="深色看板 (Obsidian)" data-en="Obsidian dark">深色看板 (Obsidian)</button>
+        <button class="tab-btn" type="button"
+                data-shot-zh="../assets/rwb/studio-v262-overview-cleaned.png"
+                data-shot-en="../assets/rwb/studio-v262-overview-cleaned-en.png"
+                data-alt-zh="一键自动修好后分数由 83 升到 100"
+                data-alt-en="Guided overview after 1-Click Auto-Clean (83 to 100)"
+                data-cap-zh="点“一键自动修好”后：2 处单帧飞点修补、8 条头尾发呆裁剪，分数从 83 升到 100，主按钮自动切到下一步，源目录保持只读。"
+                data-cap-en="After 1-Click Auto-Clean: 2 spikes repaired and 8 idle borders trimmed, lifting the score from 83 to 100 and shifting the primary button to the next step while keeping raw files read-only."
+                data-zh="一键修好 (83 → 100)" data-en="Cleaned (83 → 100)">一键修好 (83 → 100)</button>
+        <button class="tab-btn" type="button"
+                data-shot-zh="../assets/rwb/studio-v262-overview-light.png"
+                data-shot-en="../assets/rwb/studio-v262-overview-light-en.png"
+                data-alt-zh="Clean Lab 浅色实验室主题总览实拍"
+                data-alt-en="RoboData Clean Lab light theme screenshot"
+                data-cap-zh="右上角一键切到浅色实验室主题（Clean Lab），白天工位或投屏演示时数字和状态更清楚。"
+                data-cap-en="One-click toggle to the Clean Lab light theme for daylight workstations or screen sharing."
+                data-zh="浅色主题 (Clean Lab)" data-en="Clean Lab light">浅色主题 (Clean Lab)</button>
+        <button class="tab-btn" type="button"
+                data-shot-zh="../assets/rwb/studio-v262-pro-3d.png"
+                data-shot-en="../assets/rwb/studio-v262-pro-3d-en.png"
+                data-alt-zh="Pro 三栏工作台与 Three.js WebGL2 3D 轨迹实拍"
+                data-alt-en="Pro 3-pane workbench with Three.js WebGL2 3D trajectory"
+                data-cap-zh="可拖拽三栏专业模式：左边坏片置顶，中间双摄视频和多关节波形同步回放，右边 Three.js 3D 轨迹点一下红球直跳第 101 帧飞点。"
+                data-cap-en="Resizable 3-pane Pro Workbench: worst runs ranked left, synced dual cameras and joint waveforms center, and Three.js 3D trajectory jumping straight to spike frame #101."
+                data-zh="Pro 三栏 + 3D 轨迹" data-en="Pro 3-pane + 3D">Pro 三栏 + 3D 轨迹</button>
+        <button class="tab-btn" type="button"
+                data-shot-zh="../assets/rwb/studio-v262-vlm.png"
+                data-shot-en="../assets/rwb/studio-v262-vlm.png"
+                data-alt-zh="VLM 数据助手：离线运动谷值切段与语义检索"
+                data-alt-en="VLM Data Assistant: offline motion-valley splitting and semantic triage"
+                data-cap-zh="VLM 数据助手：不填 API Key 也能离线按运动谷值切子任务、按关键词搜异常片段；填上本地 Ollama 或云端 Qwen-VL / Gemini 再开启视觉复核。"
+                data-cap-en="VLM Data Assistant: runs offline for motion-valley sub-task splits and keyword filtering without an API key, or connects to local Ollama / Qwen-VL / Gemini for visual review."
+                data-zh="VLM 数据助手" data-en="VLM assistant">VLM 数据助手</button>
+        <button class="tab-btn" type="button"
+                data-shot-zh="../assets/rwb/robodata-studio-demo.gif"
+                data-shot-en="../assets/rwb/robodata-studio-demo-en.gif"
+                data-alt-zh="RoboData Studio 实操录屏动图"
+                data-alt-en="RoboData Studio live walkthrough GIF"
+                data-cap-zh="内置真实 SO-101 双摄集实录：看 23 项体检、切三栏专业模式在 3D 轨迹跳第 101 帧飞点，再回到向导一键修到 100 分。"
+                data-cap-en="Live walkthrough on the bundled SO-101 dual-cam sample: review 23 checks, jump to frame #101 in Pro 3D, and run 1-Click Auto-Clean (83 → 100)."
+                data-zh="实操动图" data-en="Live demo GIF">实操动图</button>
       </div>
 
       <figure class="figure-box">
-        <img id="shotImg" class="zoomable" src="../assets/rwb/studio-v260-overview.png" alt="RoboData v2.6.0 暗黑工作站实拍截图" />
-        <figcaption class="figure-cap" id="shotCap">v2.6.0 暗黑工作站四维健康看板：23 项实时规则、多模态动作冲突提示与 8×8 工作空间覆盖热力图。</figcaption>
+        <img id="shotImg" class="zoomable" src="../assets/rwb/studio-v262-overview.png" alt="RoboData 深色工作站（Obsidian）体检总览实拍" />
+        <figcaption class="figure-cap" id="shotCap">Obsidian 深色总览：打开目录先看综合评分、全集色块图和 23 项实时规则；全批一致的 4 帧马达伺服延迟标为提示不误扣分。</figcaption>
       </figure>
     </div>
   </section>
@@ -619,17 +651,17 @@
             仓库更新日志统一按「新增 / 调整与优化 / 修复 / 移除」四栏记录，没发生的栏目不硬凑。
           </p>
         </div>
-        <span class="sec-meta">v2.6.2 → main</span>
+        <span class="sec-meta">v2.7.0</span>
       </div>
 
       <div class="grid-3">
         <article class="card">
           <div>
             <div class="card-num" data-zh="新增" data-en="Added">新增</div>
-            <h3 data-zh="Block-QA 与 3×3 VLM 预标注" data-en="Block-QA &amp; 3×3 VLM pre-annotation">Block-QA 与 3×3 VLM 预标注</h3>
-            <p data-zh="合入纯 NumPy 4×4 分块视觉质检（序列 AUC 97.90%、782.8 FPS）和质量感知 3×3 关键帧拼图采样，附实验附录、6 张中英文对照图与回归单测，零新增第三方依赖。"
-               data-en="Added pure-NumPy 4×4 active-tile visual QC (97.90% seq AUC, 782.8 FPS) and motion-inflection 3×3 keyframe grids with benchmark appendices, 6 bilingual figures, and regression tests—zero new deps.">
-              合入纯 NumPy 4×4 分块视觉质检（序列 AUC 97.90%、782.8 FPS）和质量感知 3×3 关键帧拼图采样，附实验附录、6 张中英文对照图与回归单测，零新增第三方依赖。
+            <h3 data-zh="Block-QA、1×3 采样与嵌套 MCAP" data-en="Block-QA, 1×3 strip &amp; nested MCAP">Block-QA、1×3 采样与嵌套 MCAP</h3>
+            <p data-zh="新增纯 NumPy 4×4 分块视觉质检（序列 AUC 97.90%、782.8 FPS，零额外依赖）、1×3 三帧语义横条 [0, t_grasp, n-1]，以及 ROS 2 MCAP 两级嵌套批次目录（batch/ep/recording/*.mcap）自动识别与打开。"
+               data-en="Added pure-NumPy 4×4 Block-QA visual QC (97.90% seq AUC, 782.8 FPS, zero extra deps), lightweight 1×3 semantic strips [0, t_grasp, n-1], and automatic discovery/probing for 2-level nested ROS 2 MCAP batch directories (batch/ep/recording/*.mcap).">
+              新增纯 NumPy 4×4 分块视觉质检（序列 AUC 97.90%、782.8 FPS，零额外依赖）、1×3 三帧语义横条 [0, t_grasp, n-1]，以及 ROS 2 MCAP 两级嵌套批次目录（batch/ep/recording/*.mcap）自动识别与打开。
             </p>
           </div>
         </article>
@@ -637,21 +669,21 @@
         <article class="card">
           <div>
             <div class="card-num" data-zh="调整与优化" data-en="Changed">调整与优化</div>
-            <h3 data-zh="模块化拆分、双臂滞后校准与文档对齐" data-en="Modular split, lag calibration &amp; docs sync">模块化拆分、双臂滞后校准与文档对齐</h3>
-            <p data-zh="拆出 block_qa.py 与 keyframe_sampler.py 并加入黑帧均值短路；v2.6.2 升级 50 Hz 滞后预滤波与超额对齐；全仓 CHANGELOG 与说明文档统一四栏直白表述。"
-               data-en="Extracted block_qa.py and keyframe_sampler.py with exact p99 blackout shortcut; v2.6.2 added 50 Hz pre-filtering and excess-lag alignment; unified 4-bucket plain-spoken changelogs across repos.">
-              拆出 block_qa.py 与 keyframe_sampler.py 并加入黑帧均值短路；v2.6.2 升级 50 Hz 滞后预滤波与超额对齐；全仓 CHANGELOG 与说明文档统一四栏直白表述。
+            <h3 data-zh="双主题精修、采样策略与深扫加速" data-en="UI polish, qa_swap_only &amp; Stage&#8209;2 speedup">双主题精修、采样策略与深扫加速</h3>
+            <p data-zh="默认 VLM 采样升级为保留原始运动曲线的 qa_swap_only_3x3；按 DESIGN.md 精修 Obsidian / Clean Lab 双主题、单主按钮层级与微动效；向量化 Block-QA 梯度与分位数并跳过同 GOP 冗余回退，加快 Stage-2 视频深扫。"
+               data-en="Switched default VLM sampling to curve-preserving qa_swap_only_3x3; refined Obsidian / Clean Lab themes, single primary CTA hierarchy, and micro-motion per DESIGN.md; vectorized Block-QA percentiles/gradients and skipped redundant GOP rewinds to speed up Stage-2 scans.">
+              默认 VLM 采样升级为保留原始运动曲线的 qa_swap_only_3x3；按 DESIGN.md 精修 Obsidian / Clean Lab 双主题、单主按钮层级与微动效；向量化 Block-QA 梯度与分位数并跳过同 GOP 冗余回退，加快 Stage-2 视频深扫。
             </p>
           </div>
         </article>
 
         <article class="card">
           <div>
-            <div class="card-num" data-zh="修复与移除" data-en="Fixed &amp; Removed">修复与移除</div>
-            <h3 data-zh="清掉 KaTeX 报错与冗余套话" data-en="Fixed KaTeX errors &amp; trimmed clutter">清掉 KaTeX 报错与冗余套话</h3>
-            <p data-zh="修掉 CHANGELOG 里 3 处导致 GitHub KaTeX 报错的裸 $ 公式；清理中英文 README 中的堆叠括号说明与防御性免责套话。"
-               data-en="Fixed 3 raw $ math escapes that triggered GitHub KaTeX errors in CHANGELOG.md, and stripped stacked parentheticals and defensive phrasing from bilingual READMEs.">
-              修掉 CHANGELOG 里 3 处导致 GitHub KaTeX 报错的裸 $ 公式；清理中英文 README 中的堆叠括号说明与防御性免责套话。
+            <div class="card-num" data-zh="修复与清理" data-en="Fixed &amp; Removed">修复与清理</div>
+            <h3 data-zh="短片段保护、KaTeX 修复与文档精简" data-en="Short-clip guards, KaTeX fixes &amp; doc cleanup">短片段保护、KaTeX 修复与文档精简</h3>
+            <p data-zh="补齐短片段 k=3 采样边界保护与干净帧去重，开启三帧在线 QA 替换；修掉 CHANGELOG 里导致 GitHub KaTeX 报错的 3 处裸 $ 公式，清理中英文说明中的堆叠括号与冗余套话。"
+               data-en="Guarded short-clip k=3 sampling, deduplicated clean indices, and enabled 3-frame online QA swap; fixed 3 raw $ escapes that broke GitHub KaTeX in CHANGELOG.md and stripped boilerplate from bilingual docs.">
+              补齐短片段 k=3 采样边界保护与干净帧去重，开启三帧在线 QA 替换；修掉 CHANGELOG 里导致 GitHub KaTeX 报错的 3 处裸 $ 公式，清理中英文说明中的堆叠括号与冗余套话。
             </p>
           </div>
         </article>
@@ -667,7 +699,7 @@
 
 <footer class="site-footer">
   <div class="wrap foot-inner">
-    <div>RoboData v2.6.2 · MIT License</div>
+    <div>RoboData v2.7.0 · MIT License</div>
     <div class="foot-links">
       <a href="../" data-zh="返回 MAHONGHAO 主页" data-en="Back to Home">返回 MAHONGHAO 主页</a>
       <a href="../workspace/">Shared Workspace</a>
@@ -710,20 +742,27 @@
       });
     });
 
-    // Screenshot switcher
+    // Screenshot switcher (bilingual src + alt + caption)
     const shotImg = document.getElementById("shotImg");
     const shotCap = document.getElementById("shotCap");
-    function syncShotCap() {
-      const active = document.querySelector("[data-shot].on");
-      if (active && shotCap) {
+    const shotTabs = document.querySelectorAll("[data-shot-zh]");
+    function syncShot() {
+      const active = document.querySelector("[data-shot-zh].on");
+      if (!active) return;
+      const nextSrc = active.getAttribute(lang === "en" ? "data-shot-en" : "data-shot-zh");
+      const nextAlt = active.getAttribute(lang === "en" ? "data-alt-en" : "data-alt-zh") || "";
+      if (shotImg && nextSrc) {
+        shotImg.src = nextSrc;
+        shotImg.alt = nextAlt;
+      }
+      if (shotCap) {
         shotCap.textContent = active.getAttribute(lang === "en" ? "data-cap-en" : "data-cap-zh") || "";
       }
     }
-    document.querySelectorAll("[data-shot]").forEach((btn) => {
+    shotTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-shot]").forEach((b) => b.classList.toggle("on", b === btn));
-        shotImg.src = btn.getAttribute("data-shot");
-        syncShotCap();
+        shotTabs.forEach((b) => b.classList.toggle("on", b === btn));
+        syncShot();
       });
     });
 
@@ -999,8 +1038,8 @@
       localStorage.setItem("mhh_lang", lang);
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
       document.title = lang === "en"
-        ? "RoboData — Catch and repair bad robot demos locally"
-        : "RoboData — 别等显卡跑了一整晚，才发现数据里混了坏片";
+        ? "RoboData v2.7.0 — Catch and repair bad robot demos locally"
+        : "RoboData v2.7.0 — 别等显卡跑了一整晚，才发现数据里混了坏片";
       langBtn.textContent = lang === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-zh]").forEach((el) => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
@@ -1011,7 +1050,7 @@
       document.querySelectorAll("[data-zh-src]").forEach((el) => {
         el.src = el.getAttribute(lang === "en" ? "data-en-src" : "data-zh-src");
       });
-      syncShotCap();
+      syncShot();
       renderLab();
     }
 
